@@ -4,8 +4,30 @@ import { describe, expect, test } from "vitest";
 
 import { COPY } from "../src/content/copy.ts";
 import { LANGUAGES, LOCALES } from "../src/content/site.ts";
-import { POLICY } from "../src/pages/head.ts";
-import { PAGE_FILES, SITE, built, tags, text } from "./built.ts";
+import { PAGE_POLICY, POLICY } from "../src/pages/head.ts";
+import {
+  LANDING_FILES,
+  PAGE_FILES,
+  SITE,
+  SOBER_FILES,
+  built,
+  tags,
+  text,
+} from "./built.ts";
+
+/** The policy each page carries: the designed page's allows the site's own fonts as well. */
+function policyOf(file: string): string {
+  return (LANDING_FILES as readonly string[]).includes(file)
+    ? PAGE_POLICY
+    : POLICY;
+}
+
+/** The stylesheets a page links, as files of the build. */
+function stylesheets(file: string): string[] {
+  return tags(built(file), "link")
+    .filter((link) => link.rel === "stylesheet")
+    .map((link) => (link.href ?? "").replace(/^(?:\.{0,2}\/)+/, ""));
+}
 
 describe.each(PAGE_FILES)("%s", (file) => {
   const html = built(file);
@@ -14,7 +36,7 @@ describe.each(PAGE_FILES)("%s", (file) => {
     const policies = tags(html, "meta").filter(
       (tag) => tag["http-equiv"] === "Content-Security-Policy",
     );
-    expect(policies.map((tag) => tag.content)).toEqual([POLICY]);
+    expect(policies.map((tag) => tag.content)).toEqual([policyOf(file)]);
     const head =
       /<head>\s*<meta charset="utf-8"\s*\/?>\s*<meta http-equiv="Content-Security-Policy"/;
     expect(html).toMatch(head);
@@ -36,19 +58,40 @@ test("S-3 the policy forbids by default and allows the site's own styles and ima
   );
 });
 
-test("FR-24 no script, no web font: the build holds HTML, one stylesheet and images", () => {
+test("S-3 the designed page's policy adds the site's own fonts, and nothing else", () => {
+  expect(PAGE_POLICY).toBe(
+    "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'",
+  );
+});
+
+test("NFR-05 the build holds no script: HTML, stylesheets, fonts and images", () => {
   const files = readdirSync(SITE, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile())
     .map((entry) => entry.name);
   const kinds = new Set(files.map((name) => name.split(".").pop()));
-  expect([...kinds].sort()).toEqual(["css", "html", "png", "txt", "xml"]);
-  expect(files.filter((name) => name.endsWith(".css"))).toHaveLength(1);
+  expect([...kinds].sort()).toEqual([
+    "css",
+    "html",
+    "ico",
+    "png",
+    "svg",
+    "txt",
+    "webp",
+    "woff2",
+    "xml",
+  ]);
 });
 
-test("FR-24 the stylesheet uses the browser's own fonts and colours", () => {
-  const css = readdirSync(SITE, { recursive: true })
-    .map(String)
-    .filter((path) => path.endsWith(".css"))
+test("FR-24 no web font: the sober pages share one stylesheet, which is not the designed page's", () => {
+  const sober = new Set(SOBER_FILES.flatMap(stylesheets));
+  const designed = new Set(LANDING_FILES.flatMap(stylesheets));
+  expect(sober.size).toBe(1);
+  expect(designed.size).toBe(1);
+  expect([...sober]).not.toEqual([...designed]);
+});
+
+test("FR-24 the sober pages' stylesheet uses the browser's own fonts and colours", () => {
+  const css = stylesheets("index.html")
     .map((path) => built(path))
     .join("");
   expect(css).toMatch(/color-scheme:\s*light dark/);

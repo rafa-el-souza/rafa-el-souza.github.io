@@ -5,7 +5,7 @@ import { gzipSync } from "node:zlib";
 import { describe, expect, test } from "vitest";
 
 import { LANGUAGES, LOCALES } from "../src/content/site.ts";
-import { SITE, rootPage, tags } from "./built.ts";
+import { SITE, built, landingFile, tags } from "./built.ts";
 
 /** NFR-01's budgets, in bytes compressed with gzip (1 kB = 1000 bytes). */
 const BUDGET = {
@@ -64,9 +64,14 @@ test("NFR-01 all the CSS and all the JavaScript, each within its budget", () => 
   );
 });
 
-describe.each(LANGUAGES)("%s", (language) => {
-  const page = `${LOCALES[language].path.slice(1)}index.html`;
-  const { first, later } = loads(page, rootPage(language));
+/** Each language's two pages: the sober one at the root, and the designed one. */
+const PAGES = LANGUAGES.flatMap((language) => [
+  `${LOCALES[language].path.slice(1)}index.html`,
+  landingFile(language),
+]);
+
+describe.each(PAGES)("%s", (page) => {
+  const { first, later } = loads(page, built(page));
 
   test("NFR-01 the HTML within 20 kB, the first view within 200 kB, everything within 600 kB", () => {
     expect(gzipped(page)).toBeLessThanOrEqual(BUDGET.html);

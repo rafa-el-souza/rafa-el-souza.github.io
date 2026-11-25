@@ -1,0 +1,927 @@
+/*
+ * The designed page (docs/visual.md): the tokens, the type, the layout, the
+ * components and the few things that move. A value changes in visual.md
+ * first, then here. Lengths are in rem, over a root of 18 px at the
+ * browser's default; the widths in the media queries count in the browser's
+ * own 16 px, as media queries do.
+ */
+
+@font-face {
+  font-family: "Fira Sans";
+  src: url("./fonts/fira-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Sans";
+  src: url("./fonts/fira-sans-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Sans";
+  src: url("./fonts/fira-sans-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- tokens: five roles and two derived ones, in two themes (FR-13) ---------- */
+
+:root {
+  color-scheme: light dark;
+  --bg: #fbf9f6;
+  --surface: #ffffff;
+  --ink: #231f1e;
+  --muted: #6c645f;
+  --rule: #e2dbd4;
+  --accent: #b8182b;
+  --on-accent: #ffffff;
+  --font:
+    "Fira Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
+    Arial, sans-serif;
+
+  font-size: 112.5%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141111;
+    --surface: #1e1a1a;
+    --ink: #f3eeea;
+    --muted: #ada39d;
+    --rule: #352e2d;
+    --accent: #ff8585;
+    --on-accent: #2a0a0d;
+  }
+}
+
+/* ---------- base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.12em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 0.2rem;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- type ---------- */
+
+h1 {
+  font-size: clamp(1.75rem, 3.5vw + 0.4rem, 2.6rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  color: var(--accent);
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.lead {
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* ---------- layout: the text's column, the wider pictures ---------- */
+
+.wrap,
+.wide,
+.divider {
+  width: min(100% - 2.5rem, 46.9rem);
+  margin-inline: auto;
+}
+
+.wide {
+  width: min(100% - 2.5rem, 64rem);
+}
+
+/* ---------- the skip link and the header ---------- */
+
+.skip {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 1.25rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-top: 0;
+  border-radius: 0 0 0.4rem 0.4rem;
+  background: var(--surface);
+  font-size: 0.83rem;
+  font-weight: 600;
+  translate: 0 -120%;
+}
+
+.skip:focus {
+  translate: 0 0;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+  padding-block: 1.5rem;
+}
+
+.wordmark,
+.summary-name {
+  color: var(--ink);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark {
+  font-size: 1.15rem;
+}
+
+.wordmark span,
+.summary-name span {
+  margin-left: 0.4rem;
+  color: var(--muted);
+  font-size: 0.83rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.header-links,
+.languages {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+}
+
+.header-links {
+  font-size: 0.83rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.header-links a {
+  padding-block: 0.35rem;
+  text-decoration: none;
+}
+
+.header-links a:hover {
+  text-decoration: underline;
+}
+
+.languages [aria-current] {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ---------- the Opening, and the block of facts and actions under it ---------- */
+
+/*
+ * Where there is no card, the Opening and its block take the first screen
+ * whole, so that the next section starts below it: at least the viewport's
+ * height less the header's, counted a little short on purpose.
+ */
+.first {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - 4.5rem);
+  min-height: calc(100svh - 4.5rem);
+}
+
+.opening {
+  padding-block: 3.2rem 0;
+  text-align: center;
+}
+
+.role {
+  margin-top: 1.1rem;
+  color: var(--muted);
+  font-size: 1.3rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.role-name {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.summary {
+  padding-block: 2rem 3.6rem;
+  text-align: center;
+}
+
+.summary-name {
+  display: none;
+}
+
+/*
+ * The three facts where there is no card: three columns between two
+ * hairlines, each fact's first words as a short heading over the rest.
+ */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.8rem;
+  padding-block: 1.1rem;
+  border-block: 1px solid var(--rule);
+  text-align: left;
+}
+
+.fact-lead {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.fact-joint {
+  display: none;
+}
+
+.fact-rest {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.availability {
+  margin-top: 1.4rem;
+  /* no short last line; balancing it broke "back-end" at its hyphen */
+  text-wrap: pretty;
+}
+
+.availability .small {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 1.6rem;
+}
+
+.button {
+  display: inline-block;
+  min-width: 11rem;
+  padding: 0.72rem 1.3rem;
+  border: 2px solid var(--accent);
+  border-radius: 0.4rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button.quiet {
+  background: transparent;
+  color: var(--accent);
+}
+
+.button:hover {
+  filter: brightness(1.12);
+}
+
+.button:active {
+  filter: brightness(0.94);
+}
+
+/* the two profiles, each a mark in the text's colour inside a target of its own */
+.profiles {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.profiles a {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--ink);
+  place-items: center;
+}
+
+.profiles a:hover {
+  color: var(--accent);
+}
+
+.icon {
+  width: 1.8rem;
+  height: 1.8rem;
+  fill: currentColor;
+}
+
+/* ---------- sections ---------- */
+
+.section {
+  padding-block: 3.4rem;
+  /* an address that names the section opens with its heading near the top (FR-04) */
+  scroll-margin-top: -1.9rem;
+}
+
+.divider {
+  height: 0;
+  margin-block: 0;
+  border: 0;
+  border-top: 2px dashed var(--rule);
+}
+
+.section .lead {
+  margin-top: 0.7rem;
+}
+
+.section .wrap > p,
+.section.wrap > p {
+  margin-top: 1rem;
+}
+
+.section .wrap > .lead,
+.section.wrap > .lead {
+  margin-top: 0.7rem;
+}
+
+figure {
+  margin-top: 2rem;
+}
+
+figure img {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+}
+
+figcaption {
+  margin-top: 0.6rem;
+  text-align: center;
+}
+
+.figures {
+  width: 100%;
+  margin-top: 2rem;
+  border-collapse: collapse;
+}
+
+.figures td {
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--rule);
+  vertical-align: baseline;
+}
+
+.figures tr:last-child td {
+  border-bottom: 1px solid var(--rule);
+}
+
+.figures .value {
+  width: 1%;
+  padding-right: 1.4rem;
+  font-size: 1.45rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.figures .label {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.section .wrap > .as-of {
+  margin-top: 0.4rem;
+  text-align: right;
+}
+
+.section .wrap > .stack {
+  margin-top: 1.4rem;
+}
+
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+
+.pair .button {
+  flex: 1 1 11rem;
+}
+
+.pair .more {
+  flex-basis: 100%;
+  padding-block: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ---------- Pendulum's facade: a still, a play control, a close control ---------- */
+
+.facade {
+  position: relative;
+}
+
+.facade img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.play {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  width: 4.2rem;
+  height: 4.2rem;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.92);
+  cursor: pointer;
+  place-items: center;
+}
+
+.play::before {
+  margin-left: 0.3rem;
+  border-block: 0.7rem solid transparent;
+  border-left: 1.1rem solid #111111;
+  content: "";
+}
+
+.play:hover {
+  scale: 1.06;
+}
+
+.play:focus-visible {
+  outline-color: #ffffff;
+}
+
+.close,
+.copy {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+}
+
+/* ---------- How I work, the Path, Contact ---------- */
+
+.practices {
+  margin-top: 1.6rem;
+}
+
+.practices li {
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--rule);
+}
+
+.practices li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.practice {
+  font-weight: 600;
+}
+
+.practices p {
+  margin-top: 0.2rem;
+}
+
+.entries {
+  margin-top: 0.2rem;
+}
+
+.entries li,
+.open-source {
+  margin-top: 1.4rem;
+}
+
+.entries h3 {
+  text-wrap: wrap;
+}
+
+.entries p,
+.open-source p {
+  margin-top: 0.2rem;
+}
+
+.open-source p + p {
+  margin-top: 0.6rem;
+}
+
+.period {
+  margin-right: 0.5rem;
+  color: var(--muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.contact {
+  text-align: center;
+}
+
+.contact .lead {
+  text-wrap: balance;
+}
+
+/* the two CV buttons are equals: the same width side by side, or one above the other */
+.contact .button {
+  flex: 0 1 17rem;
+}
+
+.contact .address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.4rem 0.8rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.contact footer {
+  margin-top: 2.5rem;
+}
+
+.contact footer p {
+  margin-top: 0.5rem;
+}
+
+/* ---------- phone-sized: the actions come first, so that the first screen answers (FR-14) ---------- */
+
+@media (width < 40rem) {
+  .header {
+    padding-block: 1rem;
+  }
+
+  .wordmark span {
+    display: none;
+  }
+
+  .header-links,
+  .languages {
+    gap: 0.9rem;
+  }
+
+  .first {
+    min-height: calc(100vh - 3.5rem);
+    min-height: calc(100svh - 3.5rem);
+  }
+
+  .opening {
+    padding-block: 1.2rem 0;
+  }
+
+  h1 {
+    font-size: 1.45rem;
+  }
+
+  .role {
+    margin-top: 0.7rem;
+    font-size: 1rem;
+  }
+
+  .summary {
+    display: flex;
+    flex-direction: column;
+    padding-block: 0 2.6rem;
+  }
+
+  .summary .actions {
+    order: 1;
+    flex-wrap: nowrap;
+    margin-top: 1.1rem;
+  }
+
+  /* side by side and equally tall, each label in the middle of its button */
+  .summary .button {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding-inline: 0.5rem;
+  }
+
+  .summary .profiles {
+    order: 2;
+    margin-top: 0.4rem;
+  }
+
+  .summary .availability {
+    order: 3;
+    margin-top: 0.8rem;
+  }
+
+  /* no room for columns: the facts are lines again, their first words still standing out */
+  .summary .facts {
+    display: block;
+    order: 4;
+    width: 100%;
+    margin-top: 1.4rem;
+    padding-block: 0;
+    border-block: 0;
+  }
+
+  .facts li {
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .facts li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .fact-lead,
+  .fact-joint,
+  .fact-rest {
+    display: inline;
+    margin-top: 0;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .period {
+    display: block;
+  }
+}
+
+/* ---------- wide: two columns, and the block becomes a card that stays (FR-05) ---------- */
+
+@media (width >= 75rem) {
+  .shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    align-items: start;
+    column-gap: 3rem;
+    width: min(100% - 2.5rem, 72rem);
+    margin-inline: auto;
+  }
+
+  /* the Opening and its block are items of the grid themselves */
+  .first {
+    display: contents;
+  }
+
+  .shell > *,
+  .first > * {
+    grid-column: 1;
+  }
+
+  .wrap {
+    width: min(100%, 46.9rem);
+    margin-inline: 0;
+  }
+
+  .wide,
+  .divider {
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  .opening {
+    padding-block: 3.2rem 3.6rem;
+    text-align: left;
+  }
+
+  /* beside every row of the text: the six sections and the five rules between them */
+  .first > .summary {
+    position: sticky;
+    top: 4.6rem;
+    grid-row: 1 / span 11;
+    grid-column: 2;
+    width: auto;
+    margin-top: 3.2rem;
+    padding: 1.2rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.6rem;
+    background: var(--surface);
+    box-shadow: 0 8px 28px -18px rgb(0 0 0 / 0.45);
+    font-size: 0.86rem;
+    text-align: left;
+  }
+
+  /* in the card the facts are plain lines, each the sentence as written */
+  .summary .facts {
+    display: block;
+    padding-block: 0;
+    border-block: 0;
+  }
+
+  .summary .facts li {
+    padding-block: 0.45rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .summary .facts li:first-child {
+    padding-top: 0;
+  }
+
+  .fact-lead,
+  .fact-joint,
+  .fact-rest {
+    display: inline;
+    margin-top: 0;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+
+  .summary .availability {
+    margin-top: 0.9rem;
+    text-wrap: wrap;
+  }
+
+  .summary .actions {
+    display: block;
+    margin-top: 0.8rem;
+  }
+
+  .summary .button {
+    display: block;
+    min-width: 0;
+    margin-top: 0.6rem;
+  }
+
+  /*
+   * The name above the card: outside the card's box, so that nothing
+   * changes size or place when it appears. It shows once the header has
+   * left the viewport, which a script reports (FR-07: absent without one).
+   */
+  .summary-name {
+    display: block;
+    position: absolute;
+    bottom: calc(100% + 0.75rem);
+    left: 0.1rem;
+    visibility: hidden;
+    opacity: 0;
+    font-size: 0.95rem;
+  }
+
+  .summary-name span {
+    font-size: 0.78rem;
+  }
+
+  [data-header="away"] .summary-name {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+/* ---------- motion: the whole list of FR-08, and nothing when less is asked for (FR-10) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  a {
+    transition:
+      text-decoration-thickness 120ms ease-out,
+      color 120ms ease-out;
+  }
+
+  .button {
+    transition: filter 120ms ease-out;
+  }
+
+  .play {
+    transition: scale 120ms ease-out;
+  }
+
+  /* the entrance (FR-09): three steps, on a load at the page's top, and never with an address that names a section */
+  html:not(:has(:target)) .enter {
+    animation: rise 280ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  html:not(:has(:target)) .enter-2 {
+    animation-delay: 70ms;
+  }
+
+  html:not(:has(:target)) .enter-3 {
+    animation-delay: 140ms;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0.01;
+      translate: 0 8px;
+    }
+  }
+
+  @media (width >= 75rem) {
+    .summary-name {
+      translate: 0 6px;
+      transition:
+        opacity 200ms ease-out,
+        translate 200ms ease-out,
+        visibility 0s linear 200ms;
+    }
+
+    [data-header="away"] .summary-name {
+      translate: 0 0;
+      transition-delay: 0s;
+    }
+  }
+}

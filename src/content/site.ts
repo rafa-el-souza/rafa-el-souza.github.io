@@ -67,3 +67,109 @@ export function shareImageUrl(language: Language): string {
 
 /** The preview image's size, in pixels. */
 export const SHARE_IMAGE = { width: 1200, height: 630 } as const;
+
+/**
+ * Where the designed page is published before launch (docs/design.md §8,
+ * §9): marked `noindex` and outside the sitemap, while the root serves the
+ * sober page.
+ */
+export const PREVIEW_PATH = "/preview/";
+
+/** The language links as the header shows them; the languages' names are their titles. */
+export const SHORT_NAMES: Readonly<Record<Language, string>> = {
+  pt: "PT",
+  en: "EN",
+  es: "ES",
+};
+
+/** Each language's own name, in that language. */
+export const LANGUAGE_NAMES: Readonly<Record<Language, string>> = {
+  pt: "Português",
+  en: "English",
+  es: "Español",
+};
+
+/** The six sections, in the page's order (FR-01). */
+export const SECTIONS = [
+  "opening",
+  "balcao",
+  "pendulum",
+  "method",
+  "path",
+  "contact",
+] as const;
+export type Section = (typeof SECTIONS)[number];
+
+/** The fragment of each section in each language (FR-04). */
+export const FRAGMENTS: Readonly<
+  Record<Section, Readonly<Record<Language, string>>>
+> = {
+  opening: { pt: "abertura", en: "opening", es: "apertura" },
+  balcao: { pt: "balcao", en: "balcao", es: "balcao" },
+  pendulum: { pt: "pendulum", en: "pendulum", es: "pendulum" },
+  method: { pt: "como-trabalho", en: "how-i-work", es: "como-trabajo" },
+  path: { pt: "trajetoria", en: "path", es: "trayectoria" },
+  contact: { pt: "contato", en: "contact", es: "contacto" },
+};
+
+const GITHUB = "https://github.com/rafa-el-souza";
+
+/** Where the designed page's links lead. */
+export const LINKS = {
+  balcao: {
+    demo: ADDRESSES.balcao,
+    code: `${GITHUB}/balcao`,
+    design: `${GITHUB}/balcao/blob/main/docs/design.md`,
+  },
+  pendulum: {
+    open: ADDRESSES.pendulum,
+    code: `${GITHUB}/pendulum`,
+    check: `${GITHUB}/pendulum/tree/main/physics`,
+  },
+  /** The evidence of each practice, in the copy's order. */
+  practices: [
+    `${GITHUB}/balcao/blob/main/docs/design.md`,
+    `${GITHUB}/balcao/tree/main/docs/adr`,
+    `${GITHUB}/balcao/blob/main/docs/adr/0013-review-policy-own-finder-verifier-reach-triage.md`,
+    `${GITHUB}/balcao/blob/main/evals/scorecard.md`,
+  ],
+  /** This site's repository. */
+  source: `${GITHUB}/rafa-el-souza.github.io`,
+} as const;
+
+/** A word of a line of copy that is a link, and where it leads. */
+export interface InlineLink {
+  readonly text: string;
+  readonly href: string;
+}
+
+/** The links inside each open-source line of the Path, in the copy's order. */
+export const OPEN_SOURCE_LINKS: readonly (readonly InlineLink[])[] = [
+  [{ text: "#15451", href: "https://github.com/rubocop/rubocop/pull/15451" }],
+  [
+    { text: "sandbox-ai", href: `${GITHUB}/sandbox-ai` },
+    { text: "vmlease", href: `${GITHUB}/vmlease` },
+    { text: "vmseed", href: `${GITHUB}/vmseed` },
+  ],
+];
+
+/** The languages the CV exists in (FR-18). */
+export type CvLanguage = "pt" | "en";
+
+/** The CV files, served from this site; their addresses never change (FR-18). */
+export const CV_FILES: Readonly<Record<CvLanguage, string>> = {
+  pt: "/cv/rafa-souza-cv-pt.pdf",
+  en: "/cv/rafa-souza-cv-en.pdf",
+};
+
+/**
+ * Which CV each page offers: its own language's, and the other one. The
+ * Spanish page offers the English file (OD-5).
+ */
+export const CV_OFFER: Readonly<
+  Record<Language, { readonly own: CvLanguage; readonly other: CvLanguage }>
+> = {
+  pt: { own: "pt", other: "en" },
+  en: { own: "en", other: "pt" },
+  es: { own: "en", other: "pt" },
+};
