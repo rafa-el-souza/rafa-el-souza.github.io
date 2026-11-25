@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 
 import { PAGE_COPY } from "../src/content/page/copy.ts";
-import { PIECE } from "../src/content/site.ts";
+import { LANGUAGES, PIECE } from "../src/content/site.ts";
 import {
   PIECE_ORIGIN,
   designed,
@@ -17,12 +17,14 @@ import {
 } from "./designed.ts";
 import { collectErrors } from "./errors.ts";
 
-// Pendulum's facade (docs/design.md FR-15, decisions 24 and 28): a still
-// with a play control; the live piece, framed from Pendulum's own site, only
+// Pendulum's facade (docs/design.md FR-15, decisions 24, 28 and 32): a
+// still with a play control, which a click anywhere on the still activates
+// while it shows; the live piece, framed from Pendulum's own site, only
 // when the reader asks, in the still's place, with a close control; and the
 // still again on close, on Escape and out of view. Each test starts where
-// the recording has been stopped with its own control (recording.spec.ts
-// tests the recording). Pendulum's site is never requested: the guard
+// the recording has been stopped with its own control, but the one of a
+// click while it plays (recording.spec.ts tests the recording). Pendulum's
+// site is never requested: the guard
 // answers its origin with a stub page (designed.ts).
 
 test.use({ viewport: { width: 1280, height: 720 } });
@@ -34,6 +36,42 @@ async function atPendulum(page: Page): Promise<void> {
   await page.goto(designed("en"));
   await settled(page);
   await toTheStill(page);
+}
+
+/** Scrolls so that Pendulum's figure is in the middle of the viewport. */
+async function centreTheFigure(page: Page): Promise<void> {
+  const top = await page.locator("figure.facade").evaluate((figure) => {
+    const box = figure.getBoundingClientRect();
+    return box.top + window.scrollY - (window.innerHeight - box.height) / 2;
+  });
+  await scrollTo(page, top);
+}
+
+/** The still's box, in the viewport's coordinates. */
+async function stillBox(page: Page) {
+  const box = await page.locator("figure.facade img").boundingBox();
+  if (box === null) throw new Error("the still has no box");
+  return box;
+}
+
+/**
+ * What is under each of a list of points: the play control (its own box or
+ * the hit area it lays over the still), or else the element's name.
+ */
+async function under(
+  page: Page,
+  points: readonly (readonly [number, number])[],
+): Promise<string[]> {
+  return page.evaluate(
+    (each) =>
+      each.map(([x, y]) => {
+        const element = document.elementFromPoint(x, y);
+        return element?.matches("button.play")
+          ? "play"
+          : (element?.localName ?? "");
+      }),
+    points,
+  );
 }
 
 test("FR-15 the still shows a play control, and nothing is framed or requested before the reader activates it", async ({
@@ -80,6 +118,127 @@ test("FR-15 activating the play control puts the live piece from Pendulum's own 
     .poll(() => away.map((address) => new URL(address).origin))
     .toEqual([PIECE_ORIGIN]);
   expect(errors).toEqual([]);
+});
+
+for (const language of LANGUAGES) {
+  test(`FR-15 ${language}: with the play control showing, a click at a corner of the still frames the piece as the control does, and puts the focus on the close control`, async ({
+    page,
+    away,
+  }) => {
+    const errors = collectErrors(page);
+    const words = PAGE_COPY[language].pendulum;
+    await page.goto(designed(language));
+    await settled(page);
+    await toTheStill(page);
+    await centreTheFigure(page);
+    const play = page.getByRole("button", { name: words.play });
+    await expect(play).toBeVisible();
+    const still = await stillBox(page);
+    // a corner of the still, far from the round control at its centre
+    const corner = [still.x + 8, still.y + 8] as const;
+    expect(await under(page, [corner])).toEqual(["play"]);
+    await page.mouse.click(...corner);
+    const frame = page.locator("figure.facade iframe");
+    await expect(frame).toBeVisible();
+    await expect(frame).toHaveAttribute("src", PIECE);
+    await expect(frame).toHaveAttribute("title", words.title);
+    expect(await frame.boundingBox()).toEqual(still);
+    await expect(page.getByRole("button", { name: words.close })).toBeFocused();
+    await expect(play).toBeHidden();
+    // with the piece there, the corner is the piece's, as before
+    expect(await under(page, [corner])).toEqual(["iframe"]);
+    await expect
+      .poll(() => away.map((address) => new URL(address).origin))
+      .toEqual([PIECE_ORIGIN]);
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const motion of ["no-preference", "reduce"] as const) {
+  test.describe(`with ${motion === "reduce" ? "reduced motion" : "motion"}`, () => {
+    test.use({ reducedMotion: motion });
+
+    test(`FR-15 with ${motion === "reduce" ? "reduced motion" : "motion"}, the still answers a click on the whole of its box and nowhere beyond, at rest and while the pointer on it grows the round control, which keeps its own box; the pointer there is a hand`, async ({
+      page,
+    }) => {
+      await atPendulum(page);
+      await centreTheFigure(page);
+      await page.mouse.move(0, 0);
+      await settled(page);
+      const play = page.locator("button.play");
+      const still = await stillBox(page);
+      const right = still.x + still.width;
+      const bottom = still.y + still.height;
+      const middle = [still.x + still.width / 2, still.y + still.height / 2];
+      const [across = 0, down = 0] = middle;
+      // the four corners, just inside; and just beyond each edge
+      const inside = [
+        [still.x + 1.5, still.y + 1.5],
+        [right - 1.5, still.y + 1.5],
+        [still.x + 1.5, bottom - 1.5],
+        [right - 1.5, bottom - 1.5],
+      ] as const;
+      const beyond = [
+        [still.x - 3, down],
+        [right + 3, down],
+        [across, still.y - 3],
+        [across, bottom + 3],
+      ] as const;
+      // the round control as it was: 4.2 rem across, at the still's centre
+      const rem = await page.evaluate(() =>
+        parseFloat(getComputedStyle(document.documentElement).fontSize),
+      );
+      const disc = await play.boundingBox();
+      expect(disc?.width).toBeCloseTo(4.2 * rem, 1);
+      expect(disc?.height).toBeCloseTo(4.2 * rem, 1);
+      expect((disc?.x ?? 0) + (disc?.width ?? 0) / 2).toBeCloseTo(across, 0);
+      expect((disc?.y ?? 0) + (disc?.height ?? 0) / 2).toBeCloseTo(down, 0);
+      expect(await under(page, inside)).toEqual([
+        "play",
+        "play",
+        "play",
+        "play",
+      ]);
+      expect(await under(page, beyond)).not.toContain("play");
+
+      // the pointer on the still, at a corner: the round control grows, and
+      // what answers a click is still the still's box
+      await page.mouse.move(still.x + 8, still.y + 8);
+      await settled(page);
+      await expect(play).toHaveCSS("scale", "1.06");
+      expect(await under(page, inside)).toEqual([
+        "play",
+        "play",
+        "play",
+        "play",
+      ]);
+      expect(await under(page, beyond)).not.toContain("play");
+      expect(
+        await play.evaluate(
+          (button) => getComputedStyle(button, "::after").cursor,
+        ),
+      ).toBe("pointer");
+      await expect(play).toHaveCSS("cursor", "pointer");
+    });
+  });
+}
+
+test("FR-15 while the recording plays, a click on the still meets the recording, not the play control, and frames nothing", async ({
+  page,
+}) => {
+  await page.goto(designed("en"));
+  await settled(page);
+  await centreTheFigure(page);
+  await expect(
+    page.getByRole("button", { name: copy.pendulum.stop }),
+  ).toBeVisible();
+  await expect(page.locator("button.play")).toBeHidden();
+  const still = await stillBox(page);
+  const corner = [still.x + 8, still.y + 8] as const;
+  expect(await under(page, [corner])).toEqual(["video"]);
+  await page.mouse.click(...corner);
+  await page.waitForTimeout(300);
+  await expect(page.locator("iframe")).toHaveCount(0);
 });
 
 test("FR-15 the close control brings the still back, and puts the focus on the play control", async ({
@@ -229,7 +388,8 @@ test.describe("on a touch screen", () => {
   }) => {
     // only Chromium lets a test drag a finger across the page; the others
     // are checked for what makes this hold: nothing on the still takes the
-    // touch before the reader starts the piece
+    // touch before the reader starts the piece, the play control's hit area
+    // over it included (decision 32)
     await atPendulum(page);
     const still = page.locator("figure.facade img");
     await expect(still).toHaveCSS("touch-action", "auto");
@@ -237,6 +397,7 @@ test.describe("on a touch screen", () => {
       "touch-action",
       "auto",
     );
+    await expect(page.locator("button.play")).toHaveCSS("touch-action", "auto");
     test.skip(
       browserName !== "chromium",
       "a touch drag can be synthesised in Chromium only",
@@ -244,9 +405,11 @@ test.describe("on a touch screen", () => {
     const box = await still.boundingBox();
     const before = await page.evaluate(() => window.scrollY);
     const session = await page.context().newCDPSession(page);
-    // a finger put on the still, away from the play control, and drawn upwards
+    // a finger put on the still, away from the round control but on the
+    // hit area it lays over the still, and drawn upwards
     const x = (box?.x ?? 0) + (box?.width ?? 0) / 4;
     const from = (box?.y ?? 0) + (box?.height ?? 0) * 0.8;
+    expect(await under(page, [[x, from]])).toEqual(["play"]);
     const touch = (type: "touchStart" | "touchMove" | "touchEnd", y: number) =>
       session.send("Input.dispatchTouchEvent", {
         type,

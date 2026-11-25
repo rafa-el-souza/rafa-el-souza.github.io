@@ -458,6 +458,43 @@ the author kept the accent.
 only while pointed at, as the accent marks what can be activated across
 the page (`visual.md` §2).
 
+## 32. The two project pictures answer a click
+
+*2026-11-25.* A click or a tap on Balcão's capture opens the demo, as the
+section's first action does. A click or a tap anywhere on Pendulum's
+still, while its play control shows, does what that control does. The
+author chose both. Offered at the same time and left out: the Opening's
+facts as links to their sections. Not
+recommended, and not built: the section titles as links, Balcão's figures
+as links to their evidence, the employers' names in the Path as links.
+
+Nothing is added for the keyboard or for assistive technology, which
+already have the action and the play control; the capture keeps its
+alternative text, and each section still has one link to its demo in the
+Tab order.
+
+**Why.** A picture of an interface invites a click, and a still with a
+play control at its centre is read as one large control; a reader who
+clicks either and gets nothing takes the page for broken. The actions
+under each picture stay, because a picture that is a link does not say so
+to everyone.
+
+## 33. The build is merged when hardening starts
+
+*2026-11-25.* The pull request that brings the designed page to `main` is
+merged only after the author's session on the content, his approval of
+version 2's documents, and with his CV files in place of the placeholders.
+Until then the work is committed locally and not pushed. The author chose
+this over the alternative, merging at once with CI keeping the preview
+and the CV files out of what it publishes.
+
+**Why.** CI publishes what is on `main`, so merging the build publishes
+the preview, the CV addresses, the new page for unknown addresses and the
+favicon on the live domain; and the repository is public, so a push
+alone shows copy the author has not approved, which this repository's
+rules do not allow. Decision 23 already publishes the preview "only for
+hardening"; this entry says which event that is.
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.

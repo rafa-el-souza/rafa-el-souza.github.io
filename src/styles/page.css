@@ -513,10 +513,32 @@ figcaption {
   font-weight: 600;
 }
 
+/*
+ * Balcão's capture opens the demo (FR-15, decision 32): an empty link laid
+ * over the picture, in the picture's own cell of the figure, so that it
+ * takes the picture's box and no more. It draws nothing but the pointer's
+ * hand, which WebKit does not give a link by itself; the section's first
+ * action is the link the keyboard and assistive technology meet.
+ */
+.capture {
+  display: grid;
+}
+
+.capture > img,
+.capture > a {
+  grid-area: 1 / 1;
+}
+
+.capture > a {
+  cursor: pointer;
+}
+
 /* ---------- Pendulum's facade: a still, its recording, a play control, a stop control, a close control ---------- */
 
+/* the figure is the query container that the play control's hit area takes its size from */
 .facade {
   position: relative;
+  container-type: inline-size;
 }
 
 .facade img {
@@ -544,6 +566,27 @@ figcaption {
   border-block: 0.7rem solid transparent;
   border-left: 1.1rem solid #111111;
   content: "";
+}
+
+/*
+ * While the play control shows, a click or a tap anywhere on the still is
+ * one on the control (FR-15, decision 32): an empty box of the control's,
+ * of the still's size and ratio, centred on the control, which is centred
+ * on the still. It draws nothing. The control's growth on hover is undone
+ * for it, at the same pace, so that it keeps to the still's box.
+ */
+.play::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100cqw;
+  aspect-ratio: 16 / 9;
+  translate: -50% -50%;
+  content: "";
+}
+
+.play:hover::after {
+  scale: calc(1 / 1.06);
 }
 
 /* while the recording plays: a smaller round control at the box's bottom right, two dark bars on white */
@@ -984,6 +1027,7 @@ figcaption {
   }
 
   .play,
+  .play::after,
   .stop {
     transition: scale 120ms ease-out;
   }
@@ -1107,12 +1151,14 @@ figcaption {
 
   /*
    * The language links and the header's CV link, whose file the Opening
-   * prints too; the controls of Pendulum's figure, and what else only works
-   * on a screen.
+   * prints too; the link over Balcão's capture, whose address the section's
+   * first action prints; the controls of Pendulum's figure, and what else
+   * only works on a screen.
    */
   .skip,
   .header-links,
   .summary-name,
+  .capture > a,
   .play,
   .stop,
   .close,

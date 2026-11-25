@@ -57,6 +57,8 @@ for (const viewport of WIDTHS) {
         'header a[href$=".pdf"]',
         ".skip",
         ".summary-name",
+        // the link over Balcão's capture, whose address the section's first action prints
+        "figure.capture > a",
         "button.play",
         "button.stop",
         "button.close",

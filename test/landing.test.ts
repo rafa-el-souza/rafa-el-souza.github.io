@@ -9,6 +9,7 @@ import {
   CV_OFFER,
   FRAGMENTS,
   LANGUAGES,
+  LINKS,
   LOCALES,
   ORIGIN,
   PREVIEW_PATH,
@@ -90,6 +91,29 @@ describe.each(LANGUAGES)("the designed page in %s", (language) => {
     expect(names).toHaveLength(1);
     expect(names[0]?.tabindex).toBe("-1");
     expect(names[0]?.["aria-hidden"]).toBe("true");
+  });
+
+  test("FR-15 NFR-04 Balcão's capture holds an empty link to where the section's first action leads, beside the picture and not around it, no stop of the keyboard's and not read; the picture keeps its text", () => {
+    const figure =
+      /<figure class="wide capture">([\s\S]*?)<\/figure>/.exec(html)?.[1] ?? "";
+    const section =
+      new RegExp(
+        `<section[^>]* id="${FRAGMENTS.balcao[language]}"[\\s\\S]*?</section>`,
+      ).exec(html)?.[0] ?? "";
+    const [action] = tags(section, "a").filter(
+      (link) => link.class === "button",
+    );
+    expect(action?.href).toBe(LINKS.balcao.demo);
+    // the only attributes it has: the action's address, and those that keep it from the keyboard and from being read
+    expect(tags(figure, "a")).toEqual([
+      { href: action?.href, tabindex: "-1", "aria-hidden": "true" },
+    ]);
+    expect(figure).toMatch(/<a [^>]*><\/a>/);
+    // the picture, beside the link and not inside it, with its text
+    expect(tags(figure, "img").map((image) => image.alt)).toEqual([
+      copy.balcao.alt,
+    ]);
+    expect(figure).toMatch(/<img [^>]*\/>\s*<a /);
   });
 
   test("FR-18 every link to a CV file says the file's language and that it is a PDF", () => {

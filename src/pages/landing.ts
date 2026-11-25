@@ -117,7 +117,10 @@ function figures(rows: readonly Figure[], asOf: string): string {
  * viewport tall enough to hold it, a card that stays. The card's block is a
  * named group that follows the Opening's section (FR-05); the name above
  * the card repeats the header's link, so it is neither a stop of the
- * keyboard's nor read a second time. It is a complete document without any
+ * keyboard's nor read a second time. So is the empty link laid over
+ * Balcão's capture, which repeats the section's first action for a click on
+ * the picture, while the picture keeps its alternative text (FR-15,
+ * decision 32). It is a complete document without any
  * script (FR-07): its one script, deferred, only shows the controls the
  * HTML holds hidden and sets states the stylesheet knows (§6.5). Every
  * relative link also carries its whole final address, which the page
@@ -226,6 +229,7 @@ export function landingPage(language: Language, base = "/"): string {
         </div>
         <figure class="wide capture">
           ${picture(CAPTURE, copy.balcao.alt)}
+          <a href="${LINKS.balcao.demo}" tabindex="-1" aria-hidden="true"></a>
           <figcaption class="small">${escape(copy.balcao.note)}</figcaption>
         </figure>
         <div class="wrap">

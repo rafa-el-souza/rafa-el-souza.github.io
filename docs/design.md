@@ -331,7 +331,11 @@ closing test checks it with a reader who has seen nothing else.
 **FR-15 The project sections.** Balcão and Pendulum each have a section,
 with FR-01's content. A figure is true on the date shown with it, or links
 to the file that proves it. Balcão's visual is a capture of the live demo;
-its section says the pharmacy is fictional and calls the site a demo.
+its section says the pharmacy is fictional and calls the site a demo. A
+click or a tap on the capture opens the demo, at the address and in the
+way of the section's first action (decision 32); the capture keeps its
+alternative text, and the keyboard and assistive technology meet that
+link once, as the action.
 Pendulum's visual is a still with a play control, and before the still a
 recording (decision 28). The still is the last frame of a recording of
 the piece's start, about ten seconds long, a file this site serves. When
@@ -345,7 +349,9 @@ the play control at once. The recording is asked for only as its section
 nears, and never when the browser asks for reduced motion or to save data:
 then the still and its play control are simply there. (Only some browsers
 can ask to save data; where there is no such signal, reduced motion is
-the one that counts.) Activating the play control puts the live piece, from its
+the one that counts.) While the play control shows, a click or a tap
+anywhere on the still activates it (decision 32); it stays one control,
+drawn as before. Activating the play control puts the live piece, from its
 own site, in the still's place (NFR-05), with a close control beside it,
 and moves the focus to the close control without scrolling. The still
 returns when the reader activates that control, presses Escape with the
@@ -366,6 +372,13 @@ recording and the piece take the still's own box, so nothing shifts.
   video file is requested, and the still and the play control are shown.
 - Given the Pendulum section on a touch device, When the visitor drags
   across the still without having activated it, Then the page scrolls.
+- Given the still with its play control showing, When the visitor clicks
+  a corner of the still, Then the piece is framed as if the control had
+  been activated, and the focus is on the close control.
+- Given the Balcão section in each language, When the visitor clicks the
+  capture, Then the address asked for is the demo's, the one of the
+  section's first action; and the Tab key meets one link to the demo in
+  that section, not two.
 - Given the piece running, When the close control is activated, Then the
   still is back and the focus is on the play control.
 - Given a figure on a project section, Then the content file holds its
@@ -688,8 +701,12 @@ the counter.
   (decision 1).
 - **Before launch.** The root serves the sober page. The designed page is
   built and seen locally, then published under `/preview/`, marked
-  `noindex` and outside the sitemap, for hardening (M4). Launch is one pull
-  request: the designed page moves to the root and the preview goes.
+  `noindex` and outside the sitemap, for hardening (M4). CI publishes
+  whatever is on `main`, so the build's pull request is merged only when
+  hardening starts: after the author's session on the content, his
+  approval of the documents, and with his CV files in the placeholders'
+  place (decision 33). Launch is one pull request: the designed page moves
+  to the root and the preview goes.
 - **Changing the content.** A change to the content files is a pull request
   like any other. CV files are replaced in place.
 - **After a deploy that changes text or tags:** paste the link into a
@@ -721,7 +738,8 @@ since the motion is decided (decision 15).
 
 **Placeholders.** Until the author's CV files arrive, a one-page placeholder
 PDF stands in for each, so that J1 can run from M3. A unit test fails the
-launch pull request while a placeholder is in the build.
+launch pull request while a placeholder is in the build. No placeholder is
+ever published: the files arrive before the build is merged (decision 33).
 
 **The two closing tests.** (1) The thirty-second reader: a reader who has
 seen nothing of the project receives only the first screen, as a picture

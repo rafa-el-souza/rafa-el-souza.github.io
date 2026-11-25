@@ -609,6 +609,9 @@ test.describe("FR-08 what moves", () => {
     expect(moved(still, await placesOfHeld(page, controls))).toEqual([]);
     await page.locator("button.close").click();
     expect(moved(still, await placesOfHeld(page, controls))).toEqual([]);
+    // the pointer, left on the still where the close control was, grows the
+    // play control (decision 32); it is taken off before the next measure
+    await page.mouse.move(0, 0);
 
     // the copy control, saying that it has copied
     const copy = page.locator("button.copy");

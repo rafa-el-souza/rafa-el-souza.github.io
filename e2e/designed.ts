@@ -384,7 +384,9 @@ async function recordingExpected(page: Page): Promise<boolean> {
 /**
  * Scrolls Pendulum's figure into view and, where its recording comes, stops
  * it with its own control: the still and the play control, as they are
- * after the recording.
+ * after the recording. The pointer is then taken off the still, where the
+ * stop control left it: anywhere on the still it grows the play control
+ * (decision 32), and the tests start from the control at rest.
  */
 export async function toTheStill(page: Page): Promise<void> {
   const figure = page.locator("figure.facade");
@@ -394,6 +396,7 @@ export async function toTheStill(page: Page): Promise<void> {
     const stop = figure.locator("button.stop");
     await expect(stop).toBeVisible();
     await stop.click();
+    await page.mouse.move(0, 0);
   }
   await expect(figure.locator("video")).toHaveCount(0);
   await expect(figure.locator("button.play")).toBeVisible();
