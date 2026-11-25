@@ -62,6 +62,7 @@ script runs: [`.npmrc`](.npmrc)). Each check is a script:
 | `npm test` | the unit tests, among them those that read a build of the site: its tags, its policy, its weight |
 | `npm run build` | the site, into `dist/` |
 | `npm run e2e` | every journey in Chromium, Firefox and WebKit, against the build served as GitHub Pages serves it; `npm run e2e:browsers` installs the engines |
+| `npm run e2e:quick` | the same tests in Chromium alone, for working; the three engines stay for before a commit and in CI (decision 36) |
 | `npm run images` | redraws the preview images in `public/og/`, in Chromium |
 
 Once per clone, `git config core.hooksPath .githooks` turns on the

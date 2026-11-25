@@ -28,6 +28,9 @@ for (const language of LANGUAGES) {
     if (browserName === "chromium") {
       await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     }
+    // the page's timers on a clock the test moves, so that the 2 s are
+    // counted on it to the millisecond rather than waited for
+    await page.clock.install();
     await page.goto(designed(language));
     const contact = sectionOf(page, language, "contact");
     // the control by its place, as its name changes
@@ -35,6 +38,7 @@ for (const language of LANGUAGES) {
     await expect(button).toBeVisible();
     // the confirmation laid out unseen under the label, for the control's width, is not part of its name
     await expect(button).toHaveAccessibleName(label);
+    await page.clock.pauseAt(Date.now() + 1000);
     await button.click();
     await expect(button).toHaveText(copied);
     await expect(contact.getByRole("status")).toHaveText(copied);
@@ -49,7 +53,11 @@ for (const language of LANGUAGES) {
       );
     }
     await expect(button).toHaveAccessibleName(copied);
-    await page.waitForTimeout(2100);
+    // still saying so a millisecond before 2 s, and no longer at 2 s
+    await page.clock.runFor(1999);
+    await expect(button).toHaveText(copied);
+    await expect(contact.getByRole("status")).toHaveText(copied);
+    await page.clock.runFor(1);
     await expect(button).toHaveText(label);
     await expect(button).toHaveAccessibleName(label);
     await expect(contact.getByRole("status")).toHaveText("");

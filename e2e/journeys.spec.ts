@@ -109,12 +109,17 @@ test.describe("J2", () => {
       level: 2,
     });
     const seen = new Set<string>();
+    // the headings' boxes read in one call, where a call each took most of the journey's time
     const look = async () => {
       expect(inside(await card.boundingBox(), viewport)).toBe(true);
-      for (const heading of await headings.all()) {
-        if (inside(await heading.boundingBox(), viewport)) {
-          seen.add((await heading.textContent()) ?? "");
-        }
+      const boxes = await headings.evaluateAll((elements) =>
+        elements.map((element) => {
+          const { x, y, width, height } = element.getBoundingClientRect();
+          return { box: { x, y, width, height }, text: element.textContent };
+        }),
+      );
+      for (const { box, text } of boxes) {
+        if (inside(box, viewport)) seen.add(text);
       }
     };
 

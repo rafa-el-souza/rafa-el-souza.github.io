@@ -58,15 +58,24 @@ function pageErrors(errors: readonly string[]): string[] {
   );
 }
 
-/** Scrolls through the whole page in steps a little shorter than the viewport, calling back at each. */
-async function walk(page: Page, each?: () => Promise<void>): Promise<void> {
+/**
+ * Scrolls through the whole page in steps a little shorter than the
+ * viewport, calling back at each. Each step is let run for a while first
+ * (`linger`, in ms), for what a scroll sets off over time: an observer's
+ * report, the transition it starts, a rewritten address.
+ */
+async function walk(
+  page: Page,
+  each?: () => Promise<void>,
+  linger = 60,
+): Promise<void> {
   const height = page.viewportSize()?.height ?? 720;
   const end = await page.evaluate(
     () => document.documentElement.scrollHeight - window.innerHeight,
   );
   for (let top = 0; top <= end + height; top += height * 0.8) {
     await scrollTo(page, Math.min(top, end));
-    await page.waitForTimeout(60);
+    if (linger > 0) await page.waitForTimeout(linger);
     await each?.();
   }
 }
@@ -133,7 +142,9 @@ test.describe("FR-04 an address for each section", () => {
 /**
  * Walks the page and says, at each step, whether the card stays (is not
  * where the document's flow puts it) and whether it is wholly inside the
- * viewport.
+ * viewport. Where the card is, is the stylesheet's alone (`position:
+ * sticky`), laid out with the frame the scroll waits for: no step needs
+ * time beyond it.
  */
 async function cardAlong(
   page: Page,
@@ -145,18 +156,24 @@ async function cardAlong(
       window.scrollY,
   );
   const steps: { stays: boolean; whole: boolean }[] = [];
-  await walk(page, async () => {
-    steps.push(
-      await page.evaluate((top) => {
-        const box = document.querySelector(".summary")?.getBoundingClientRect();
-        if (box === undefined) return { stays: false, whole: false };
-        return {
-          stays: Math.abs(box.top + window.scrollY - top) > 0.5,
-          whole: box.top >= -0.5 && box.bottom <= window.innerHeight + 0.5,
-        };
-      }, natural),
-    );
-  });
+  await walk(
+    page,
+    async () => {
+      steps.push(
+        await page.evaluate((top) => {
+          const box = document
+            .querySelector(".summary")
+            ?.getBoundingClientRect();
+          if (box === undefined) return { stays: false, whole: false };
+          return {
+            stays: Math.abs(box.top + window.scrollY - top) > 0.5,
+            whole: box.top >= -0.5 && box.bottom <= window.innerHeight + 0.5,
+          };
+        }, natural),
+      );
+    },
+    0,
+  );
   return steps;
 }
 

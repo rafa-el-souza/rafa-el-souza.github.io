@@ -18,6 +18,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
+    "e2e:quick": "playwright test --project=chromium",
     "e2e:browsers": "playwright install --with-deps chromium firefox webkit",
     "images": "node scripts/share-images.ts"
   },

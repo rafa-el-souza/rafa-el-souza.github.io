@@ -121,39 +121,37 @@ test("FR-15 activating the play control puts the live piece from Pendulum's own 
   expect(errors).toEqual([]);
 });
 
-for (const language of LANGUAGES) {
-  test(`FR-15 ${language}: with the play control showing, a click at a corner of the still frames the piece as the control does, and puts the focus on the close control`, async ({
-    page,
-    away,
-  }) => {
-    const errors = collectErrors(page);
-    const words = PAGE_COPY[language].pendulum;
-    await page.goto(designed(language));
-    await settled(page);
-    await toTheStill(page);
-    await centreTheFigure(page);
-    const play = page.getByRole("button", { name: words.play });
-    await expect(play).toBeVisible();
-    const still = await stillBox(page);
-    // a corner of the still, far from the play control at its centre
-    const corner = [still.x + 8, still.y + 8] as const;
-    expect(await under(page, [corner])).toEqual(["play"]);
-    await page.mouse.click(...corner);
-    const frame = page.locator("figure.facade iframe");
-    await expect(frame).toBeVisible();
-    await expect(frame).toHaveAttribute("src", PIECE);
-    await expect(frame).toHaveAttribute("title", words.title);
-    expect(await frame.boundingBox()).toEqual(still);
-    await expect(page.getByRole("button", { name: words.close })).toBeFocused();
-    await expect(play).toBeHidden();
-    // with the piece there, the corner is the piece's, as before
-    expect(await under(page, [corner])).toEqual(["iframe"]);
-    await expect
-      .poll(() => away.map((address) => new URL(address).origin))
-      .toEqual([PIECE_ORIGIN]);
-    expect(errors).toEqual([]);
-  });
-}
+// In one language (decision 35): what a click does is the same in each; the
+// words of each language are checked with the play control's, below.
+test("FR-15 with the play control showing, a click at a corner of the still frames the piece as the control does, and puts the focus on the close control", async ({
+  page,
+  away,
+}) => {
+  const errors = collectErrors(page);
+  const words = copy.pendulum;
+  await atPendulum(page);
+  await centreTheFigure(page);
+  const play = page.getByRole("button", { name: words.play });
+  await expect(play).toBeVisible();
+  const still = await stillBox(page);
+  // a corner of the still, far from the play control at its centre
+  const corner = [still.x + 8, still.y + 8] as const;
+  expect(await under(page, [corner])).toEqual(["play"]);
+  await page.mouse.click(...corner);
+  const frame = page.locator("figure.facade iframe");
+  await expect(frame).toBeVisible();
+  await expect(frame).toHaveAttribute("src", PIECE);
+  await expect(frame).toHaveAttribute("title", words.title);
+  expect(await frame.boundingBox()).toEqual(still);
+  await expect(page.getByRole("button", { name: words.close })).toBeFocused();
+  await expect(play).toBeHidden();
+  // with the piece there, the corner is the piece's, as before
+  expect(await under(page, [corner])).toEqual(["iframe"]);
+  await expect
+    .poll(() => away.map((address) => new URL(address).origin))
+    .toEqual([PIECE_ORIGIN]);
+  expect(errors).toEqual([]);
+});
 
 /** The widths at which the play control's words are checked: the narrowest FR-15 names, a phone, and the narrow and wide layouts of NFR-04. */
 const WIDTHS = [
@@ -164,10 +162,11 @@ const WIDTHS = [
 ] as const;
 
 for (const language of LANGUAGES) {
-  test(`FR-15 NFR-04 ${language}: the play control shows the content file's words, whole and on one line at 320, 360, 1024 and 1280 px wide, in the page's typeface, centred on the still, a target of at least 24 × 24 px; and those words are its name, its only one`, async ({
+  test(`FR-15 NFR-04 ${language}: the play control shows the content file's words, whole and on one line at 320, 360, 1024 and 1280 px wide, in the page's typeface, centred on the still, a target of at least 24 × 24 px; and those words are its name, its only one; the close control and the heading that names the piece's frame carry the content file's words too`, async ({
     page,
   }) => {
-    const words = PAGE_COPY[language].pendulum.play;
+    const pendulum = PAGE_COPY[language].pendulum;
+    const words = pendulum.play;
     await page.goto(designed(language));
     await settled(page);
     await toTheStill(page);
@@ -178,6 +177,14 @@ for (const language of LANGUAGES) {
     await expect(
       page.getByRole("button", { name: words, exact: true }),
     ).toHaveCount(1);
+    // what activating it brings, which a click is tested to bring in English:
+    // the close control, named by its words, and the frame, named by the heading
+    const close = page.locator("figure.facade button.close");
+    await expect(close).toHaveText(pendulum.close);
+    await expect(close).not.toHaveAttribute("aria-label");
+    await expect(
+      sectionOf(page, language, "pendulum").getByRole("heading", { level: 2 }),
+    ).toHaveText(pendulum.title);
     for (const viewport of WIDTHS) {
       const at = `${String(viewport.width)} px`;
       await page.setViewportSize(viewport);

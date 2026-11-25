@@ -512,6 +512,48 @@ the piece itself runs here: the action under it opens Pendulum's own
 site. Two words say both what happens and where. As the control's name
 they also serve a reader who does not see the picture.
 
+## 35. Two click tests run in one language
+
+*2026-11-25.* Two browser tests that clicked through the same behaviour
+once per language now click in English alone, still in the three
+engines, and each language's words are checked apart. The click at a
+corner of Pendulum's still that frames the piece (`facade.spec.ts`): the
+close control's words and the heading that names the frame are checked
+in each language by the test of the play control's words, which loads
+each language already. The click on Balcão's capture and its keyboard
+walk (`capture.spec.ts`): the demo link's words and address and the
+capture's alternative text are checked in each language by a test that
+only loads the page. The copy control (FR-17) keeps its three languages:
+with its 2 s counted on a clock the test moves rather than waited for, a
+language costs about a second there, and the clipboard and the status
+region are worth checking in each. The author chose this from a review
+of the suite's time, measured at 14.1 minutes for 397 tests run one at a
+time, together with reading J2's boxes in one call per step, the clock
+for the copy control, and decision 36.
+
+**Why.** What a click does, where the focus goes and what is requested
+are the page's script, the same in every language; what differs is
+words, and words are checked where they cost little. Run in three
+languages, the two clicks took 38 s of a full run; in one, with the
+words checked apart, 22 s. What is no longer proven is the click itself
+on the Portuguese and Spanish pages.
+
+## 36. A quick run in Chromium, for working
+
+*2026-11-25.* `npm run e2e:quick` runs the browser tests in Chromium
+alone. It is for working between changes; before a commit, and in CI,
+the full run in the three engines stays (NFR-03). The author chose it
+from the same review as decision 35.
+
+**Why.** Where the site is developed the suite runs one test at a time:
+a second worker made FR-09's test of
+the entrance's first frame fail in WebKit in both runs that tried it.
+Each test there pays about half a second to open its page in Firefox and
+in WebKit, and a tenth of that in Chromium, whose share of the full run
+was 231 s of 827. What a quick run does not see is what only Firefox or
+WebKit does, as WebKit taking up again a recording the page had paused,
+found in the same review; the full run sees it.
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.

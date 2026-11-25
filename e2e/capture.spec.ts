@@ -22,72 +22,89 @@ async function middleOfTheCapture(page: Page): Promise<[number, number]> {
   return [box.x + box.width / 2, box.y + box.height / 2];
 }
 
+// In one language (decision 35): what a click and the keyboard do is the
+// same in each; the words of each language are checked on their own, below.
+test("FR-15 a click on Balcão's capture asks for the demo's address, the one of the section's first action, in the same tab; and Tab meets one link to the demo in the section", async ({
+  page,
+  context,
+  away,
+}) => {
+  const language = "en";
+  const words = PAGE_COPY[language].balcao;
+  await page.goto(designed(language));
+  await settled(page);
+  const section = sectionOf(page, language, "balcao");
+  const demo = await section
+    .getByRole("link", { name: words.actions.demo, exact: true })
+    .getAttribute("href");
+  expect(demo).toBe(LINKS.balcao.demo);
+
+  // the keyboard, from the last stop before the section to the first after it
+  await page.locator(".summary .profiles a").last().focus();
+  const stops: string[] = [];
+  for (let step = 0; step < 20; step += 1) {
+    await page.keyboard.press("Tab");
+    const stop = await page.evaluate((id) => {
+      const element = document.activeElement;
+      return element?.closest("section")?.id === id
+        ? (element.getAttribute("href") ?? element.localName)
+        : null;
+    }, FRAGMENTS.balcao[language]);
+    if (stop === null) break;
+    stops.push(stop);
+  }
+  expect(stops).toEqual([
+    LINKS.balcao.demo,
+    LINKS.balcao.code,
+    LINKS.balcao.design,
+  ]);
+
+  // assistive technology: the section's three links, and the picture with its text
+  expect(
+    await section
+      .getByRole("link")
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href"))),
+  ).toEqual([LINKS.balcao.demo, LINKS.balcao.code, LINKS.balcao.design]);
+  await expect(
+    section.getByRole("img", { name: words.alt, exact: true }),
+  ).toBeVisible();
+
+  // a click on the picture: the link over it, under a hand, and the demo in this tab
+  const middle = await middleOfTheCapture(page);
+  await settled(page);
+  expect(
+    await page.evaluate(([x, y]) => {
+      const element = document.elementFromPoint(x, y);
+      return element === null
+        ? []
+        : [
+            element.localName,
+            element.getAttribute("href"),
+            getComputedStyle(element).cursor,
+          ];
+    }, middle),
+  ).toEqual(["a", demo, "pointer"]);
+  await page.mouse.click(...middle);
+  await page.waitForURL((url) => url.hostname.startsWith("balcao."));
+  expect(away.map((address) => new URL(address).href)).toEqual([
+    new URL(demo ?? "").href,
+  ]);
+  expect(context.pages()).toEqual([page]);
+});
+
 for (const language of LANGUAGES) {
-  test(`FR-15 ${language}: a click on Balcão's capture asks for the demo's address, the one of the section's first action, in the same tab; and Tab meets one link to the demo in the section`, async ({
+  test(`FR-15 ${language}: Balcão's section names the demo in the content file's words, at the demo's address, and the capture keeps its alternative text`, async ({
     page,
-    context,
-    away,
   }) => {
     const words = PAGE_COPY[language].balcao;
     await page.goto(designed(language));
-    await settled(page);
     const section = sectionOf(page, language, "balcao");
-    const demo = await section
-      .getByRole("link", { name: words.actions.demo, exact: true })
-      .getAttribute("href");
-    expect(demo).toBe(LINKS.balcao.demo);
-
-    // the keyboard, from the last stop before the section to the first after it
-    await page.locator(".summary .profiles a").last().focus();
-    const stops: string[] = [];
-    for (let step = 0; step < 20; step += 1) {
-      await page.keyboard.press("Tab");
-      const stop = await page.evaluate((id) => {
-        const element = document.activeElement;
-        return element?.closest("section")?.id === id
-          ? (element.getAttribute("href") ?? element.localName)
-          : null;
-      }, FRAGMENTS.balcao[language]);
-      if (stop === null) break;
-      stops.push(stop);
-    }
-    expect(stops).toEqual([
-      LINKS.balcao.demo,
-      LINKS.balcao.code,
-      LINKS.balcao.design,
-    ]);
-
-    // assistive technology: the section's three links, and the picture with its text
-    expect(
-      await section
-        .getByRole("link")
-        .evaluateAll((links) => links.map((link) => link.getAttribute("href"))),
-    ).toEqual([LINKS.balcao.demo, LINKS.balcao.code, LINKS.balcao.design]);
+    await expect(
+      section.getByRole("link", { name: words.actions.demo, exact: true }),
+    ).toHaveAttribute("href", LINKS.balcao.demo);
     await expect(
       section.getByRole("img", { name: words.alt, exact: true }),
     ).toBeVisible();
-
-    // a click on the picture: the link over it, under a hand, and the demo in this tab
-    const middle = await middleOfTheCapture(page);
-    await settled(page);
-    expect(
-      await page.evaluate(([x, y]) => {
-        const element = document.elementFromPoint(x, y);
-        return element === null
-          ? []
-          : [
-              element.localName,
-              element.getAttribute("href"),
-              getComputedStyle(element).cursor,
-            ];
-      }, middle),
-    ).toEqual(["a", demo, "pointer"]);
-    await page.mouse.click(...middle);
-    await page.waitForURL((url) => url.hostname.startsWith("balcao."));
-    expect(away.map((address) => new URL(address).href)).toEqual([
-      new URL(demo ?? "").href,
-    ]);
-    expect(context.pages()).toEqual([page]);
   });
 }
 
