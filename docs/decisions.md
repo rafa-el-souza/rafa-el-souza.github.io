@@ -157,13 +157,232 @@ the design document.
 (decision 2), and where he can work is part of that answer; a line about
 availability without a date cannot say whether it still holds.
 
+## 13. One scrolling document of six sections
+
+*2026-11-24.* The page is an ordinary scrolling document. The six subjects
+of decision 3 stay, in the same order, as six sections with their
+addresses; nothing takes over the wheel, the touch or the keys. This
+replaces the form that decision 3 and version 1 of the design gave them:
+full-screen levels shown one at a time, with a frame over them and a fit
+to the viewport (FR-02, FR-03, FR-06, retired). The design slice and the
+motion prototype of decision 9 go with it.
+
+**Why.** The levels were drawn in full, as static pages in three languages
+and two themes. A page that behaves like an application reads as frontend
+work on a backend developer's page, and says something about its maker
+that this one should not say; a document that scrolls says nothing and
+costs a fraction to build and to keep.
+
+## 14. The design follows pages in use; the model is a product sheet with a poster
+
+*2026-11-24.* The look is not invented. Pages in use were surveyed (36
+personal sites of backend and infrastructure engineers and 45 product and
+project pages, read in their markup and stylesheets, the shortlists also
+seen in a browser), scored on a written rubric drawn from decision 2's
+readers, and reduced to
+three models: one column with the proof in it; a paper with a margin; a
+product sheet with a poster. The author opened their source pages and
+chose the third, whose anatomy comes from the pages of Kamal and of
+Campfire (`visual.md`). With the model, the Opening's sentence
+becomes the page's heading and the name moves to the header; and on a
+phone-sized viewport the first screen holds the name, the sentence, the
+role and the two actions, with availability following from 390 × 844 up
+(FR-14).
+
+**Why.** A concept invented for the page is what version 1's design
+sessions produced and what the author set aside (decision 13). A model
+taken from pages that already work replaces invention with a choice
+between things that can be looked at, and its measures can be checked.
+The survey's caution is recorded: the third model is the closest of the
+three to a marketing page, so the rest of these decisions keep it plain.
+
+## 15. Motion answers the reader; one entrance
+
+*2026-11-24.* Nothing moves unless the reader acts, except one entrance of
+the Opening on load: three steps of 300 ms at most. FR-08 lists everything
+that moves. There is no reveal on scroll, no effect tied to the scroll
+position, no figure that counts up. Version 1's motion prototype (M2) is
+not built.
+
+**Why.** Of 36 well-regarded pages read for their motion on 2026-11-24, 23
+never animate their text in, and the seven personal sites that animate on
+load and on scroll all belong to frontend or design engineers. Usability
+research on animation (Nielsen Norman Group, 2017 to 2023) finds that it
+helps as feedback, as a change of state or as orientation, and delays a
+reader with a task when it plays on load or on scroll. One short
+entrance is the part of motion that fits a product sheet without making
+the page a showpiece.
+
+## 16. One typeface, Fira Sans, served from this site
+
+*2026-11-24.* All text is set in Fira Sans, in three weights, from files
+this site serves. The author chose it among eleven candidates seen on the
+page's own text.
+
+**Why.** The model's pages rely on type for their character, which the
+system's font, different on every machine, cannot give. Fira Sans is under the SIL Open Font License, and its three
+files weigh about 74 kB, inside NFR-01's budget; nothing is requested from
+another origin (NFR-05).
+
+## 17. Warm paper and one red
+
+*2026-11-24.* The colours are a warm near-white ground, a near-black ink,
+and one accent, the red of Ruby and of Rails, in a light and a dark theme
+(`visual.md`). The author chose this scheme among three seen on the page's
+own text; the other two were a slate with a blue accent and a black and
+white with no accent.
+
+**Why.** One hue with one meaning (what can be activated, and the name of
+each section) keeps the page plain, and this hue belongs to the stack the
+page is about. Every pair of text and ground passes WCAG AA, computed.
+
+## 18. A card that stays in view on wide viewports, with the name above it
+
+*2026-11-24.* From 1200 px of width up, the three facts, the availability
+line and the actions sit in a card beside the text that stays in view
+while the page scrolls; when the header has scrolled away, the name and
+the role appear above the card. Below that width there is no card and the
+same block sits in the Opening. The author decided by width, after
+seeing the page with and without the card: the card on wide screens, none
+at all on medium and narrow ones.
+
+**Why.** On a wide screen the card keeps who this is, the CV and the
+e-mail one activation away at any depth, which the frame of version 1 did
+with far more chrome. On smaller screens it would cover the text or need
+to be moved, and the header's CV link does the job. The name sits outside
+the card's box so that its arrival moves nothing.
+
+## 19. The theme follows the system, and nothing is stored
+
+*2026-11-24.* There is no theme selector. Light and dark follow the
+browser's preference. With decision 20, the page stores nothing in the
+browser: no cookie, no local or session storage.
+
+**Why.** Of the eight product pages shortlisted in the survey, one has a
+dark theme, and it follows the system without a control; a selector is a
+habit of documentation sites. Without it the page needs no script before
+its first paint and no storage, and the privacy note gets shorter.
+
+## 20. No line suggesting another language
+
+*2026-11-24.* The three language links are the only way to change
+language. The line that offered the browser's language, and its memory,
+are gone.
+
+**Why.** The links are in the header of every page. The line needed a
+script, storage and three more strings to save a reader one activation.
+
+## 21. No identity beyond the tokens; no portrait
+
+*2026-11-24.* The page has no logo, no mark and no portrait. Its favicon is
+the initials in the page's ink; its preview image is the sentence, the
+name and the role in the page's type. The identity option drawn during
+version 1 is kept on its branch and not used.
+
+**Why.** An identity reads as frontend work and says nothing of a
+backend career. Type, five colour roles and the content carry the page.
+
+## 22. Character budgets only where the layout needs them
+
+*2026-11-24.* A string has a budget only if the layout breaks without one:
+the Opening's sentence, the labels of the figures, of the actions and of
+the header's links. This replaces the budget on every string that the fit
+of version 1 required.
+
+**Why.** A level had to fit a viewport, so every text had a ceiling. A
+document takes the height its text needs; a longer sentence makes the page
+longer, not broken.
+
+## 23. Built locally, then a preview, then the root
+
+*2026-11-24.* The designed page is built and seen on the author's machine,
+starting with a static page in the three languages; it is published under
+`/preview/` only for hardening, and takes the root at launch. A session on
+the content alone may come before launch, if the author calls it; until
+then the sections keep the content of version 1.
+
+**Why.** Seeing the page is how its look is decided, and that needs no
+public address. The preview stays for what only a public address allows:
+the author's phone and the browsers inside other apps.
+
+## 24. Balcão is shown as a capture; Pendulum behind a facade
+
+*2026-11-20, recorded 2026-11-24.* Balcão's section shows a capture of the
+live demo. Pendulum's shows a still with a play control; activating it
+frames the live piece from Pendulum's own site in the still's place, and
+a close control, Escape pressed outside the piece or scrolling it out of
+view bring the still back. This is the exception that NFR-05 and S-3
+name.
+
+**Why.** Balcão's own security policy refuses to be framed, and a
+conversation started from this page would spend the demo's budget and
+bring its session cookie to a page that promises none. Pendulum can be
+framed, but it answers to drag, wheel and keys, so it must not start, or
+hold the scroll, unless the reader asks.
+
+## 25. Profile icons, and a first screen of its own where there is no card
+
+*2026-11-25.* LinkedIn and GitHub are shown as icons of 1.8 rem,
+in the block of facts and actions and in Contact, where version 2's first
+drawing had two text links. And on a viewport without the card, the
+Opening with its block takes the first screen whole: the second section
+never shows on it, at any height. Both were decided on the static
+page.
+
+**Why.** The two marks are recognised faster than their names and give
+the block a clear end under the two buttons. Without the card, a tall
+window let the top of the Balcão section into the first screen, under a
+block that was meant to be read alone; with the card, the first screen
+is two columns and the section beside it belongs there.
+
+## 26. Without the card, the three facts are three columns
+
+*2026-11-25.* On a viewport without the card and wider than a phone, the
+Opening's three facts stand side by side, each with its first words as a
+short heading and the rest under it. On a phone they are three lines with
+the first words in bold; in the card they stay plain lines. The content
+files mark where each fact's first words end. The author chose this among
+four ways seen on the page: as it was, the first words in bold with lines
+starting at the left, three columns, and the facts moved after the
+actions.
+
+**Why.** As three centred sentences of the text's own weight, stacked
+between the role line and the availability line, the facts read as a
+block of five centred lines with nothing for the eye to hold. Columns
+use the width that was empty on both sides and give each fact a word to be found
+by. The wording of the headings is the first cut and is revisited with
+the rest of the content (decision 23).
+
+## 27. Four things decided by seeing the static page
+
+*2026-11-25.* The author saw the static page in the three languages and
+both themes, with each alternative one switch away, and decided:
+
+- **The wide layout starts at 1200 px** (75 rem). 1100 px and 1280 px
+  were the alternatives. At 1280 × 720 the card ends 28 px above the
+  bottom of the viewport.
+- **In the dark theme a filled button is the light accent with dark
+  text**, as `visual.md` tables it. The alternative, the light theme's
+  red with white text, reaches about 2.9:1 against the dark ground,
+  under the 3:1 an interface part needs.
+- **The favicon is inverted against the browser**: a dark tile with light
+  initials in a light browser, a light tile in a dark one. The first
+  drawing had the page's own ground and vanished into a tab of the same
+  colour.
+- **The first screen on a phone is FR-14's as proposed**: below 40 rem
+  the actions come before the availability line and the facts. Measured
+  in the three languages at 360 × 560, the two buttons end at 396, 400
+  and 447 px and the profile icons at 452, 456 and 504; at 390 × 844 the
+  availability line and the three facts are on the first screen too.
+
+The profile icons are in the text's colour, not the accent, which was the
+other option seen.
+
 ## Open
 
-Decided by seeing, in the design slice and the motion prototype: the visual
-direction; how a level changes (the browser's own scrolling with snap
-points, or a conducted change); the transition between levels; the
-entrance; a portrait or none; the selectors' form; the favicon and the
-preview image.
+Decided by seeing: the preview image, at hardening; whether Pendulum runs
+by itself for a moment when its section is in view, in place of decision
+24's facade.
 
 Decided in words, not yet: the counting service (recommended: GoatCounter's
 hosted service, with its script served from this site); whether the Spanish

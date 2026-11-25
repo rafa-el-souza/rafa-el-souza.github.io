@@ -1,8 +1,8 @@
 # rafasouza.dev.br
 
-The landing page of Rafa Souza, backend developer: six full-screen levels
-shown one at a time, in Portuguese, English and Spanish, in a light and a
-dark theme, static on GitHub Pages. This repository holds its source, its
+The landing page of Rafa Souza, backend developer: one scrolling page of
+six sections, in Portuguese, English and Spanish, in a light and a dark
+theme, static on GitHub Pages. This repository holds its source, its
 design and its decisions.
 
 The site answers at <https://rafasouza.dev.br>.
@@ -10,9 +10,9 @@ The site answers at <https://rafasouza.dev.br>.
 ## What it is for
 
 Someone who is hiring gives a page like this thirty seconds; the engineer
-who decides the hire gives it three minutes. The first level answers the
-first reader without scrolling: who, what, where, the CV, a way to write.
-The levels below hold the evidence for the second: two projects with live
+who decides the hire gives it three minutes. The first screen answers the
+first reader without scrolling: who, what, the CV, a way to write. The
+sections below hold the evidence for the second: two projects with live
 sites ([Balcão](https://github.com/rafa-el-souza/balcao) and
 [Pendulum](https://github.com/rafa-el-souza/pendulum)), how the work is
 done, the path so far.
@@ -35,17 +35,18 @@ Read, in this order:
    privacy, the delivery plan.
 2. [`docs/decisions.md`](docs/decisions.md): each decision with its reason,
    and what is still open.
-3. [`docs/design-brief.md`](docs/design-brief.md): what the design has to
-   solve, the three directions to draw first, and the list of things it
-   must not look like.
+3. [`docs/visual.md`](docs/visual.md): the look in numbers: colours, type,
+   layout, components and the values of what moves.
 
 ## Status
 
-Design written (2026-11-18). Built and published: the toolchain, CI and
-the sober page, a plain page in the three languages that the domain serves
-until launch (`docs/design.md`, FR-24). Next, in `docs/design.md` §9: the design, drawn
-level by level and seen before it is built; a motion prototype tried on
-real devices; the build and its hardening at a preview address; launch.
+Design written (2026-11-18) and rewritten as version 2 (2026-11-25), after
+the first form, six full-screen levels, was drawn and set aside
+(`docs/decisions.md`, 13 to 24). Built and published: the toolchain, CI
+and the sober page, a plain page in the three languages that the domain
+serves until launch (`docs/design.md`, FR-24). Next, in `docs/design.md`
+§9: the build, starting with a static page seen before anything else; its
+hardening at a preview address; launch.
 
 ## Running the checks
 
