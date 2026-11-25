@@ -424,20 +424,39 @@ when the date changes.
 
 ## 30. axe checks the built page in the browser tests
 
-*2026-11-25.* `axe-core`, through its Playwright package, is a development
-dependency, and the browser tests run it over the built page as NFR-04
-describes: each language at 360, 1024 and 1280 px wide, in both themes,
-with no violation allowed. It is the first development dependency that
-did not come with the toolchain copied from Pendulum, so it needed the
-author's approval, which it has. Nothing of it reaches the published site:
-`package.json` still has no `dependencies` (NFR-05).
+*2026-11-25.* `axe-core`, through its Playwright package
+(`@axe-core/playwright`, pinned at 4.14.1), is a development dependency,
+and the browser tests run it over the built page as NFR-04 describes: each
+language at 360, 1024 and 1280 px wide, in both themes, with no violation
+allowed, and the page of an unknown address the same way. It runs axe's
+rules for WCAG 2.0 to 2.2 at levels A and AA and its best practices, in
+Chromium alone: tried in the three engines, it found the same in each, and
+the other two added more than two minutes to the suite. It is the first
+development dependency that did not come with the toolchain copied from
+Pendulum, so it needed the author's approval, which it has. Nothing of it
+reaches the published site: `package.json` still has no `dependencies`
+(NFR-05). Its first run found no violation.
 
 **Why.** The specification has named axe for the accessibility run since
 version 1, and the review of the built page still found, by measuring,
 three targets under 24 × 24 px that no test had looked at. The keyboard
 test and the contrast test cover what they compute; axe covers names,
-roles, landmarks and the structure of the document, on every change. What
-no tool can judge stays with the pass by hand at hardening.
+roles, landmarks and the structure of the document, and measures contrast
+and target size on the rendered page, on every change. It sees each page
+as it is after loading, at the top: the recording while it plays, the
+framed piece and the name above the card are not in its run. What no tool
+can judge stays with the pass by hand at hardening.
+
+## 31. The profile icons keep the accent on hover
+
+*2026-11-25.* On hover the LinkedIn and GitHub marks take the accent, as
+on the static page the author accepted. The alternative was a slight
+growth, as the play control has, with the mark left in the text's colour;
+the author kept the accent.
+
+**Why.** The marks are in the text's colour at rest and take the accent
+only while pointed at, as the accent marks what can be activated across
+the page (`visual.md` §2).
 
 ## Open
 

@@ -527,9 +527,9 @@ and, when it differs, by the outside person's phone at the second closing
 test (§9). Viewports from 360 × 560 to 2560 × 1440; pointer, touch and
 keyboard.
 
-**NFR-04 Accessibility.** WCAG 2.2 at level AA. In CI: axe reports no
-violation for each language at 360, 1024 and 1280 px wide in both themes
-(the narrow layout twice and the wide one); a keyboard test walks every
+**NFR-04 Accessibility.** WCAG 2.2 at level AA. In CI: axe, in Chromium,
+reports no violation for each language at 360, 1024 and 1280 px wide in
+both themes (the narrow layout twice and the wide one); a keyboard test walks every
 control; a unit test computes the contrast of every pair of text or
 interface colour and its ground in the tokens (4.5:1 for text, 3:1 for
 large text and interface parts). By hand at hardening: a screen-reader
