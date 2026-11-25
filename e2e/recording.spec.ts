@@ -74,6 +74,34 @@ async function figureBelowBy(page: Page, distance: number): Promise<void> {
   await scrollTo(page, top);
 }
 
+/** Waits until the recording is paused. */
+async function paused(page: Page): Promise<void> {
+  await expect.poll(async () => (await playback(page)).paused).toBe(true);
+}
+
+/** The tab hidden or shown again, as the browser tells the page. */
+async function tab(page: Page, state: "hidden" | "visible"): Promise<void> {
+  await page.evaluate((visibility) => {
+    Object.defineProperty(document, "visibilityState", {
+      value: visibility,
+      configurable: true,
+    });
+    document.dispatchEvent(new Event("visibilitychange"));
+  }, state);
+}
+
+/**
+ * Plays the video from outside the page's own code, as the browser itself
+ * may take playback up again (WebKit was seen to, a moment after the
+ * page's pause, as it fetched the file again), and says whether it did.
+ */
+async function takenUp(page: Page): Promise<boolean> {
+  return video(page).evaluate((element: HTMLVideoElement) => {
+    element.play().catch(() => undefined);
+    return !element.paused;
+  });
+}
+
 /** What may change while the recording comes and goes: the video and its sources, its controls, and the card, which stays in view as the page scrolls. */
 const MOVING = ["video", "source", ".play", ".stop", ".close", ".summary"];
 
@@ -215,22 +243,13 @@ test("FR-15 the recording pauses when its section leaves the viewport or the tab
   await playing(page);
 
   await scrollTo(page, 0);
-  await expect.poll(async () => (await playback(page)).paused).toBe(true);
+  await paused(page);
   await page.locator("figure.facade").scrollIntoViewIfNeeded();
   await playing(page);
 
-  // the tab hidden and shown again, as the browser tells the page
-  const tab = (state: "hidden" | "visible") =>
-    page.evaluate((visibility) => {
-      Object.defineProperty(document, "visibilityState", {
-        value: visibility,
-        configurable: true,
-      });
-      document.dispatchEvent(new Event("visibilitychange"));
-    }, state);
-  await tab("hidden");
-  await expect.poll(async () => (await playback(page)).paused).toBe(true);
-  await tab("visible");
+  await tab(page, "hidden");
+  await paused(page);
+  await tab(page, "visible");
   await playing(page);
 
   await settled(page);
@@ -243,6 +262,33 @@ test("FR-15 the recording pauses when its section leaves the viewport or the tab
   await expect(play).toBeFocused();
   await expect(page.locator("figure.facade img")).toBeVisible();
   expect(moved(before, await placesOfHeld(page, MOVING))).toEqual([]);
+});
+
+test("FR-15 out of view or on a hidden tab, the recording stays paused when playback is taken up again by anything but the page, as WebKit itself does now and then after the page's pause; and it goes on when both are back", async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  await page.goto(designed("en"));
+  await settled(page);
+  await page.locator("figure.facade").scrollIntoViewIfNeeded();
+  await playing(page);
+
+  // out of view
+  await scrollTo(page, 0);
+  await paused(page);
+  expect(await takenUp(page)).toBe(true);
+  await paused(page);
+
+  // in view again, and the tab hidden
+  await page.locator("figure.facade").scrollIntoViewIfNeeded();
+  await playing(page);
+  await tab(page, "hidden");
+  await paused(page);
+  expect(await takenUp(page)).toBe(true);
+  await paused(page);
+
+  await tab(page, "visible");
+  await playing(page);
 });
 
 test("FR-15 NFR-04 the keyboard reaches the stop control while the recording plays, its focus drawn, and stopping the recording from it puts the focus on the play control", async ({

@@ -91,8 +91,10 @@ export function playRecording(document: Document): void {
       if (held) play.focus({ preventScroll: true });
     };
 
+    const shown = () => inView && document.visibilityState === "visible";
+
     const follow = () => {
-      if (inView && document.visibilityState === "visible") {
+      if (shown()) {
         video.play().catch((error: unknown) => {
           // a pause that interrupts a start is not a failure
           if (!(error instanceof DOMException && error.name === "AbortError")) {
@@ -119,6 +121,16 @@ export function playRecording(document: Document): void {
       "ended",
       () => {
         end(false);
+      },
+      { signal },
+    );
+    // the browser may take playback up again by itself (WebKit was seen to, a
+    // moment after the page's pause, while it fetched the file again): it
+    // plays only while both hold
+    video.addEventListener(
+      "play",
+      () => {
+        if (!shown()) video.pause();
       },
       { signal },
     );
