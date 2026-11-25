@@ -406,6 +406,39 @@ image. Not yet checked on Safari and iOS, which hardening covers. For its
 first three seconds the recording shows the piece's own controls button
 at the corner where this page's stop control sits.
 
+## 29. The availability line is shown once, in the Opening
+
+*2026-11-25.* The availability line with its date is in the Opening's
+block, which is the card on a wide viewport, and nowhere else. Contact
+does not repeat it. This replaces the part of decision 12 that put the
+line "on the Opening and on the last level"; what the line says, and that
+it carries its date, stand as decision 12 has them. The author chose to
+leave it out.
+
+**Why.** Version 1 showed one level at a time, so a reader on the last
+level had the line nowhere in sight. Version 2 is one document: on a wide
+viewport the card keeps the line beside every section, Contact included,
+and on a narrow one Contact already lists the ways to reach him and the
+city and time zone. A second dated line is also a second place to forget
+when the date changes.
+
+## 30. axe checks the built page in the browser tests
+
+*2026-11-25.* `axe-core`, through its Playwright package, is a development
+dependency, and the browser tests run it over the built page as NFR-04
+describes: each language at 360, 1024 and 1280 px wide, in both themes,
+with no violation allowed. It is the first development dependency that
+did not come with the toolchain copied from Pendulum, so it needed the
+author's approval, which it has. Nothing of it reaches the published site:
+`package.json` still has no `dependencies` (NFR-05).
+
+**Why.** The specification has named axe for the accessibility run since
+version 1, and the review of the built page still found, by measuring,
+three targets under 24 × 24 px that no test had looked at. The keyboard
+test and the contrast test cover what they compute; axe covers names,
+roles, landmarks and the structure of the document, on every change. What
+no tool can judge stays with the pass by hand at hardening.
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.
