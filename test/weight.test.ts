@@ -36,10 +36,18 @@ function sum(paths: readonly string[]): number {
   return paths.reduce((total, path) => total + gzipped(path), 0);
 }
 
+/** The size of a file of the build, as it is. */
+function size(path: string): number {
+  return statSync(join(SITE, path)).size;
+}
+
 /**
  * The files of the build a page loads by itself: its stylesheets, scripts
  * and images, what its stylesheets load, and what its scripts name (their
- * pictures among the images; their video apart, as the recording).
+ * pictures among the images; their video apart, as the recording). Of a
+ * picture, the largest of the files its `srcset` offers, which a wide
+ * screen of high density takes; of the icons, every file the page links,
+ * or the `.ico` the browser asks for by itself when it links none.
  */
 function loads(
   page: string,
@@ -67,10 +75,31 @@ function loads(
       ),
     ].map(([, file = ""]) => posix.join(posix.dirname(script), file)),
   );
-  const images = tags(html, "img").map((image) => from(image.src ?? ""));
+  const images = tags(html, "img").map((image) => {
+    const offered = [
+      image.src ?? "",
+      ...(image.srcset ?? "")
+        .split(",")
+        .map((candidate) => candidate.trim().split(/\s+/)[0] ?? "")
+        .filter((file) => file !== ""),
+    ].map(from);
+    return offered.reduce((largest, file) =>
+      size(file) > size(largest) ? file : largest,
+    );
+  });
+  const linkedIcons = tags(html, "link")
+    .filter((link) =>
+      /(^|\s)(icon|apple-touch-icon)(\s|$)/.test(link.rel ?? ""),
+    )
+    .map((link) => from(link.href ?? ""));
+  const icons = linkedIcons.length > 0 ? linkedIcons : ["favicon.ico"];
   return {
     first: [page, ...stylesheets, ...scripts, ...fonts],
-    later: [...images, ...named.filter((file) => !file.endsWith(".mp4"))],
+    later: [
+      ...images,
+      ...icons,
+      ...named.filter((file) => !file.endsWith(".mp4")),
+    ],
     recording: named.filter((file) => file.endsWith(".mp4")),
   };
 }
@@ -110,9 +139,30 @@ test("NFR-01 Pendulum's recording: the designed page names its files and its pos
     expect(later).toContainEqual(
       expect.stringMatching(/pendulum-start-first-[\w-]+\.webp$/),
     );
-    const largest = Math.max(
-      ...recording.map((file) => statSync(join(SITE, file)).size),
-    );
+    const largest = Math.max(...recording.map(size));
     expect(largest).toBeLessThanOrEqual(BUDGET.recording);
+  }
+});
+
+test("NFR-01 the designed page's everything counts each picture as the largest file it offers, and the favicon's three files", () => {
+  for (const language of LANGUAGES) {
+    const page = landingFile(language);
+    const names = loads(page, built(page)).later.map((file) =>
+      posix.basename(file),
+    );
+    for (const expected of [
+      /^balcao-chat@2x-[\w-]+\.webp$/,
+      /^pendulum-start-last-1280-[\w-]+\.webp$/,
+      /^favicon\.ico$/,
+      /^favicon\.svg$/,
+      /^apple-touch-icon\.png$/,
+    ]) {
+      expect(names).toContainEqual(expect.stringMatching(expected));
+    }
+    expect(names).not.toContainEqual(
+      expect.stringMatching(
+        /^(balcao-chat|pendulum-start-last-960)-[\w-]+\.webp$/,
+      ),
+    );
   }
 });

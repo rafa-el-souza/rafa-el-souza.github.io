@@ -1,28 +1,10 @@
-import { readFileSync } from "node:fs";
-
 import { expect, test } from "vitest";
+
+import { DARK, LIGHT } from "./tokens.ts";
 
 // NFR-04: the contrast of every pair of text or interface colour and its
 // ground, computed from the tokens as the stylesheet declares them
 // (docs/visual.md §2), in both themes.
-
-const CSS = readFileSync("src/styles/page.css", "utf8");
-
-/** The colour tokens a block of the stylesheet declares. */
-function tokens(block: string): Record<string, string> {
-  return Object.fromEntries(
-    [...block.matchAll(/--([a-z-]+):\s*(#[0-9a-f]{6})\b/g)].map(
-      ([, name = "", value = ""]) => [name, value],
-    ),
-  );
-}
-
-const LIGHT = tokens(/:root\s*\{[^}]*\}/.exec(CSS)?.[0] ?? "");
-const DARK = tokens(
-  /@media \(prefers-color-scheme: dark\)\s*\{\s*:root\s*\{[^}]*\}/.exec(
-    CSS,
-  )?.[0] ?? "",
-);
 
 /** A colour's relative luminance (WCAG 2.2). */
 function luminance(hex: string): number {

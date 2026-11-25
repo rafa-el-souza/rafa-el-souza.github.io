@@ -42,11 +42,12 @@ Read, in this order:
 
 Design written (2026-11-18) and rewritten as version 2 (2026-11-25), after
 the first form, six full-screen levels, was drawn and set aside
-(`docs/decisions.md`, 13 to 24). Built and published: the toolchain, CI
+(`docs/decisions.md`, 13 to 28). Built and published: the toolchain, CI
 and the sober page, a plain page in the three languages that the domain
-serves until launch (`docs/design.md`, FR-24). Next, in `docs/design.md`
-§9: the build, starting with a static page seen before anything else; its
-hardening at a preview address; launch.
+serves until launch (`docs/design.md`, FR-24). Built: the designed page,
+under the preview path, with its behaviours, the 404 page, print and
+their tests. Next, in `docs/design.md` §9: its hardening at the preview
+address; launch.
 
 ## Running the checks
 
@@ -72,3 +73,9 @@ staged workflows with actionlint.
 The code is under the MIT licence ([`LICENSE`](LICENSE)). The texts, the CV
 files and the visual identity are not licensed for reuse: all rights
 reserved (`docs/decisions.md`, decision 10).
+
+Not the author's, and under their own terms: the typeface, Fira Sans,
+under the SIL Open Font License
+([`src/styles/fonts/OFL.txt`](src/styles/fonts/OFL.txt)); and the GitHub
+and LinkedIn marks, which belong to their owners and are used only as the
+links to his profiles there.

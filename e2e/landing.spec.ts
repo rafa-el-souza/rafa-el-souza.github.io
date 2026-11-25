@@ -130,36 +130,126 @@ test.describe("FR-04 an address for each section", () => {
   });
 });
 
-test.describe("FR-05 the header and the card", () => {
-  test("FR-05 at 1280 × 720 scrolled to the fourth section, the card is in view, the name and the role show above it, and the CV and e-mail actions are one activation away", async ({
-    page,
-  }) => {
-    await page.setViewportSize(WIDE);
-    await page.goto(sectionAddress("pt", "method"));
-    await settled(page);
-    const copy = PAGE_COPY.pt;
-    const card = page.locator(".summary");
-    expect(inside(await card.boundingBox(), WIDE)).toBe(true);
-    const name = card.locator(".summary-name");
-    await expect(name).toBeVisible();
-    await expect(name).toHaveCSS("opacity", "1");
-    await expect(name).toHaveText(`${copy.site.name} ${copy.site.role}`);
-    const nameBox = await name.boundingBox();
-    const cardBox = await card.boundingBox();
-    // above the card, outside its box
-    expect((nameBox?.y ?? 0) + (nameBox?.height ?? 0)).toBeLessThanOrEqual(
-      cardBox?.y ?? 0,
+/**
+ * Walks the page and says, at each step, whether the card stays (is not
+ * where the document's flow puts it) and whether it is wholly inside the
+ * viewport.
+ */
+async function cardAlong(
+  page: Page,
+): Promise<{ stays: boolean; whole: boolean }[]> {
+  await scrollTo(page, 0);
+  const natural = await page.evaluate(
+    () =>
+      (document.querySelector(".summary")?.getBoundingClientRect().top ?? 0) +
+      window.scrollY,
+  );
+  const steps: { stays: boolean; whole: boolean }[] = [];
+  await walk(page, async () => {
+    steps.push(
+      await page.evaluate((top) => {
+        const box = document.querySelector(".summary")?.getBoundingClientRect();
+        if (box === undefined) return { stays: false, whole: false };
+        return {
+          stays: Math.abs(box.top + window.scrollY - top) > 0.5,
+          whole: box.top >= -0.5 && box.bottom <= window.innerHeight + 0.5,
+        };
+      }, natural),
     );
-    expect(inside(nameBox, WIDE)).toBe(true);
-    for (const [label, href] of [
-      [copy.opening.actions.cv, /\.pdf$/],
-      [copy.opening.actions.email, /^mailto:/],
-    ] as const) {
-      const action = card.getByRole("link", { name: label, exact: true });
-      await expect(action).toHaveAttribute("href", href);
-      expect(inside(await action.boundingBox(), WIDE)).toBe(true);
-    }
   });
+  return steps;
+}
+
+test.describe("FR-05 the header and the card", () => {
+  for (const language of LANGUAGES) {
+    test(`FR-05 ${language} at 1280 × 720 scrolled to the fourth section, the card is in view, the name and the role show above it, and the CV and e-mail actions are one activation away`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(WIDE);
+      await page.goto(sectionAddress(language, "method"));
+      await settled(page);
+      const copy = PAGE_COPY[language];
+      const card = page.locator(".summary");
+      expect(inside(await card.boundingBox(), WIDE)).toBe(true);
+      const name = card.locator(".summary-name");
+      await expect(name).toBeVisible();
+      await expect(name).toHaveCSS("opacity", "1");
+      await expect(name).toHaveText(`${copy.site.name} ${copy.site.role}`);
+      const nameBox = await name.boundingBox();
+      const cardBox = await card.boundingBox();
+      // above the card, outside its box
+      expect((nameBox?.y ?? 0) + (nameBox?.height ?? 0)).toBeLessThanOrEqual(
+        cardBox?.y ?? 0,
+      );
+      expect(inside(nameBox, WIDE)).toBe(true);
+      for (const [label, href] of [
+        [copy.opening.actions.cv, /\.pdf$/],
+        [copy.opening.actions.email, /^mailto:/],
+      ] as const) {
+        const action = card.getByRole("link", { name: label, exact: true });
+        await expect(action).toHaveAttribute("href", href);
+        expect(inside(await action.boundingBox(), WIDE)).toBe(true);
+      }
+    });
+
+    test(`FR-05 ${language} on a wide viewport shorter than the card, the card does not stay: it sits beside the Opening and scrolls away with it, every part of it within reach; where the viewport holds it, it stays, and no part of it is ever cut while it does`, async ({
+      page,
+    }) => {
+      test.setTimeout(60_000);
+      // too short for the card: the reviewer's case, and one just under the line
+      for (const viewport of [
+        { width: 1920, height: 600 },
+        { width: 1200, height: 660 },
+      ]) {
+        const at = `${String(viewport.width)} × ${String(viewport.height)}`;
+        await page.setViewportSize(viewport);
+        await page.goto(designed(language));
+        await settled(page);
+        const card = page.locator(".summary");
+        await expect(card, at).not.toHaveCSS("position", "sticky");
+        // beside the Opening: to the right of its sentence, level with it
+        const sentence = await page.locator("h1").boundingBox();
+        const box = await card.boundingBox();
+        expect(box?.x ?? 0, at).toBeGreaterThan(
+          (sentence?.x ?? 0) + (sentence?.width ?? 0),
+        );
+        expect(box?.y ?? 0, at).toBeLessThan(
+          (sentence?.y ?? 0) + (sentence?.height ?? 0),
+        );
+        const steps = await cardAlong(page);
+        expect(
+          steps.filter(({ stays }) => stays),
+          at,
+        ).toEqual([]);
+        // every link of the card can be brought whole into view
+        await scrollTo(page, 0);
+        for (const link of await card.locator("a:not(.summary-name)").all()) {
+          await link.scrollIntoViewIfNeeded();
+          expect(inside(await link.boundingBox(), viewport), at).toBe(true);
+        }
+        // the name above the card belongs to a card that stays
+        await scrollTo(page, 900);
+        await page.waitForTimeout(300);
+        await expect(card.locator(".summary-name"), at).toBeHidden();
+      }
+      // tall enough: the card stays, and whole
+      for (const viewport of [WIDE, { width: 1200, height: 680 }]) {
+        const at = `${String(viewport.width)} × ${String(viewport.height)}`;
+        await page.setViewportSize(viewport);
+        await page.goto(designed(language));
+        await settled(page);
+        const steps = await cardAlong(page);
+        expect(
+          steps.some(({ stays }) => stays),
+          at,
+        ).toBe(true);
+        expect(
+          steps.filter(({ stays, whole }) => stays && !whole),
+          at,
+        ).toEqual([]);
+      }
+    });
+  }
 
   test("FR-05 at 1024 × 768 no card is drawn, and the facts, the availability line and the actions are in the Opening", async ({
     page,
@@ -244,6 +334,33 @@ test.describe("FR-05 the header and the card", () => {
       );
     }
     expect(reached).toEqual(expected);
+  });
+
+  test("FR-05 NFR-04 the name above the card, a second link to the top, is no Tab stop and is not in the accessibility tree, so the focus is never lost when it hides", async ({
+    page,
+  }) => {
+    await page.setViewportSize(WIDE);
+    await page.goto(designed("pt"));
+    await settled(page);
+    const copy = PAGE_COPY.pt;
+    const name = page.locator(".summary-name");
+    // from the header's last link, with the name above the card showing
+    await page.locator(".header-links > a").focus();
+    await scrollTo(page, 900);
+    await expect(name).toBeVisible();
+    await page.keyboard.press("Tab");
+    await expect(
+      page.locator(".summary .actions .button").first(),
+    ).toBeFocused();
+    await page.keyboard.press("Shift+Tab");
+    await expect(page.locator(".header-links > a")).toBeFocused();
+    // one link of that name for assistive technology: the header's
+    await expect(
+      page.getByRole("link", {
+        name: `${copy.site.name} ${copy.site.role}`,
+        exact: true,
+      }),
+    ).toHaveCount(1);
   });
 
   for (const viewport of [
@@ -640,7 +757,7 @@ test.describe("FR-09 the entrance", () => {
     expect(steps.map((step) => step.target)).toEqual([
       "h1.enter.enter-1",
       "p.role.enter.enter-2",
-      "aside.summary.wrap.enter.enter-3",
+      "div.summary.wrap.enter.enter-3",
     ]);
     const delays = steps.map((step) => step.delay);
     expect(delays[0]).toBe(0);
@@ -653,10 +770,20 @@ test.describe("FR-09 the entrance", () => {
   test("FR-09 500 ms after the first paint the sentence, the role line and the actions are at full contrast in their final place", async ({
     page,
   }) => {
+    // Where the engine reports no paint time, the first frame it prepares
+    // stands for the first paint: it comes no later, so the 500 ms counted
+    // from it are no longer than the requirement's.
+    await page.addInitScript(() => {
+      requestAnimationFrame(() => {
+        (window as { firstFrame?: number }).firstFrame = performance.now();
+      });
+    });
     await page.goto(designed("pt"));
     await page.waitForFunction(() => {
       const paint = performance.getEntriesByName("first-contentful-paint")[0];
-      return performance.now() >= (paint?.startTime ?? 0) + 500;
+      const from =
+        paint?.startTime ?? (window as { firstFrame?: number }).firstFrame;
+      return from !== undefined && performance.now() >= from + 500;
     });
     const parts = ["h1", ".role", ".summary .actions"];
     const read = () =>
@@ -678,6 +805,65 @@ test.describe("FR-09 the entrance", () => {
     await page.waitForTimeout(1000);
     expect(early).toEqual(await read());
     for (const [opacity] of early) expect(opacity).toBe(1);
+  });
+
+  test("FR-09 links and controls work from the first frame: while the entrance plays, each link of the header and of the Opening's block is the element under its own middle", async ({
+    page,
+  }) => {
+    // the first frame drawn with the page's stylesheet: what a pointer
+    // there would reach, and how far the entrance is
+    await page.addInitScript(() => {
+      const sample = () => {
+        // the block is parsed, so the body is there, and its ground drawn
+        const block = document.querySelector(".summary");
+        if (
+          block === null ||
+          getComputedStyle(document.body).backgroundColor === "rgba(0, 0, 0, 0)"
+        ) {
+          requestAnimationFrame(sample);
+          return;
+        }
+        const links = [
+          ...document.querySelectorAll<HTMLElement>(
+            ".header a, .summary a:not(.summary-name)",
+          ),
+        ];
+        Object.assign(window, {
+          first: {
+            opacity: Number(getComputedStyle(block).opacity),
+            links: links.length,
+            missed: links
+              .filter((link) => {
+                const box = link.getBoundingClientRect();
+                const hit = document.elementFromPoint(
+                  box.left + box.width / 2,
+                  box.top + box.height / 2,
+                );
+                return (
+                  hit?.closest("a") !== link ||
+                  getComputedStyle(link).pointerEvents === "none"
+                );
+              })
+              .map((link) => link.outerHTML),
+          },
+        });
+      };
+      requestAnimationFrame(sample);
+    });
+    await page.goto(designed("pt"));
+    await settled(page);
+    const first = await page.evaluate(
+      () =>
+        (
+          window as unknown as {
+            first: { opacity: number; links: number; missed: string[] };
+          }
+        ).first,
+    );
+    // the block was still arriving, and every link was already there to take a pointer
+    expect(first.opacity).toBeLessThan(1);
+    expect(first.links).toBeGreaterThanOrEqual(8);
+    expect(first.missed).toEqual([]);
   });
 
   test("FR-09 /#balcao: no element of the Opening is animated, in any frame that is shown", async ({
@@ -972,7 +1158,8 @@ test.describe("NFR-04 the keyboard", () => {
           const style = getComputedStyle(element);
           return (
             element.getClientRects().length > 0 &&
-            style.visibility === "visible"
+            style.visibility === "visible" &&
+            element.getAttribute("tabindex") !== "-1"
           );
         })
         .map((element) => element.outerHTML),
@@ -996,10 +1183,140 @@ test.describe("NFR-04 the keyboard", () => {
       });
       if (focus === null) break;
       expect(focus.drawn, focus.html).toBe(true);
-      // once the name above the card shows, it is a stop of its own
-      if (!focus.html.includes("summary-name")) reached.push(focus.html);
+      // the name above the card shows as the walk goes down, and is never a stop
+      expect(focus.html).not.toContain("summary-name");
+      reached.push(focus.html);
       if (reached.length === controls.length) break;
     }
     expect(reached).toEqual(controls);
   });
 });
+
+/** Every string of a language's copy, wherever it sits in the content module. */
+function strings(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value.flatMap(strings);
+  if (typeof value === "object" && value !== null) {
+    return Object.values(value).flatMap(strings);
+  }
+  return [];
+}
+
+test.describe("FR-11 three languages, three addresses", () => {
+  test.use({ viewport: WIDE });
+
+  for (const language of LANGUAGES) {
+    test(`FR-11 ${language}: the document's lang is its own, and no string of another language appears outside the language links`, async ({
+      page,
+    }) => {
+      await page.goto(designed(language));
+      await settled(page);
+      await expect(page.locator("html")).toHaveAttribute(
+        "lang",
+        LOCALES[language].lang,
+      );
+      // what a visitor reads or hears: the title, the description, the
+      // text, and the names and alternatives in attributes, all but the
+      // language links, which name each language in its own words
+      const { text, units } = await page.evaluate(() => {
+        document.querySelector("nav.languages")?.remove();
+        const said = [...document.querySelectorAll("*")].flatMap((element) =>
+          ["alt", "aria-label", "title", "data-copied"].flatMap(
+            (name) => element.getAttribute(name) ?? [],
+          ),
+        );
+        const heard = [
+          document.title,
+          document
+            .querySelector('meta[name="description"]')
+            ?.getAttribute("content") ?? "",
+          ...said,
+        ];
+        // the spaces that tie a separator to the word before it, read as the copy's plain ones
+        const plain = (each: string) => each.replaceAll("\u00a0", " ").trim();
+        return {
+          text: [document.body.innerText, ...heard].map(plain).join("\n"),
+          // each element's whole text, and each name or alternative
+          units: [
+            // of HTML elements: the marks' SVG has no text of its own
+            ...[...document.body.querySelectorAll("*")].flatMap((element) =>
+              element instanceof HTMLElement ? [element.innerText] : [],
+            ),
+            ...heard,
+          ].map(plain),
+        };
+      });
+      // a string of several words is looked for as it is, between word
+      // boundaries; a single word only as a whole text, so that one
+      // language's word inside another's (English "Contact" in Spanish
+      // "Contacto", "Code" in the product name "Claude Code") is not taken
+      // for its string
+      const appears = (string: string) =>
+        /\s/.test(string.trim())
+          ? new RegExp(
+              `(?<![\\p{L}\\p{N}])${string.replaceAll(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`,
+              "u",
+            ).test(text)
+          : units.includes(string);
+      // the page's own strings are found so: a sentence, a heading of one word
+      expect(appears(PAGE_COPY[language].opening.sentence)).toBe(true);
+      expect(appears(PAGE_COPY[language].contact.title)).toBe(true);
+      const own = new Set(strings(PAGE_COPY[language]));
+      for (const other of LANGUAGES.filter((each) => each !== language)) {
+        const foreign = strings(PAGE_COPY[other]).filter(
+          (each) => !own.has(each),
+        );
+        expect(foreign.length, other).toBeGreaterThan(50);
+        const found = foreign.filter(appears);
+        expect(found, `${other} in ${language}`).toEqual([]);
+      }
+    });
+  }
+});
+
+for (const language of LANGUAGES) {
+  for (const viewport of [{ width: 360, height: 560 }, WIDE]) {
+    test(`NFR-04 ${language} at ${String(viewport.width)} px: every link and control of the designed page is a target of at least 24 × 24 px, but the links inside a sentence`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(designed(language));
+      await settled(page);
+      const { measured, small } = await page.evaluate(() => {
+        // a link inside a sentence: its parent holds text of its own beside
+        // it; WCAG's rule on target size leaves such links out, as their
+        // size is the line's
+        const inSentence = (link: Element) =>
+          [...(link.parentElement?.childNodes ?? [])].some(
+            (node) =>
+              node.nodeType === Node.TEXT_NODE &&
+              (node.textContent ?? "").trim() !== "",
+          );
+        // the controls a script shows only at times are measured shown
+        const shown = [
+          ...document.querySelectorAll<HTMLElement>("button[hidden]"),
+        ];
+        for (const button of shown) button.hidden = false;
+        const targets = [...document.querySelectorAll("a[href], button")]
+          .filter((element) => element.getClientRects().length > 0)
+          .filter(
+            (element) => element.localName !== "a" || !inSentence(element),
+          );
+        const found = targets
+          .map((element) => {
+            const box = element.getBoundingClientRect();
+            return {
+              html: element.outerHTML.slice(0, 80),
+              width: Math.round(box.width * 10) / 10,
+              height: Math.round(box.height * 10) / 10,
+            };
+          })
+          .filter(({ width, height }) => width < 24 || height < 24);
+        for (const button of shown) button.hidden = true;
+        return { measured: targets.length, small: found };
+      });
+      expect(measured).toBeGreaterThan(25);
+      expect(small).toEqual([]);
+    });
+  }
+}

@@ -77,13 +77,75 @@ async function figureBelowBy(page: Page, distance: number): Promise<void> {
 /** What may change while the recording comes and goes: the video and its sources, its controls, and the card, which stays in view as the page scrolls. */
 const MOVING = ["video", "source", ".play", ".stop", ".close", ".summary"];
 
-test("FR-15 the recording is asked for only as its section nears, plays once over the still, and ends on the still with the play control showing; every request it made was to this site, and nothing moved", async ({
+/** Scrolls so that a share of the figure's height is in view, at the viewport's bottom; none, or less, puts it below. */
+async function figureShown(page: Page, share: number): Promise<void> {
+  const top = await page.locator("figure.facade").evaluate((figure, part) => {
+    const box = figure.getBoundingClientRect();
+    return box.top + window.scrollY - window.innerHeight + box.height * part;
+  }, share);
+  await scrollTo(page, top);
+}
+
+/** What the recording's media said, from before the page's first frame: its end, with where it was then, and its errors. */
+async function recordMedia(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const media: {
+      ended: { at: number; duration: number }[];
+      errors: string[];
+    } = { ended: [], errors: [] };
+    Object.assign(window, { media });
+    // media events do not bubble; the document hears them on their way down
+    document.addEventListener(
+      "ended",
+      (event) => {
+        if (event.target instanceof HTMLVideoElement) {
+          media.ended.push({
+            at: event.target.currentTime,
+            duration: event.target.duration,
+          });
+        }
+      },
+      true,
+    );
+    document.addEventListener(
+      "error",
+      (event) => {
+        if (
+          event.target instanceof HTMLVideoElement ||
+          event.target instanceof HTMLSourceElement
+        ) {
+          media.errors.push(event.target.localName);
+        }
+      },
+      true,
+    );
+  });
+}
+
+async function media(
+  page: Page,
+): Promise<{ ended: { at: number; duration: number }[]; errors: string[] }> {
+  return page.evaluate(
+    () =>
+      (
+        window as unknown as {
+          media: {
+            ended: { at: number; duration: number }[];
+            errors: string[];
+          };
+        }
+      ).media,
+  );
+}
+
+test("FR-15 the recording is asked for only as its section nears, plays once over the still to its last frame, and ends on the still with the play control showing; every request it made was to this site, and nothing moved", async ({
   page,
   away,
 }) => {
   test.setTimeout(60_000);
   const errors = collectErrors(page);
   const requests = recordingRequests(page);
+  await recordMedia(page);
   await page.goto(designed("en"));
   await settled(page);
   await holdElements(page);
@@ -119,6 +181,15 @@ test("FR-15 the recording is asked for only as its section nears, plays once ove
   await expect(play).toBeVisible();
   await expect(stop).toBeHidden();
   expect(moved(before, await placesOfHeld(page, MOVING))).toEqual([]);
+  // and it was the end that took it away, at its last frame, about ten
+  // seconds in, not a failure on the way (which brings the still back too)
+  const { ended, errors: failures } = await media(page);
+  expect(failures).toEqual([]);
+  expect(ended).toHaveLength(1);
+  const [last] = ended;
+  expect(last?.duration ?? 0).toBeGreaterThan(9);
+  expect(last?.duration ?? 0).toBeLessThan(11);
+  expect(last?.at ?? 0).toBeCloseTo(last?.duration ?? -1, 1);
   await scrollTo(page, 0);
   await page.locator("figure.facade").scrollIntoViewIfNeeded();
   await settled(page);
@@ -240,3 +311,76 @@ for (const ask of ["reduced motion", "to save data"] as const) {
     });
   });
 }
+
+test("FR-15 the recording starts only once 60 % of its box is in view, and goes on while its box is only partly out of view, until the box has wholly left", async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  await page.goto(designed("en"));
+  await settled(page);
+  // half of the box in view: the video is there, on its first frame, waiting
+  await figureShown(page, 0.5);
+  await expect(video(page)).toHaveCount(1);
+  await page.waitForTimeout(800);
+  expect(await playback(page)).toEqual({ paused: true, at: 0 });
+  // seven tenths: it plays
+  await figureShown(page, 0.7);
+  await playing(page);
+  // three tenths, as it leaves: it goes on
+  await figureShown(page, 0.3);
+  await page.waitForTimeout(300);
+  await playing(page);
+  // wholly out: it waits
+  await figureShown(page, -0.05);
+  await expect.poll(async () => (await playback(page)).paused).toBe(true);
+});
+
+test("FR-15 a recording that cannot be played gives its place to the still and the play control, with no error on the page", async ({
+  page,
+}) => {
+  const thrown: string[] = [];
+  page.on("pageerror", (error) => thrown.push(error.message));
+  await recordMedia(page);
+  // whether a video was made, as the section neared
+  await page.addInitScript(() => {
+    Object.assign(window, { madeVideo: false });
+    new MutationObserver((records) => {
+      if (
+        records.some((record) =>
+          [...record.addedNodes].some(
+            (node) => node instanceof HTMLVideoElement,
+          ),
+        )
+      ) {
+        Object.assign(window, { madeVideo: true });
+      }
+    }).observe(document, { childList: true, subtree: true });
+  });
+  // neither file can be had: the first source fails, then the last
+  await page.route(/pendulum-start\.(av1|h264)-[\w-]+\.mp4$/, (route) =>
+    route.abort(),
+  );
+  await page.goto(designed("en"));
+  await settled(page);
+  // made as the section neared, and taken away when it could not play
+  await page.locator("figure.facade").scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => (window as unknown as { madeVideo: boolean }).madeVideo,
+      ),
+    )
+    .toBe(true);
+  await expect(video(page)).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: copy.pendulum.play }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: copy.pendulum.stop }),
+  ).toBeHidden();
+  await expect(page.locator("figure.facade img")).toBeVisible();
+  const { ended, errors } = await media(page);
+  expect(ended).toEqual([]);
+  expect(errors).toContain("source");
+  expect(thrown).toEqual([]);
+});

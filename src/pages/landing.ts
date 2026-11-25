@@ -4,6 +4,7 @@ import {
   ADDRESSES,
   CV_FILES,
   CV_OFFER,
+  CV_TYPE,
   EMAIL,
   FRAGMENTS,
   LANGUAGES,
@@ -113,7 +114,10 @@ function figures(rows: readonly Figure[], asOf: string): string {
 /**
  * The designed page in one language (docs/design.md FR-01): one scrolling
  * document of six sections, a header that scrolls away and, on a wide
- * viewport, a card that stays. It is a complete document without any
+ * viewport tall enough to hold it, a card that stays. The card's block is a
+ * named group that follows the Opening's section (FR-05); the name above
+ * the card repeats the header's link, so it is neither a stop of the
+ * keyboard's nor read a second time. It is a complete document without any
  * script (FR-07): its one script, deferred, only shows the controls the
  * HTML holds hidden and sets states the stylesheet knows (§6.5). Every
  * relative link also carries its whole final address, which the page
@@ -131,8 +135,9 @@ export function landingPage(language: Language, base = "/"): string {
     relativeHref(here, CV_FILES[CV_OFFER[language][which]]);
   const cvAddress = (which: "own" | "other") =>
     `${ORIGIN}${CV_FILES[CV_OFFER[language][which]]}`;
+  // each link to a CV says the file's language and kind, whatever its text
   const cvLink = (which: "own" | "other") =>
-    `href="${escape(cv(which))}" data-address="${escape(cvAddress(which))}"`;
+    `href="${escape(cv(which))}" hreflang="${LOCALES[CV_OFFER[language][which]].lang}" type="${CV_TYPE}" data-address="${escape(cvAddress(which))}"`;
   const mailto = `mailto:${EMAIL}`;
   const robots =
     base === "/" ? "" : `\n    <meta name="robots" content="noindex" />`;
@@ -198,8 +203,8 @@ export function landingPage(language: Language, base = "/"): string {
         <h1 class="enter enter-1">${escape(copy.opening.sentence)}</h1>
         <p class="role enter enter-2"><span class="role-name">${escape(copy.site.role)}</span>${parts(SEPARATOR + copy.site.stack)}</p>
       </section>
-      <aside class="summary wrap enter enter-3" aria-label="${escape(copy.opening.summary)}">
-        <a class="summary-name" href="./" data-address="${escape(rootUrl(language))}">${identity}</a>
+      <div class="summary wrap enter enter-3" role="group" aria-label="${escape(copy.opening.summary)}">
+        <a class="summary-name" href="./" data-address="${escape(rootUrl(language))}" tabindex="-1" aria-hidden="true">${identity}</a>
         <ul class="facts" role="list">
           ${copy.opening.facts.map(fact).join("\n          ")}
         </ul>
@@ -211,7 +216,7 @@ export function landingPage(language: Language, base = "/"): string {
         <p class="profiles">
           ${profiles}
         </p>
-      </aside>
+      </div>
       </div>
       <hr class="divider" />
       <section class="section" id="${fragment("balcao")}" aria-labelledby="${fragment("balcao")}-title">

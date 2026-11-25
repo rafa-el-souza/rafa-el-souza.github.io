@@ -131,6 +131,66 @@ test("FR-15 the piece scrolled out of view gives its place back to the still", a
   ).toBeVisible();
 });
 
+test("FR-15 the piece scrolled out of view with the focus inside it gives the focus to the play control, and with the focus elsewhere leaves it there", async ({
+  page,
+}) => {
+  await atPendulum(page);
+  const play = page.getByRole("button", { name: copy.pendulum.play });
+  const frame = page.locator("figure.facade iframe");
+  await play.click();
+  // into the piece, from the close control
+  await page.keyboard.press("Tab");
+  await expect(frame).toBeFocused();
+  await scrollTo(page, 0);
+  await expect(page.locator("iframe")).toHaveCount(0);
+  await expect(play).toBeFocused();
+  // the focus put elsewhere by the reader, then the piece scrolled away
+  await page.locator("figure.facade").scrollIntoViewIfNeeded();
+  await settled(page);
+  await play.click();
+  const code = sectionOf(page, "en", "pendulum").getByRole("link", {
+    name: copy.pendulum.actions.code,
+    exact: true,
+  });
+  await code.evaluate((link: HTMLElement) => {
+    link.focus({ preventScroll: true });
+  });
+  await scrollTo(page, 0);
+  await expect(page.locator("iframe")).toHaveCount(0);
+  await expect(code).toBeFocused();
+});
+
+for (const by of ["pointer", "keyboard"] as const) {
+  test(`FR-15 the play control used by ${by} moves the focus to the close control without scrolling the page`, async ({
+    page,
+  }) => {
+    await atPendulum(page);
+    // the figure's top just above the viewport: the play control in view,
+    // the close control, at the top, out of it
+    const top = await page
+      .locator("figure.facade")
+      .evaluate(
+        (figure) => figure.getBoundingClientRect().top + window.scrollY,
+      );
+    await scrollTo(page, top + 60);
+    const before = await page.evaluate(() => window.scrollY);
+    const play = page.getByRole("button", { name: copy.pendulum.play });
+    if (by === "pointer") {
+      await play.click();
+    } else {
+      await play.evaluate((button: HTMLElement) => {
+        button.focus({ preventScroll: true });
+      });
+      await page.keyboard.press("Enter");
+    }
+    const close = page.getByRole("button", { name: copy.pendulum.close });
+    await expect(close).toBeFocused();
+    expect((await close.boundingBox())?.y ?? 0).toBeLessThan(0);
+    await page.waitForTimeout(200);
+    expect(await page.evaluate(() => window.scrollY)).toBe(before);
+  });
+}
+
 test("FR-15 the keyboard starts the piece, enters it with Tab, and closes it from the close control", async ({
   page,
 }) => {

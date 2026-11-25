@@ -173,6 +173,9 @@ export const CV_FILES: Readonly<Record<CvLanguage, string>> = {
   en: "/cv/rafa-souza-cv-en.pdf",
 };
 
+/** The kind of file a CV is, which every link to one declares, with the file's language. */
+export const CV_TYPE = "application/pdf";
+
 /**
  * Which CV each page offers: its own language's, and the other one. The
  * Spanish page offers the English file (OD-5).

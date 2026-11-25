@@ -1,15 +1,23 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
 import { describe, expect, test } from "vitest";
 
 import { PAGE_COPY } from "../src/content/page/copy.ts";
 import {
+  CV_FILES,
+  CV_OFFER,
   FRAGMENTS,
   LANGUAGES,
   LOCALES,
+  ORIGIN,
   PREVIEW_PATH,
   SECTIONS,
   rootUrl,
+  type CvLanguage,
 } from "../src/content/site.ts";
 import {
+  SITE,
   built,
   landingPage,
   meta,
@@ -18,6 +26,7 @@ import {
   text,
   texts,
 } from "./built.ts";
+import { DARK, LIGHT } from "./tokens.ts";
 
 // The designed page as the build writes it, read without a browser: what
 // each language's document holds and in which order. How it looks is judged
@@ -58,7 +67,48 @@ describe.each(LANGUAGES)("the designed page in %s", (language) => {
     ]) {
       expect(occurrences(read, once), once).toBe(1);
     }
-    expect(tags(html, "aside")).toHaveLength(1);
+  });
+
+  test("FR-05 the block is a named group, and follows the Opening's section in the document", () => {
+    expect(tags(html, "aside")).toEqual([]);
+    const groups = tags(html, "div").filter((div) => div.role === "group");
+    expect(groups.map((group) => group["aria-label"])).toEqual([
+      copy.opening.summary,
+    ]);
+    // after the end of the Opening's section, before the next section
+    const opening = html.indexOf(`<section class="opening`);
+    const group = html.indexOf(`role="group"`);
+    const next = html.indexOf("<section", opening + 1);
+    expect(html.indexOf("</section>", opening)).toBeLessThan(group);
+    expect(group).toBeLessThan(next);
+  });
+
+  test("FR-05 NFR-04 the name above the card, which repeats the header's link, is no stop of the keyboard's and is not read again", () => {
+    const names = tags(html, "a").filter(
+      (link) => link.class === "summary-name",
+    );
+    expect(names).toHaveLength(1);
+    expect(names[0]?.tabindex).toBe("-1");
+    expect(names[0]?.["aria-hidden"]).toBe("true");
+  });
+
+  test("FR-18 every link to a CV file says the file's language and that it is a PDF", () => {
+    const files = Object.entries(CV_FILES).map(
+      ([cv, path]) => [`${ORIGIN}${path}`, cv as CvLanguage] as const,
+    );
+    const links = tags(html, "a").filter((link) =>
+      (link.href ?? "").endsWith(".pdf"),
+    );
+    // the header's, the Opening's, and the two in Contact
+    expect(links).toHaveLength(4);
+    for (const link of links) {
+      const cv = files.find(([address]) => address === link["data-address"]);
+      expect(cv, link.href).toBeDefined();
+      expect(link.hreflang, link.href).toBe(LOCALES[cv?.[1] ?? "pt"].lang);
+      expect(link.type, link.href).toBe("application/pdf");
+    }
+    // the header's link is the page's own offer, whatever its text says
+    expect(links[0]?.hreflang).toBe(LOCALES[CV_OFFER[language].own].lang);
   });
 
   test("FR-05 the first link skips to the content, and the current language is marked", () => {
@@ -187,22 +237,41 @@ describe.each(LANGUAGES)("the designed page in %s", (language) => {
   });
 });
 
-test("the favicon follows the browser's theme, inverted against it, and has its two fallbacks", () => {
-  const svg = built("favicon.svg");
-  expect(svg).toMatch(/prefers-color-scheme:\s*dark/);
-  // the tile is the page's ink and the letters its ground, in each theme
-  expect(svg).toContain(".tile{fill:#231f1e}.letters{fill:#fbf9f6}");
-  expect(svg).toContain(".tile{fill:#f3eeea}.letters{fill:#141111}");
+/** The fill of each class an SVG's style gives, in a part of that style. */
+function fills(style: string): Record<string, string> {
+  return Object.fromEntries(
+    [...style.matchAll(/\.([\w-]+)\{fill:(#[0-9a-f]{6})\}/g)].map(
+      ([, name = "", colour = ""]) => [name, colour],
+    ),
+  );
+}
+
+test("FR-25 the designed page links the favicon's three files, this site's, and the SVG holds both themes' colours, each the inverse of that theme's page", () => {
   for (const language of LANGUAGES) {
     const icons = tags(landingPage(language), "link")
       .filter((link) => /icon/.test(link.rel ?? ""))
-      .map((link) => (link.href ?? "").replace(/^(?:\.\.\/)+/, ""));
+      .map((link) => [
+        link.rel,
+        link.type,
+        (link.href ?? "").replace(/^(?:\.\.\/)+/, ""),
+      ]);
     expect(icons).toEqual([
-      "favicon.ico",
-      "favicon.svg",
-      "apple-touch-icon.png",
+      ["icon", undefined, "favicon.ico"],
+      ["icon", "image/svg+xml", "favicon.svg"],
+      ["apple-touch-icon", undefined, "apple-touch-icon.png"],
     ]);
+    for (const [, , file = ""] of icons) {
+      expect(existsSync(join(SITE, file)), file).toBe(true);
+    }
   }
+  const style =
+    /<style>([\s\S]*?)<\/style>/.exec(built("favicon.svg"))?.[1] ?? "";
+  const [light = "", dark = ""] = style.split(
+    /@media \(prefers-color-scheme:\s*dark\)/,
+  );
+  // the tile in the page's ink and the initials in its ground, in each theme
+  expect(fills(light)).toEqual({ tile: LIGHT.ink, letters: LIGHT.bg });
+  expect(fills(dark)).toEqual({ tile: DARK.ink, letters: DARK.bg });
 });
 
 test("FR-20 the preview is not in the sitemap", () => {

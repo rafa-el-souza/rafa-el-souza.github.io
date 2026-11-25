@@ -359,8 +359,9 @@ the rest of the content (decision 23).
 both themes, with each alternative one switch away, and decided:
 
 - **The wide layout starts at 1200 px** (75 rem). 1100 px and 1280 px
-  were the alternatives. At 1280 × 720 the card ends 28 px above the
-  bottom of the viewport.
+  were the alternatives. At 1280 × 720 the card ends about 30 px above
+  the bottom of the viewport at the top of the page, and about 90 px
+  above it once it sticks.
 - **In the dark theme a filled button is the light accent with dark
   text**, as `visual.md` tables it. The alternative, the light theme's
   red with white text, reaches about 2.9:1 against the dark ground,

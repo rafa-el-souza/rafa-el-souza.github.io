@@ -74,7 +74,8 @@ in that `rem`.
 | Text | 1 rem | 1.5 | 400 | |
 | Figure value | 1.45 rem | 1.2 | 600 | tabular numerals |
 | A fact's first words, in columns | 1.15 rem | 1.3 | 600 | the rest: 0.86 rem, 1.45, muted |
-| Buttons, the header's links, practice names | 0.83 to 0.95 rem | 1.3 | 600 | |
+| Buttons, the header's links | 0.83 to 0.95 rem | 1.3 | 600 | |
+| Practice names, the Path's headings | 1 rem | 1.4 | 600 | |
 | The name in the header | 1.15 rem | 1.3 | 800 | above the card: 0.95 rem |
 | Small: captions, dates, the stack line, the footer | 0.78 rem | 1.5 | 400 | muted |
 
@@ -88,7 +89,7 @@ in that `rem`.
 | Side margin | 1.25 rem each side |
 | Wide viewport | from 75 rem of media width up (1200 px at the default font size) |
 | Phone-sized viewport | below 40 rem of media width (640 px) |
-| Card | 19 rem wide; a gap of 3 rem to the text; `position: sticky`, 4.6 rem from the top |
+| Card | 19 rem wide; a gap of 3 rem to the text; `position: sticky`, 4.6 rem from the top, where the viewport is at least 42 rem tall as a media query counts (672 px at the default size); below that it sits beside the Opening and scrolls with the page |
 | Between sections | 3.4 rem above and below; a dashed rule of 2 px in `--rule` |
 
 **Wide.** Two columns: the text, with captures at the column's width, and
@@ -116,7 +117,8 @@ seen beside it.
 
 - **Header.** The name (800) and the role (small, muted) at the left, a
   link to the top; at the right the three language links, the current one
-  muted and unlinked in appearance, and the CV link. Below 40 rem the role
+  muted and unlinked in appearance, and the CV link; each of these links
+  has 0.3 rem of padding at each side, taken out of the gap between them. Below 40 rem the role
   is not shown in the header.
 - **Facts.** Where there is no card, three columns between two
   hairlines: each fact's first words as a short heading, the rest under
@@ -156,7 +158,8 @@ seen beside it.
   piece in the box,
   the close control is a small labelled button at its top right.
 - **Practices.** Four entries between hairlines: the name, a link to the
-  evidence, in 600; then its line.
+  evidence, in 600, with 0.1 rem of padding above and below for its
+  target; then its line.
 - **Path.** Each entry: the period in muted with tabular numerals, then
   the heading in 600; its line below. Open source follows as two lines
   with their links.

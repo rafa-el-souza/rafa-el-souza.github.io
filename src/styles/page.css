@@ -230,21 +230,27 @@ h3 {
   letter-spacing: 0;
 }
 
+/*
+ * Each of the header's links is a target of at least 24 px (NFR-04): the
+ * room is its padding, taken from the gaps between them and, at the right,
+ * from the margin, so that no word moves.
+ */
 .header-links,
 .languages {
   display: flex;
   align-items: baseline;
-  gap: 1.1rem;
+  gap: calc(1.1rem - 0.6rem);
 }
 
 .header-links {
+  margin-right: -0.3rem;
   font-size: 0.83rem;
   font-weight: 600;
   line-height: 1.3;
 }
 
 .header-links a {
-  padding-block: 0.35rem;
+  padding: 0.35rem 0.3rem;
   text-decoration: none;
 }
 
@@ -654,7 +660,9 @@ figcaption {
   border-bottom: 1px solid var(--rule);
 }
 
+/* a target of at least 24 px (NFR-04): the padding of a word in its line moves no line */
 .practice {
+  padding-block: 0.1rem;
   font-weight: 600;
 }
 
@@ -735,7 +743,7 @@ figcaption {
 
   .header-links,
   .languages {
-    gap: 0.9rem;
+    gap: calc(0.9rem - 0.6rem);
   }
 
   .first {
@@ -822,7 +830,7 @@ figcaption {
 }
 
 /*
- * ---------- wide: two columns, and the block becomes a card that stays (FR-05) ----------
+ * ---------- wide: two columns, and the block becomes a card, which stays where it fits (FR-05) ----------
  * On a screen only: on paper the block stays in the Opening (FR-22).
  */
 
@@ -864,8 +872,6 @@ figcaption {
 
   /* beside every row of the text: the six sections and the five rules between them */
   .first > .summary {
-    position: sticky;
-    top: 4.6rem;
     grid-row: 1 / span 11;
     grid-column: 2;
     width: auto;
@@ -921,17 +927,34 @@ figcaption {
     min-width: 0;
     margin-top: 0.6rem;
   }
+}
+
+/*
+ * The card stays only where the viewport holds it whole, so that no part of
+ * it is ever out of reach (FR-05). While it stays its bottom is at about
+ * 631 px in the tallest language, 39.5 rem as a media query counts; from
+ * 42 rem of media height up it fits with some 40 px to spare. Below that
+ * the card sits beside the Opening and scrolls away with it, and the name
+ * above it, which belongs to a card that stays, is not drawn.
+ */
+@media screen and (width >= 75rem) and (height >= 42rem) {
+  .first > .summary {
+    position: sticky;
+    top: 4.6rem;
+  }
 
   /*
    * The name above the card: outside the card's box, so that nothing
    * changes size or place when it appears. It shows once the header has
    * left the viewport, which a script reports (FR-07: absent without one).
+   * Its padding makes it a target of 24 px (NFR-04), its place unchanged.
    */
   .summary-name {
     display: block;
     position: absolute;
-    bottom: calc(100% + 0.75rem);
+    bottom: calc(100% + 0.75rem - 0.1rem);
     left: 0.1rem;
+    padding-block: 0.1rem;
     visibility: hidden;
     opacity: 0;
     font-size: 0.95rem;
@@ -996,7 +1019,7 @@ figcaption {
     }
   }
 
-  @media screen and (width >= 75rem) {
+  @media screen and (width >= 75rem) and (height >= 42rem) {
     .summary-name {
       translate: 0 6px;
       transition:
@@ -1082,9 +1105,13 @@ figcaption {
     --on-accent: #ffffff;
   }
 
-  /* the language links, and what only works on a screen */
+  /*
+   * The language links and the header's CV link, whose file the Opening
+   * prints too; the controls of Pendulum's figure, and what else only works
+   * on a screen.
+   */
   .skip,
-  .languages,
+  .header-links,
   .summary-name,
   .play,
   .stop,
@@ -1106,10 +1133,6 @@ figcaption {
 
   .wordmark {
     white-space: normal;
-  }
-
-  .header-links {
-    margin-top: 0.3rem;
   }
 
   .first {

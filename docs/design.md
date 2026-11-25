@@ -166,13 +166,22 @@ each language. The address bar is not rewritten while the reader scrolls.
 and the CV link. On a wide viewport the three facts, the availability line
 with its date, the CV and e-mail actions and the LinkedIn and GitHub links
 are in the card, which stays in view from the Opening to the end of the
-page; the Opening's text is then aligned to the left. On a narrow viewport
-there is no card: the same block sits in the Opening, under the role line,
-and the Opening is centred. The block exists once in the HTML and is
-placed by CSS. When the header has scrolled out of view on a wide
-viewport, the name and the role show above the card, smaller than in the
+page; the Opening's text is then aligned to the left. Where a wide
+viewport is too short to hold the card whole, the card does not stay: it
+sits beside the Opening and scrolls away with it, so that no part of it
+is ever out of reach. On a narrow viewport there is no card: the same
+block sits in the Opening, under the role line, and the Opening is
+centred. The block exists once in the HTML, as a named group that follows
+the Opening's section in the document, and is placed by CSS; on a
+phone-sized viewport its parts are drawn in FR-14's order, which is not
+the document's, and the order in which the keyboard reaches its links is
+the same in both. When the header has scrolled out of view on a wide
+viewport where the card stays, the name and the role show above the card, smaller than in the
 header (FR-08); they are outside the card's box, so nothing changes size
 or place when they appear.
+- Given a wide viewport shorter than the card, in any language, When the
+  page is scrolled anywhere, Then no part of the card is cut by the
+  viewport's bottom while it stays.
 - Given 1280 × 720 and the page scrolled to the fourth section, Then the
   card is fully inside the viewport, the name and the role show above it,
   and the CV and e-mail actions take one activation each.
@@ -221,7 +230,9 @@ once inside its own box (FR-15). The whole list:
 6. Pendulum's recording plays once when its section is in view, and the
    live piece moves once the reader has started it (FR-15).
 
-Animation uses opacity and transform only. There is no effect tied to the
+What moves or fades does so by opacity and transform only; the states of
+item 1 also ease a colour, an underline's thickness or a brightness, which
+move nothing. There is no effect tied to the
 scroll position, no reveal of content on scroll, no figure that counts up,
 no decoration that moves by itself, and no text hidden behind a script or
 a loader.
@@ -231,8 +242,8 @@ a loader.
   recording moves only inside its own box.
 - Given any of the six items, Then no layout shift is recorded.
 
-**FR-09 The entrance.** On a load that opens the page at its top, the
-Opening arrives in at most three steps (the sentence; the role line; the
+**FR-09 The entrance.** On a load of the page at an address that names no
+section, the Opening arrives in at most three steps (the sentence; the role line; the
 rest), each step in 300 ms at most, the steps at most 70 ms apart.
 1. Its final state is the Opening's own HTML and CSS: the entrance only
    reveals it. If nothing runs, the page is simply there.
@@ -240,8 +251,10 @@ rest), each step in 300 ms at most, the steps at most 70 ms apart.
 3. All of the Opening's text is at full contrast within 500 ms of the
    first paint.
 4. Links and controls work from the first frame.
-5. It does not play when the address carries a fragment, or when reduced
-   motion is asked for (FR-10). This holds from the first frame the browser
+5. It does not play when the address names a section, or when reduced
+   motion is asked for (FR-10). It is CSS alone, so it cannot tell a
+   reload that the browser restores to a place further down, or a fragment
+   that names no section: there it plays, out of view or at the top. This holds from the first frame the browser
    draws; before that frame a browser may not yet have matched the fragment
    to its section, so a test looks at what is drawn, not at the document's
    first state.
@@ -272,7 +285,9 @@ user-facing string lives in a template or a script.
 - Given the build, When a key present in the Portuguese module is removed
   from the Spanish one, Then the type check fails.
 - Given `/en/`, Then the document's `lang` is `en`, and no Portuguese or
-  Spanish string appears outside the language links.
+  Spanish string appears outside the language links. (A string of one
+  word counts only where it stands as a text of its own: "Code" is inside
+  "Claude Code" in the other two languages.)
 
 **FR-12 Choosing the language.** The language links are three plain links,
 one per language, with the current one marked (`aria-current`). The page
@@ -385,7 +400,9 @@ the Portuguese file on the Portuguese page, the English one on the English
 page. The Spanish page offers the English file and says in which language
 it is (OD-5). A file's name starts with the author's name as shown on the
 page (decision 11) and ends with the language; files are replaced in place
-and their addresses never change. They obey §7's rule on personal data.
+and their addresses never change. Every link to a CV file declares the
+file's language and kind, whatever its text. They obey §7's rule on
+personal data.
 - Given `/en/`, Then the CV action points to the English PDF under `/cv/`,
   and the answer is a PDF.
 
@@ -419,7 +436,9 @@ in both themes, and needs no script.
   root in each language, and no script runs.
 
 **FR-22 On paper.** Printed, the page is a plain document: the six sections
-in order, dark on white, without the language links and the play control,
+in order, dark on white, without the language links, the header's CV link
+(the Opening prints the same file's address) and the controls of the
+Pendulum figure,
 with the card's block in the Opening and each link's whole final address
 after its text, except where the text is the address.
 - Given print media, Then every section's text is visible and no fact or
@@ -442,7 +461,18 @@ A failed or blocked call changes nothing the visitor sees.
 - Given the counter's host unreachable, Then the page shows no error and
   every journey passes.
 
-### 4.7 The first deploy
+### 4.7 The favicon
+
+**FR-25 The favicon.** The designed page carries the favicon of
+`visual.md` §7: an SVG that follows the browser's theme by itself, the
+tile in the page's ink and the initials in its ground, with an `.ico` and
+a home-screen icon for the browsers that take no SVG. The files are this
+site's.
+- Given the designed page in any language, Then it links the three files,
+  and the SVG holds both themes' colours, each the inverse of that theme's
+  page.
+
+### 4.8 The first deploy
 
 **FR-24 The sober page first.** The first deploy publishes a plain page, so
 that the domain answers from the first day: the name, the role line, one
@@ -504,7 +534,7 @@ control; a unit test computes the contrast of every pair of text or
 interface colour and its ground in the tokens (4.5:1 for text, 3:1 for
 large text and interface parts). By hand at hardening: a screen-reader
 pass in one language, 200 % zoom, reduced motion. Targets are at least
-24 × 24 CSS pixels; focus is always visible; the copy control and the play
+24 × 24 CSS pixels, but for links inside a sentence; focus is always visible; the copy control and the play
 control carry names and states for assistive technology. Text sizes are in
 `rem`, so the reader's own font size is respected, and a page zoomed until
 its viewport is narrow gets the narrow layout.
@@ -566,13 +596,18 @@ type):
 | `balcao`, `pendulum` | title, sentence, what to look at, figures (value, label, date), the stack line, actions, the visual's alternative text; for Pendulum, the labels of the play, stop and close controls |
 | `method` | the author's sentence, four practices (name, line, link) |
 | `path` | the sentence, the entries (period, heading, an optional line), the open-source title and items (line, links) |
-| `contact` | the sentence, the labels of the items, languages spoken, the colophon, the privacy note, the licence line (city, time zone and availability are the Opening's strings, shown again) |
+| `contact` | the sentence, the labels of the items, languages spoken, the colophon, the privacy note, the licence line (the city and time zone are the Opening's strings, shown again) |
 | `notFound` | a line and a link label per language |
 
 Beside the copy, one module of constants holds what is data and not prose:
 the addresses (the profiles, the repositories, the demo, the piece, the CV
-files), the e-mail address, the fragments of FR-04, and the language
-codes, city and country that the structured data needs.
+files), the e-mail address, the fragments of FR-04, the languages' own
+names and short forms (the same on every page), and the language codes,
+city and country that the structured data needs. Two marks are typography
+and not copy: the separator between the parts of one line (the role and
+the stack, a date and a place), which the templates write, and the
+brackets around a link's address on paper, which the print stylesheet
+writes.
 
 ### 6.4 The platform, as checked on 2026-11-24
 
@@ -581,11 +616,11 @@ codes, city and country that the structured data needs.
 | `prefers-color-scheme`, `color-scheme` | themes | in the three engines for years | custom properties redefined in a media query |
 | `prefers-reduced-motion` | FR-10 | in the three engines for years | every animation sits inside `no-preference` |
 | `position: sticky` | the card | in the three engines for years | |
-| Intersection Observer | the name above the card; the still returning when the piece leaves the viewport | in the three engines for years | |
+| Intersection Observer | the name above the card; the recording's arrival, start and pause; the still returning when the piece leaves the viewport | in the three engines for years | |
 | `text-wrap: balance` | the sentence and the headings | in the three engines since 2024 | without it the lines break as plain text does |
 | Transitions between documents (`@view-transition`) | the change of language | Chromium and Safari; not Firefox | enhancement only: Firefox navigates as usual |
 | The Clipboard API | the copy control | in the three engines for years | needs a secure context; the address stays visible text |
-| `<video>` with two sources | Pendulum's recording | H.264 in MP4 in the three engines for years; AV1 offered first, for the browsers that play it | both files played to their end in the three engines of the test image; Safari and iOS are checked at hardening |
+| `<video>` with two sources | Pendulum's recording | H.264 in MP4 in the three engines for years; AV1 offered first, for the browsers that play it | each file, played by itself, reaches its end in the three engines of the test image; on the page each of them chooses the AV1 file, so the page's tests do not exercise the fallback; Safari and iOS are checked at hardening |
 
 Scroll-driven animations became available in the three engines on 27
 October 2026 and are not used (FR-08). The table comes from the browsers'
@@ -767,6 +802,7 @@ itself (28).
 | FR-22 On paper | M3 | browser test |
 | FR-23 Counting visits | M4 | browser test |
 | FR-24 The sober page first | M0 | browser test |
+| FR-25 The favicon | M3 | unit test |
 | NFR-01 Weight | M3, M4 | unit test over the build |
 | NFR-02 Speed | M4, M5 | Lighthouse by hand, recorded |
 | NFR-03 Browsers and devices | every milestone | CI; by hand |
