@@ -91,7 +91,7 @@ export const pt: PageCopy = {
       check: "A conferência do artigo",
     },
     alt: "Uma corrente de pêndulos desenhada como luz sobre um fundo escuro, com cópias dela abrindo em leque.",
-    play: "Tocar a peça",
+    play: "Experimente aqui",
     stop: "Parar a gravação",
     close: "Fechar a peça",
   },

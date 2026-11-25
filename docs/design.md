@@ -349,9 +349,11 @@ the play control at once. The recording is asked for only as its section
 nears, and never when the browser asks for reduced motion or to save data:
 then the still and its play control are simply there. (Only some browsers
 can ask to save data; where there is no such signal, reduced motion is
-the one that counts.) While the play control shows, a click or a tap
-anywhere on the still activates it (decision 32); it stays one control,
-drawn as before. Activating the play control puts the live piece, from its
+the one that counts.) The play control is a button that says in words
+what it offers, the content files' invitation to try the piece on this
+page (decision 34); those words are also its name for assistive
+technology. While it shows, a click or a tap anywhere on the still
+activates it (decision 32); it stays one control. Activating the play control puts the live piece, from its
 own site, in the still's place (NFR-05), with a close control beside it,
 and moves the focus to the close control without scrolling. The still
 returns when the reader activates that control, presses Escape with the
@@ -372,6 +374,10 @@ recording and the piece take the still's own box, so nothing shifts.
   video file is requested, and the still and the play control are shown.
 - Given the Pendulum section on a touch device, When the visitor drags
   across the still without having activated it, Then the page scrolls.
+- Given the still with its play control showing, in each language, Then
+  the control shows the invitation's words from the content files, whole
+  and on one line at 320 px wide and up, and its name for assistive
+  technology is those words.
 - Given the still with its play control showing, When the visitor clicks
   a corner of the still, Then the piece is framed as if the control had
   been activated, and the focus is on the close control.

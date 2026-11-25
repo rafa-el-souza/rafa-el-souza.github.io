@@ -251,7 +251,7 @@ export function landingPage(language: Language, base = "/"): string {
         </div>
         <figure class="wide facade">
           ${picture(STILL, copy.pendulum.alt)}
-          <button class="play" type="button" aria-label="${escape(copy.pendulum.play)}" hidden></button>
+          <button class="play" type="button" hidden>${escape(copy.pendulum.play)}</button>
           <button class="stop" type="button" aria-label="${escape(copy.pendulum.stop)}" hidden></button>
           <button class="close" type="button" hidden>${escape(copy.pendulum.close)}</button>
         </figure>

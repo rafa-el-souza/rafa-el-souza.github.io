@@ -116,6 +116,14 @@ describe.each(LANGUAGES)("the designed page in %s", (language) => {
     expect(figure).toMatch(/<img [^>]*\/>\s*<a /);
   });
 
+  test("FR-15 NFR-04 the play control's words are the content file's, written in it as its text, which is its only name", () => {
+    const [play] = tags(html, "button");
+    expect(play?.class).toBe("play");
+    expect(play).not.toHaveProperty("aria-label");
+    expect(play).not.toHaveProperty("aria-labelledby");
+    expect(texts(html, "button")[0]).toBe(copy.pendulum.play);
+  });
+
   test("FR-18 every link to a CV file says the file's language and that it is a PDF", () => {
     const files = Object.entries(CV_FILES).map(
       ([cv, path]) => [`${ORIGIN}${path}`, cv as CvLanguage] as const,

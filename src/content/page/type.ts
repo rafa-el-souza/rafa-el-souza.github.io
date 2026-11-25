@@ -102,9 +102,10 @@ export interface PageCopy {
       readonly check: string;
     };
     /**
-     * The names of the three controls, for assistive technology: the one
-     * that starts the live piece, the one that stops the recording, and the
-     * one that closes the live piece.
+     * The words of the three controls: the one that starts the live piece,
+     * the invitation shown on it, which is also its name (decision 34); the
+     * one that stops the recording, a name for assistive technology only;
+     * and the one that closes the live piece, shown on it.
      */
     readonly play: string;
     readonly stop: string;

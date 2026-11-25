@@ -263,7 +263,14 @@ export async function recordMotion(page: Page): Promise<void> {
         ? target.localName
         : `${describe(parent)} > ${target.localName}`;
     };
-    const timing = (target: EventTarget | null, name: string) => {
+    // a time as a computed style writes it, in milliseconds
+    const ms = (time: string) =>
+      parseFloat(time) * (time.trim().endsWith("ms") ? 1 : 1000);
+    const timing = (
+      target: EventTarget | null,
+      kind: "animation" | "transition",
+      name: string,
+    ) => {
       if (!(target instanceof Element)) return { duration: 0, delay: 0 };
       const found = target
         .getAnimations()
@@ -273,8 +280,32 @@ export async function recordMotion(page: Page): Promise<void> {
             : animation instanceof CSSTransition &&
               animation.transitionProperty === name,
         );
-      const { duration = 0, delay = 0 } = found?.effect?.getTiming() ?? {};
-      return { duration: Number(duration), delay };
+      if (found !== undefined) {
+        const { duration = 0, delay = 0 } = found.effect?.getTiming() ?? {};
+        return { duration: Number(duration), delay };
+      }
+      // one already over when its start is heard (WebKit can report a short
+      // animation's start after its end): its timing as the style gives it
+      const style = getComputedStyle(target);
+      const [names, durations, delays] =
+        kind === "animation"
+          ? [style.animationName, style.animationDuration, style.animationDelay]
+          : [
+              style.transitionProperty,
+              style.transitionDuration,
+              style.transitionDelay,
+            ];
+      const at = names
+        .split(",")
+        .map((each) => each.trim())
+        .indexOf(name);
+      if (at < 0) return { duration: 0, delay: 0 };
+      // a shorter list of times repeats, as CSS repeats it
+      const pick = (list: string) => {
+        const times = list.split(",");
+        return ms(times[at % times.length] ?? "0s");
+      };
+      return { duration: pick(durations), delay: pick(delays) };
     };
     document.addEventListener(
       "animationstart",
@@ -284,7 +315,7 @@ export async function recordMotion(page: Page): Promise<void> {
           target: describe(event.target),
           property: event.animationName,
           at: performance.now(),
-          ...timing(event.target, event.animationName),
+          ...timing(event.target, "animation", event.animationName),
         });
       },
       true,
@@ -297,7 +328,7 @@ export async function recordMotion(page: Page): Promise<void> {
           target: describe(event.target),
           property: event.propertyName,
           at: performance.now(),
-          ...timing(event.target, event.propertyName),
+          ...timing(event.target, "transition", event.propertyName),
         });
       },
       true,

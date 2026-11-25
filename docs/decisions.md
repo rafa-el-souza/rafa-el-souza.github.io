@@ -495,6 +495,23 @@ alone shows copy the author has not approved, which this repository's
 rules do not allow. Decision 23 already publishes the preview "only for
 hardening"; this entry says which event that is.
 
+## 34. Pendulum's play control is a button with words
+
+*2026-11-25.* The control that starts the live piece is a button that
+says "Experimente aqui", "Try it here", "Probar aquí", where there was a
+round control with a triangle. The author chose words over a caption
+under the still, a mark on the recording while it plays, and the piece
+starting by itself when the recording ends (which decision 28 rules out).
+An icon beside the words, a hand that taps, was tried in seven drawings
+from five open-licensed sets and left out. The stop control keeps its two
+bars.
+
+**Why.** A triangle at the centre of a picture, shown as a recording
+ends, means "play it again", and nothing else on the section said that
+the piece itself runs here: the action under it opens Pendulum's own
+site. Two words say both what happens and where. As the control's name
+they also serve a reader who does not see the picture.
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.

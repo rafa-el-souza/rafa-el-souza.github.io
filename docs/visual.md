@@ -143,15 +143,22 @@ seen beside it.
 - **Section.** The heading in the accent; a lead sentence; then the body.
 - **Capture.** The picture with a 1 px border in `--rule` and radius
   0.5 rem, its box reserved by `width` and `height`; a one-line caption
-  below, small and centred.
+  below, small and centred. The pointer over the picture is a hand, since
+  a click there opens the demo (decision 32); nothing else marks it.
 - **Figures.** A table of two columns without fills: the value, then its
   label in muted; a hairline above each row and below the last; the date
   below, small, at the right. Never tiles, icons or arrows.
 - **Actions of a project.** Two equal buttons (the live thing filled, the
   code quiet) and a text link to the document.
 - **Facade.** A still at 16:9, the last frame of Pendulum's recording,
-  with a round play control of 4.2 rem at its centre, white at 92 % with a
-  dark triangle. The recording plays over the still, in the same box and
+  with the play control at its centre: a button with fully rounded ends,
+  white at 92 %, holding the invitation's words on one line in `#111111`,
+  0.95 rem at 600 with a line height of 1.3, as the page's buttons have,
+  and 0.75 rem of padding above and below, 1.4 rem at the sides; under
+  40 rem of width, 0.9 rem with 0.6 rem and 1.1 rem. No triangle and no
+  icon (decision 34). The pointer is a hand anywhere on the still while
+  the control shows, and the control grows by 6 % with the pointer
+  anywhere there (decision 32). The recording plays over the still, in the same box and
   with the same border and radius, before the play control shows; while it
   plays, a round stop control of 2.4 rem, white at 92 % with two dark
   bars, sits 0.6 rem from the box's bottom and right edges. With the live
