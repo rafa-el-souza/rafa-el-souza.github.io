@@ -192,16 +192,20 @@ FR-14's.
 **FR-07 Without JavaScript.** With scripts off or failed, the page is a
 complete, styled document: the six sections in order, the header, the card
 on wide viewports, the theme following the browser. Absent: the name above
-the card, the copy control's action, the facade's live piece (its still
-and its link remain), the carried fragment of FR-12 and the visit counter.
-No content is rendered by script.
+the card, the copy control, Pendulum's recording and its live piece (the
+still and the link to the piece remain), the carried fragment of FR-12 and
+the visit counter. No content is rendered by script: a script adds only
+the empty status region through which the copy control's confirmation
+reaches assistive technology, and the recording's video and the live
+piece's frame while they are there.
 - Given scripts off, When `/es/` loads, Then every string of the six
   sections is in the HTML response and visible by scrolling.
 
 ### 4.2 Motion
 
-**FR-08 What moves.** Nothing moves unless the reader acts, with one
-exception, the entrance (FR-09). The whole list:
+**FR-08 What moves.** Nothing moves unless the reader acts, with two
+exceptions: the entrance (FR-09) and Pendulum's recording, which plays
+once inside its own box (FR-15). The whole list:
 
 1. links and buttons change state on hover, focus and press, in 150 ms at
    most;
@@ -210,9 +214,12 @@ exception, the entrance (FR-09). The whole list:
 3. on a wide viewport, the name and the role above the card appear when
    the header leaves the viewport and go when it returns, in 200 ms;
 4. the copy control confirms the copy (FR-17);
-5. a change of language may cross-fade, where the browser supports
-   transitions between documents; elsewhere it is a plain navigation;
-6. the facade's piece moves once the reader has started it (FR-15).
+5. a navigation between the designed page's documents (a change of
+   language, the name's link, Back and Forward) may cross-fade, where the
+   browser supports transitions between documents; elsewhere it is a plain
+   navigation;
+6. Pendulum's recording plays once when its section is in view, and the
+   live piece moves once the reader has started it (FR-15).
 
 Animation uses opacity and transform only. There is no effect tied to the
 scroll position, no reveal of content on scroll, no figure that counts up,
@@ -220,7 +227,8 @@ no decoration that moves by itself, and no text hidden behind a script or
 a loader.
 - Given the page walked from top to bottom without touching a control,
   Then after the entrance no element's opacity or transform changes over
-  time, except the name above the card.
+  time, except the name above the card and the capture's fade-in; the
+  recording moves only inside its own box.
 - Given any of the six items, Then no layout shift is recorded.
 
 **FR-09 The entrance.** On a load that opens the page at its top, the
@@ -233,7 +241,10 @@ rest), each step in 300 ms at most, the steps at most 70 ms apart.
    first paint.
 4. Links and controls work from the first frame.
 5. It does not play when the address carries a fragment, or when reduced
-   motion is asked for (FR-10).
+   motion is asked for (FR-10). This holds from the first frame the browser
+   draws; before that frame a browser may not yet have matched the fragment
+   to its section, so a test looks at what is drawn, not at the document's
+   first state.
 6. It fits NFR-02's budget for Largest Contentful Paint, which is measured
    with the entrance playing.
 - Given a load of `/`, When 500 ms have passed since the first paint, Then
@@ -243,8 +254,9 @@ rest), each step in 300 ms at most, the steps at most 70 ms apart.
 
 **FR-10 Reduced motion.** When the browser asks for reduced motion there
 is no entrance and no transition: states change at once, the capture is
-simply shown, the name above the card appears without movement, and the
-facade never starts by itself (it never does: FR-15).
+simply shown, the name above the card appears without movement, and
+Pendulum's recording is not loaded: its still and play control are simply
+there (FR-15).
 - Given `prefers-reduced-motion: reduce`, When the page is walked from top
   to bottom, Then no element's transform or opacity changes over time.
 
@@ -305,14 +317,38 @@ closing test checks it with a reader who has seen nothing else.
 with FR-01's content. A figure is true on the date shown with it, or links
 to the file that proves it. Balcão's visual is a capture of the live demo;
 its section says the pharmacy is fictional and calls the site a demo.
-Pendulum's visual is a facade: a still with a play control; activating it
-puts the live piece, from its own site, in the still's place (NFR-05),
-with a close control beside it. The still returns when the reader
-activates that control, presses Escape with the focus outside the piece,
-or scrolls the piece out of view. (The piece runs in a frame from another
-origin, so a key pressed inside it does not reach this page: the close
-control is the way out that always works.) The piece never starts by
-itself, and its place has the still's size, so nothing shifts.
+Pendulum's visual is a still with a play control, and before the still a
+recording (decision 28). The still is the last frame of a recording of
+the piece's start, about ten seconds long, a file this site serves. When
+the section comes into view the recording plays once, without sound, from
+the piece's first frame: it starts, or goes on, when at least 60 % of its
+box is in view and the tab is visible, pauses when the box has wholly left
+the viewport or the tab is hidden, and ends on the still, where the play
+control appears as the invitation. From the moment the recording is over
+the still a stop control is in view, and activating it shows the still and
+the play control at once. The recording is asked for only as its section
+nears, and never when the browser asks for reduced motion or to save data:
+then the still and its play control are simply there. (Only some browsers
+can ask to save data; where there is no such signal, reduced motion is
+the one that counts.) Activating the play control puts the live piece, from its
+own site, in the still's place (NFR-05), with a close control beside it,
+and moves the focus to the close control without scrolling. The still
+returns when the reader activates that control, presses Escape with the
+focus outside the piece, or scrolls the piece wholly out of view; the
+focus returns to the play control when the close control was used, or
+when the focus was on it or in the piece, and otherwise stays where the
+reader put it. (The piece runs in a frame from another origin, so a key
+pressed inside it does not reach this page: the close control is the way
+out that always works.) The live piece never starts by itself. The
+recording and the piece take the still's own box, so nothing shifts.
+- Given the Pendulum section scrolled into view, with no preference for
+  reduced motion, Then the recording plays once and ends on the still with
+  the play control showing, and every request it made was to this site.
+- Given the recording playing, When the section leaves the viewport, Then
+  it is paused; When the stop control is activated, Then the still and the
+  play control show at once.
+- Given a browser that asks for reduced motion or to save data, Then no
+  video file is requested, and the still and the play control are shown.
 - Given the Pendulum section on a touch device, When the visitor drags
   across the still without having activated it, Then the page scrolls.
 - Given the piece running, When the close control is activated, Then the
@@ -378,11 +414,14 @@ allows everything and names the sitemap. Prototype pages and the preview
 any unknown path, is one static page in the three languages at once: a line
 in each, with a link to that language's root. It is styled like the site,
 in both themes, and needs no script.
+- Given an unknown path several directories deep, Then the answer is 404
+  with this page, in the browser's theme, with a line and a link to the
+  root in each language, and no script runs.
 
 **FR-22 On paper.** Printed, the page is a plain document: the six sections
 in order, dark on white, without the language links and the play control,
-with the card's block in the Opening and each link's address after its
-text.
+with the card's block in the Opening and each link's whole final address
+after its text, except where the text is the address.
 - Given print media, Then every section's text is visible and no fact or
   action is printed twice.
 
@@ -431,7 +470,8 @@ test that reads the build output:
 | All JavaScript, the counter's script included | 30 kB |
 | The fonts the Opening needs | 120 kB |
 | The first view in all (HTML, CSS, JavaScript, the Opening's fonts; the Opening uses no image) | 200 kB |
-| Everything one language loads from this site, read to the end | 600 kB |
+| Everything one language loads from this site, read to the end, but for Pendulum's recording | 600 kB |
+| Pendulum's recording, one file, asked for only as its section nears (not compressed again: it is video) | 900 kB |
 
 Images load as their section approaches. The live piece of FR-15 is
 outside these budgets: it comes from its own site, and only when asked
@@ -474,8 +514,8 @@ its viewport is narrow gets the narrow layout.
 exceptions: FR-23's call, and the live piece of FR-15, which is framed
 from Pendulum's own site only after the reader activates the facade
 (decision 24). A browser test records every request of a full walk without
-activating the facade and fails on any other host. Fonts, images and the
-counter's script are served from this site.
+activating the facade and fails on any other host. Fonts, images,
+Pendulum's recording and the counter's script are served from this site.
 
 **NFR-06 Keeping it true.** A change of text touches only the content
 files, and a new figure brings its date. The build is one command and
@@ -502,8 +542,9 @@ framework.
 The build makes the pages from templates (plain TypeScript functions that
 return HTML) and the content files: `/index.html`, `/en/index.html`,
 `/es/index.html` and `/404.html`. Each page carries the full text of its
-six sections. One stylesheet and one deferred script bundle serve all of
-them; there is no inline script. Links between pages and to assets are
+six sections. One stylesheet serves the designed page in its three
+languages and the 404 page; one deferred script bundle serves the designed
+page alone; there is no inline script. Links between pages and to assets are
 relative, so the same build works at the root and under the preview path;
 the canonical, alternate and preview-image addresses are absolute and
 always name the final addresses. `/404.html` is the exception: the host
@@ -522,7 +563,7 @@ type):
 | `site` | the name, the role line, the title and description for search and for previews |
 | `header` | the labels of the CV link and of the language links, the names of the languages, the skip link, the names read by assistive technology |
 | `opening` | the sentence, three facts, the city and time zone, the availability line and its date, the four actions |
-| `balcao`, `pendulum` | title, sentence, what to look at, figures (value, label, date), the stack line, actions, the visual's alternative text; for Pendulum, the labels of the play and close controls |
+| `balcao`, `pendulum` | title, sentence, what to look at, figures (value, label, date), the stack line, actions, the visual's alternative text; for Pendulum, the labels of the play, stop and close controls |
 | `method` | the author's sentence, four practices (name, line, link) |
 | `path` | the sentence, the entries (period, heading, an optional line), the open-source title and items (line, links) |
 | `contact` | the sentence, the labels of the items, languages spoken, the colophon, the privacy note, the licence line (city, time zone and availability are the Opening's strings, shown again) |
@@ -544,6 +585,7 @@ codes, city and country that the structured data needs.
 | `text-wrap: balance` | the sentence and the headings | in the three engines since 2024 | without it the lines break as plain text does |
 | Transitions between documents (`@view-transition`) | the change of language | Chromium and Safari; not Firefox | enhancement only: Firefox navigates as usual |
 | The Clipboard API | the copy control | in the three engines for years | needs a secure context; the address stays visible text |
+| `<video>` with two sources | Pendulum's recording | H.264 in MP4 in the three engines for years; AV1 offered first, for the browsers that play it | both files played to their end in the three engines of the test image; Safari and iOS are checked at hardening |
 
 Scroll-driven animations became available in the three engines on 27
 October 2026 and are not used (FR-08). The table comes from the browsers'
@@ -554,7 +596,8 @@ checks each row on the owner's devices.
 
 Small independent modules, each of which may fail without taking the page
 with it: the name above the card; the fragments on the language links; the
-copy control; the facade; the counter.
+copy control; the capture's fade-in; Pendulum's recording and its facade;
+the counter.
 
 ---
 
@@ -571,7 +614,8 @@ copy control; the facade; the counter.
   the same rule. There is no portrait (decision 21).
 - **S-3 Content Security Policy, by meta tag,** because the host sends no
   headers of ours: `default-src 'none'`; scripts, styles, images and fonts
-  from this origin; `connect-src` the counter's origin and nothing else;
+  and video from this origin; `connect-src` the counter's origin and
+  nothing else;
   `frame-src` Pendulum's origin and nothing else; `base-uri 'none'`;
   `form-action 'none'`. No inline script, no inline style attribute and no
   `eval`. Its limit, said plainly: a meta policy cannot set
@@ -661,27 +705,7 @@ they understood; nobody explains anything.
 page and says yes or names what changes:
 
 - the preview image (decision 21), drawn at the first slice and made
-  final at hardening;
-- **Pendulum by itself, for a moment.** An option: when its
-  section is in view the piece runs without input, as a video would,
-  pauses after a set time and invites the reader to interact; it stops
-  when out of view and by a control of this page. FR-15 specifies the
-  facade until this is seen. The option to be shown: a short recording of
-  the piece's start, served by this site, plays once when its section is
-  in view and stops at its end, where the invitation appears; accepting it
-  frames the live piece, as the facade does, and a control of this page
-  brings the still back. Being this page's own video, the recording is
-  paused by this page out of view and on a hidden tab, is not loaded under
-  reduced motion or when the browser asks to save data (the still and its
-  play control remain), starts loading only when its section is near, and
-  gets a budget of its own beside NFR-01's table, set from a measured
-  file. The live piece itself is not loaded without the reader's yes: its
-  site counts visits and keeps a key in the browser, which this page's
-  privacy note does not cover. If adopted, the recording is FR-08's second
-  exception, and it ends within a few seconds or keeps a stop control in
-  view (WCAG 2.2.2). The live piece playing by itself would need an embed
-  mode in Pendulum (no interface, a pause at a set time, no counting), a
-  later step in that repository.
+  final at hardening.
 
 **Decided in words, still open.**
 
@@ -697,7 +721,8 @@ identity, the budgets, the plan and Pendulum's facade (decisions 13 to
 screen without the card (25), the three facts in columns (26), and the
 breakpoint of the wide layout, the dark theme's filled button, the
 favicon and the first screen on a phone, which FR-14 now binds in the
-three languages (27).
+three languages (27), and Pendulum's start as a recording that plays by
+itself (28).
 
 ---
 
@@ -709,6 +734,9 @@ three languages (27).
 - A mark in the Balcão section that says whether the demo is up, read from
   its health endpoint.
 - The CV as a page of the site, with the PDF as its printed form.
+- Pendulum's live piece playing by itself, in place of the recording:
+  it needs an embed mode in Pendulum (no interface, a pause at a set time,
+  no counting), a step in that repository.
 - A session on the content alone, before launch if the author calls it:
   the sections stay until then as version 1 wrote them.
 
@@ -767,4 +795,4 @@ Retired: FR-02, FR-03, FR-06.
 | A character budget on every string (FR-16) | budgets only where the layout needs them | 22 |
 | The Opening's thirty-second answer whole at 360 × 560 (FR-14) | at 360 × 560 the name, the sentence, the role and the two actions; availability from 390 × 844 up | 14 |
 | Local and session storage for theme, language and entrance (S-1) | nothing stored | 19, 20 |
-| A project's visual to be chosen: a capture, a drawing or a live miniature (FR-15) | Balcão a capture; Pendulum a facade that frames the live piece only when asked | 24 |
+| A project's visual to be chosen: a capture, a drawing or a live miniature (FR-15) | Balcão a capture; Pendulum a recording of its start that plays once, then a still that frames the live piece only when asked | 24, 28 |

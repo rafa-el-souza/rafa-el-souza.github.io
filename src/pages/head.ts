@@ -3,6 +3,7 @@ import {
   LANGUAGES,
   LOCALES,
   ORIGIN,
+  PIECE,
   PLACE,
   SAME_AS,
   SHARE_IMAGE,
@@ -47,12 +48,32 @@ export function headStart(policy: string = POLICY): string {
 }
 
 /**
- * The designed page's policy (S-3): the sober page's, and the site's own
- * fonts. It has no script yet, so `script-src` allows nothing; the modules
- * of §6.5, the counter's origin (FR-23) and the frame of Pendulum's origin
- * (FR-15) enter here with the slices that bring them.
+ * The designed page's policy (S-3): the sober page's, the site's own fonts,
+ * the site's own script (the modules of §6.5, one file, no inline script and
+ * no `eval`), the site's own video (Pendulum's recording, whose poster is an
+ * image), and frames from Pendulum's origin alone, for the live piece the
+ * facade puts in the still's place when the reader asks (FR-15). The
+ * counter's origin (FR-23) enters `connect-src` with the slice that brings
+ * it; until then nothing may be fetched.
  */
 export const PAGE_POLICY = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "img-src 'self'",
+  "font-src 'self'",
+  "media-src 'self'",
+  `frame-src ${new URL(PIECE).origin}`,
+  "base-uri 'none'",
+  "form-action 'none'",
+].join("; ");
+
+/**
+ * The policy of the page of an unknown path (FR-21): drawn with the
+ * designed page's stylesheet and fonts, it has no script and frames
+ * nothing.
+ */
+export const NOT_FOUND_POLICY = [
   "default-src 'none'",
   "style-src 'self'",
   "img-src 'self'",
@@ -60,6 +81,13 @@ export const PAGE_POLICY = [
   "base-uri 'none'",
   "form-action 'none'",
 ].join("; ");
+
+/**
+ * The designed page's script, as the build's source names it: the modules
+ * of §6.5 in one deferred bundle, which the build hashes and links from
+ * each page.
+ */
+export const PAGE_SCRIPT = "/src/behaviour/main.ts";
 
 /**
  * The favicon (docs/visual.md §7), as the build's source names its files:

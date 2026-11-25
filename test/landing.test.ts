@@ -106,7 +106,50 @@ describe.each(LANGUAGES)("the designed page in %s", (language) => {
     for (const each of shown) {
       expect(occurrences(html, each), each).toBeGreaterThanOrEqual(1);
     }
-    expect(tags(html, "script")).toEqual([{ type: "application/ld+json" }]);
+  });
+
+  test("FR-07 the controls that need a script are in the HTML hidden, and the one script is the site's own bundle", () => {
+    const buttons = tags(html, "button");
+    expect(buttons.map((button) => button.class)).toEqual([
+      "play",
+      "stop",
+      "close",
+      "copy",
+    ]);
+    for (const button of buttons) expect(button).toHaveProperty("hidden");
+    const scripts = tags(html, "script").map(({ type, src }) => [
+      type,
+      src !== undefined,
+    ]);
+    expect(scripts).toHaveLength(2);
+    expect(scripts).toEqual(
+      expect.arrayContaining([
+        ["module", true],
+        ["application/ld+json", false],
+      ]),
+    );
+  });
+
+  test("FR-07 FR-15 the HTML names neither Pendulum's recording nor its poster: without a script neither is asked for, and the still is the recording's last frame", () => {
+    expect(html).not.toMatch(/<video|<source|\.mp4/);
+    expect(html).not.toContain("pendulum-start-first");
+    const still = tags(html, "img").find(
+      (image) => image.alt === copy.pendulum.alt,
+    );
+    expect(still?.src).toMatch(/pendulum-start-last-960-[\w-]+\.webp$/);
+    expect(still?.srcset).toMatch(
+      /pendulum-start-last-1280-[\w-]+\.webp 1280w$/,
+    );
+  });
+
+  test("FR-22 every link to the site's own files carries its whole address, for paper", () => {
+    const relative = tags(html, "a").filter(
+      (link) => !/^(?:[a-z][a-z0-9+.-]*:|#)/i.test(link.href ?? ""),
+    );
+    expect(relative.length).toBeGreaterThan(0);
+    for (const link of relative) {
+      expect(link["data-address"], link.href).toMatch(/^https:\/\//);
+    }
   });
 
   test("FR-15 each project's figures carry their date, and each picture its size and its text", () => {

@@ -11,13 +11,16 @@ import {
   LINKS,
   LOCALES,
   OPEN_SOURCE_LINKS,
+  ORIGIN,
   SHORT_NAMES,
+  rootUrl,
   type Language,
   type Section,
 } from "../content/site.ts";
 import {
   FAVICON_TAGS,
   PAGE_POLICY,
+  PAGE_SCRIPT,
   PAGE_STYLESHEET,
   findingTags,
   headStart,
@@ -38,29 +41,41 @@ function parts(line: string): string {
   return escape(line).replaceAll(SEPARATOR, `\u00a0${SEPARATOR.trimStart()}`);
 }
 
+/** A picture, as the build's source names its files: the smaller and the larger, each with its width in pixels. */
+interface Picture {
+  readonly src: string;
+  readonly large: string;
+  readonly width: number;
+  readonly height: number;
+  readonly largeWidth: number;
+}
+
 /**
  * The pictures, as the build's source names them; the build hashes them and
  * writes their final addresses. Each has its size, so that its box is
- * reserved before it loads (FR-08).
+ * reserved before it loads (FR-08). Pendulum's still is the last frame of
+ * its recording (FR-15), which the behaviour module plays over it.
  */
-const CAPTURE = {
+const CAPTURE: Picture = {
   src: "/src/media/balcao-chat.webp",
   large: "/src/media/balcao-chat@2x.webp",
   width: 1280,
   height: 800,
-} as const;
-const STILL = {
-  src: "/src/media/pendulum-still.webp",
-  large: "/src/media/pendulum-still@2x.webp",
-  width: 800,
-  height: 450,
-} as const;
+  largeWidth: 2560,
+};
+const STILL: Picture = {
+  src: "/src/media/pendulum-start-last-960.webp",
+  large: "/src/media/pendulum-start-last-1280.webp",
+  width: 960,
+  height: 540,
+  largeWidth: 1280,
+};
 
 /** The width a picture is drawn at: the text's column beside the card, or nearly the viewport's. */
 const PICTURE_SIZES = "(min-width: 75rem) 56rem, 95vw";
 
-function picture(image: typeof CAPTURE | typeof STILL, alt: string): string {
-  const srcset = `${image.src} ${String(image.width)}w, ${image.large} ${String(image.width * 2)}w`;
+function picture(image: Picture, alt: string): string {
+  const srcset = `${image.src} ${String(image.width)}w, ${image.large} ${String(image.largeWidth)}w`;
   return `<img src="${image.src}" srcset="${srcset}" sizes="${PICTURE_SIZES}" width="${String(image.width)}" height="${String(image.height)}" alt="${escape(alt)}" loading="lazy" decoding="async" />`;
 }
 
@@ -99,9 +114,12 @@ function figures(rows: readonly Figure[], asOf: string): string {
  * The designed page in one language (docs/design.md FR-01): one scrolling
  * document of six sections, a header that scrolls away and, on a wide
  * viewport, a card that stays. It is a complete document without any
- * script (FR-07). `base` is the path it is published under: the preview's
- * until launch, when it takes the root; a page under any base but the root
- * is kept out of search.
+ * script (FR-07): its one script, deferred, only shows the controls the
+ * HTML holds hidden and sets states the stylesheet knows (§6.5). Every
+ * relative link also carries its whole final address, which the page
+ * prints after the link's text (FR-22). `base` is the path it is published
+ * under: the preview's until launch, when it takes the root; a page under
+ * any base but the root is kept out of search.
  */
 export function landingPage(language: Language, base = "/"): string {
   const copy: PageCopy = PAGE_COPY[language];
@@ -111,6 +129,10 @@ export function landingPage(language: Language, base = "/"): string {
   const fragment = (section: Section) => FRAGMENTS[section][language];
   const cv = (which: "own" | "other") =>
     relativeHref(here, CV_FILES[CV_OFFER[language][which]]);
+  const cvAddress = (which: "own" | "other") =>
+    `${ORIGIN}${CV_FILES[CV_OFFER[language][which]]}`;
+  const cvLink = (which: "own" | "other") =>
+    `href="${escape(cv(which))}" data-address="${escape(cvAddress(which))}"`;
   const mailto = `mailto:${EMAIL}`;
   const robots =
     base === "/" ? "" : `\n    <meta name="robots" content="noindex" />`;
@@ -118,7 +140,7 @@ export function landingPage(language: Language, base = "/"): string {
   const languages = LANGUAGES.map((each) => {
     const code = LOCALES[each].lang;
     const marked = each === language ? ' aria-current="page"' : "";
-    return `<a href="${escape(relativeHref(here, pathOf(each)))}" hreflang="${code}" lang="${code}" title="${escape(LANGUAGE_NAMES[each])}"${marked}>${SHORT_NAMES[each]}</a>`;
+    return `<a href="${escape(relativeHref(here, pathOf(each)))}" data-address="${escape(rootUrl(each))}" hreflang="${code}" lang="${code}" title="${escape(LANGUAGE_NAMES[each])}"${marked}>${SHORT_NAMES[each]}</a>`;
   }).join("\n          ");
 
   const identity = `${escape(copy.site.name)} <span>${escape(copy.site.role)}</span>`;
@@ -156,17 +178,18 @@ export function landingPage(language: Language, base = "/"): string {
     ${findingTags(language, copy.site)}
     ${FAVICON_TAGS}
     <link rel="stylesheet" href="${PAGE_STYLESHEET}" />
+    <script type="module" src="${PAGE_SCRIPT}"></script>
     <script type="application/ld+json">${person({ name: copy.site.name, role: `${copy.site.role}${SEPARATOR}${copy.site.stack}` })}</script>
   </head>
   <body>
     <a class="skip" href="#${fragment("opening")}">${escape(copy.header.skip)}</a>
     <header class="header">
-      <a class="wordmark" href="./">${identity}</a>
+      <a class="wordmark" href="./" data-address="${escape(rootUrl(language))}">${identity}</a>
       <div class="header-links">
         <nav class="languages" aria-label="${escape(copy.header.language)}">
           ${languages}
         </nav>
-        <a href="${escape(cv("own"))}">${escape(copy.header.cv)}</a>
+        <a ${cvLink("own")}>${escape(copy.header.cv)}</a>
       </div>
     </header>
     <main class="shell">
@@ -176,13 +199,13 @@ export function landingPage(language: Language, base = "/"): string {
         <p class="role enter enter-2"><span class="role-name">${escape(copy.site.role)}</span>${parts(SEPARATOR + copy.site.stack)}</p>
       </section>
       <aside class="summary wrap enter enter-3" aria-label="${escape(copy.opening.summary)}">
-        <a class="summary-name" href="./">${identity}</a>
+        <a class="summary-name" href="./" data-address="${escape(rootUrl(language))}">${identity}</a>
         <ul class="facts" role="list">
           ${copy.opening.facts.map(fact).join("\n          ")}
         </ul>
         <p class="availability">${escape(copy.opening.availability)} <span class="small">${parts(copy.opening.asOf + SEPARATOR + copy.opening.place)}</span></p>
         <div class="actions">
-          <a class="button" href="${escape(cv("own"))}">${escape(copy.opening.actions.cv)}</a>
+          <a class="button" ${cvLink("own")}>${escape(copy.opening.actions.cv)}</a>
           <a class="button quiet" href="${mailto}">${escape(copy.opening.actions.email)}</a>
         </div>
         <p class="profiles">
@@ -220,6 +243,7 @@ export function landingPage(language: Language, base = "/"): string {
         <figure class="wide facade">
           ${picture(STILL, copy.pendulum.alt)}
           <button class="play" type="button" aria-label="${escape(copy.pendulum.play)}" hidden></button>
+          <button class="stop" type="button" aria-label="${escape(copy.pendulum.stop)}" hidden></button>
           <button class="close" type="button" hidden>${escape(copy.pendulum.close)}</button>
         </figure>
         <div class="wrap">
@@ -262,8 +286,8 @@ export function landingPage(language: Language, base = "/"): string {
           <button class="copy" type="button" data-copied="${escape(copy.contact.email.copied)}" hidden>${escape(copy.contact.email.copy)}</button>
         </p>
         <div class="actions">
-          <a class="button" href="${escape(cv("own"))}">${escape(copy.contact.cv.own)}</a>
-          <a class="button quiet" href="${escape(cv("other"))}">${escape(copy.contact.cv.other)}</a>
+          <a class="button" ${cvLink("own")}>${escape(copy.contact.cv.own)}</a>
+          <a class="button quiet" ${cvLink("other")}>${escape(copy.contact.cv.other)}</a>
         </div>
         <p class="profiles">
           ${profiles}

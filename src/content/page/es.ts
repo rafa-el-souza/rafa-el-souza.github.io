@@ -92,6 +92,7 @@ export const es: PageCopy = {
     },
     alt: "Una cadena de péndulos dibujada como luz sobre un fondo oscuro, con copias de ella abriéndose en abanico.",
     play: "Reproducir la pieza",
+    stop: "Detener la grabación",
     close: "Cerrar la pieza",
   },
   method: {

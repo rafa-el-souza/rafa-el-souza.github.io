@@ -91,6 +91,7 @@ export const en: PageCopy = {
     },
     alt: "A chain of pendulums drawn as light on a dark ground, with copies of it fanning out.",
     play: "Play the piece",
+    stop: "Stop the recording",
     close: "Close the piece",
   },
   method: {

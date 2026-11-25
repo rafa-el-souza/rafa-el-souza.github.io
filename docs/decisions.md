@@ -378,11 +378,36 @@ both themes, with each alternative one switch away, and decided:
 The profile icons are in the text's colour, not the accent, which was the
 other option seen.
 
+## 28. Pendulum's start plays by itself, as a recording
+
+*2026-11-25.* When Pendulum's section comes into view, a recording of the
+piece's first ten seconds plays once, without sound, and ends on its last
+frame, where the play control invites the reader; activating it frames the
+live piece as decision 24 describes, which stands for everything after
+the recording. The recording is a file this site serves. It pauses out of
+view and on a hidden tab, keeps a stop control in view while it plays,
+and is not loaded when the browser asks for reduced motion or to save
+data. It adds a second exception to "nothing moves unless the reader
+acts" (decision 15) and a line of its own to the weight budget: 900 kB
+for one file, asked for only as the section nears. The author chose ten
+seconds, between the still alone, a recording of five seconds and one of
+ten.
+
+**Why.** A still says little of a piece whose point is how order turns
+into chaos; ten seconds show it, and end on the picture that the five
+second cut stops short of. The live piece itself cannot play unasked: its
+site counts visits and keeps a key in the browser, which this page
+promises not to do, and it answers to drag, wheel and keys. A recording
+is this page's own file and under its control. The clips were made from a
+local build of the piece, frame by frame, and encoded as AV1 (560 kB) and
+H.264 (852 kB); both played to their end in the three engines of the test
+image. Not yet checked on Safari and iOS, which hardening covers. For its
+first three seconds the recording shows the piece's own controls button
+at the corner where this page's stop control sits.
+
 ## Open
 
-Decided by seeing: the preview image, at hardening; whether Pendulum runs
-by itself for a moment when its section is in view, in place of decision
-24's facade.
+Decided by seeing: the preview image, at hardening.
 
 Decided in words, not yet: the counting service (recommended: GoatCounter's
 hosted service, with its script served from this site); whether the Spanish

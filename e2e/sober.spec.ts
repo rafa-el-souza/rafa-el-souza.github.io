@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { COPY } from "../src/content/copy.ts";
 import { ADDRESSES, EMAIL, LANGUAGES, LOCALES } from "../src/content/site.ts";
 import { collectErrors } from "./errors.ts";
-import { LANGUAGE_NAMES, UNKNOWN_PATH, root } from "./pages.ts";
+import { LANGUAGE_NAMES, root } from "./pages.ts";
 
 // The sober page, the first the domain serves (docs/design.md, FR-24): each
 // root answers in its language with the name, the role, a sentence, the
@@ -132,22 +132,3 @@ for (const scheme of ["light", "dark"] as const) {
     expect(contrast(link, ground)).toBeGreaterThanOrEqual(4.5);
   });
 }
-
-test("FR-21 an unknown path, however deep, answers 404 with a styled page that leads to the three roots", async ({
-  page,
-}) => {
-  const response = await page.goto(UNKNOWN_PATH);
-  expect(response?.status()).toBe(404);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    COPY.pt.name,
-  );
-  // the stylesheet came, from the root: the column has its measure
-  const measure = await page
-    .getByRole("main")
-    .evaluate((main) => getComputedStyle(main).maxWidth);
-  expect(measure).toBe("640px");
-  await page
-    .getByRole("link", { name: LANGUAGE_NAMES.en, exact: true })
-    .click();
-  expect(new URL(page.url()).pathname).toBe(LOCALES.en.path);
-});

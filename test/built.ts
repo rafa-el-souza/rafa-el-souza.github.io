@@ -32,12 +32,11 @@ export function landingPage(language: Language): string {
   return built(landingFile(language)).replaceAll("\u00a0", " ");
 }
 
-/** The sober page in its three languages, and the page of an unknown path. */
+/** The sober page in its three languages. */
 export const SOBER_FILES = [
   "index.html",
   "en/index.html",
   "es/index.html",
-  "404.html",
 ] as const;
 
 /** The designed page in its three languages. */
@@ -47,8 +46,15 @@ export const LANDING_FILES = [
   "preview/es/index.html",
 ] as const;
 
+/** The page of an unknown path (FR-21). */
+export const NOT_FOUND_FILE = "404.html";
+
 /** Every page of the build. */
-export const PAGE_FILES = [...SOBER_FILES, ...LANDING_FILES] as const;
+export const PAGE_FILES = [
+  ...SOBER_FILES,
+  ...LANDING_FILES,
+  NOT_FOUND_FILE,
+] as const;
 
 function unescape(value: string): string {
   return value

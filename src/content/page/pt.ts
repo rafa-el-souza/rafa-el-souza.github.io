@@ -92,6 +92,7 @@ export const pt: PageCopy = {
     },
     alt: "Uma corrente de pêndulos desenhada como luz sobre um fundo escuro, com cópias dela abrindo em leque.",
     play: "Tocar a peça",
+    stop: "Parar a gravação",
     close: "Fechar a peça",
   },
   method: {

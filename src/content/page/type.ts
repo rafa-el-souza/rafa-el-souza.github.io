@@ -101,8 +101,13 @@ export interface PageCopy {
       readonly code: string;
       readonly check: string;
     };
-    /** The names of the facade's two controls, for assistive technology. */
+    /**
+     * The names of the three controls, for assistive technology: the one
+     * that starts the live piece, the one that stops the recording, and the
+     * one that closes the live piece.
+     */
     readonly play: string;
+    readonly stop: string;
     readonly close: string;
   };
   readonly method: {

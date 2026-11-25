@@ -507,7 +507,7 @@ figcaption {
   font-weight: 600;
 }
 
-/* ---------- Pendulum's facade: a still, a play control, a close control ---------- */
+/* ---------- Pendulum's facade: a still, its recording, a play control, a stop control, a close control ---------- */
 
 .facade {
   position: relative;
@@ -540,11 +540,37 @@ figcaption {
   content: "";
 }
 
-.play:hover {
+/* while the recording plays: a smaller round control at the box's bottom right, two dark bars on white */
+.stop {
+  display: grid;
+  position: absolute;
+  z-index: 1;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.92);
+  cursor: pointer;
+  place-items: center;
+}
+
+.stop::before {
+  width: 0.8rem;
+  height: 0.85rem;
+  border-inline: 0.28rem solid #111111;
+  content: "";
+}
+
+.play:hover,
+.stop:hover {
   scale: 1.06;
 }
 
-.play:focus-visible {
+.play:focus-visible,
+.stop:focus-visible {
   outline-color: #ffffff;
 }
 
@@ -564,8 +590,53 @@ figcaption {
 
 .close {
   position: absolute;
+  z-index: 1;
   top: 0.6rem;
   right: 0.6rem;
+}
+
+/*
+ * The recording while it plays, and the live piece once the reader has
+ * asked for it (FR-15): each laid over the still's box, with its border
+ * and radius, while the still stays where it was, so that nothing moves;
+ * the controls are drawn above them.
+ */
+.facade video,
+.facade iframe {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+}
+
+.facade video {
+  object-fit: cover;
+}
+
+/*
+ * The copy control keeps one width whichever label it shows, so that the
+ * address beside it never moves (FR-08): the confirmation is laid out
+ * under the label, with no height, and is neither drawn nor read.
+ */
+.copy::after {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  content: attr(data-copied);
+}
+
+/* the copy control's confirmation for assistive technology (FR-17): read, not drawn */
+.copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ---------- How I work, the Path, Contact ---------- */
@@ -750,9 +821,12 @@ figcaption {
   }
 }
 
-/* ---------- wide: two columns, and the block becomes a card that stays (FR-05) ---------- */
+/*
+ * ---------- wide: two columns, and the block becomes a card that stays (FR-05) ----------
+ * On a screen only: on paper the block stays in the Opening (FR-22).
+ */
 
-@media (width >= 75rem) {
+@media screen and (width >= 75rem) {
   .shell {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 19rem;
@@ -886,21 +960,33 @@ figcaption {
     transition: filter 120ms ease-out;
   }
 
-  .play {
+  .play,
+  .stop {
     transition: scale 120ms ease-out;
   }
 
-  /* the entrance (FR-09): three steps, on a load at the page's top, and never with an address that names a section */
-  html:not(:has(:target)) .enter {
+  /*
+   * The entrance (FR-09): three steps, on a load at the page's top. With an
+   * address that names a section it is applied with no duration and no
+   * delay, so that it shows nothing; and an animation that has finished is
+   * not played again when only its timing changes, so going back from a
+   * section's address to the bare one does not replay it.
+   */
+  .enter {
     animation: rise 280ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
 
-  html:not(:has(:target)) .enter-2 {
+  .enter-2 {
     animation-delay: 70ms;
   }
 
-  html:not(:has(:target)) .enter-3 {
+  .enter-3 {
     animation-delay: 140ms;
+  }
+
+  html:has(:target) .enter {
+    animation-duration: 0s;
+    animation-delay: 0s;
   }
 
   @keyframes rise {
@@ -910,7 +996,7 @@ figcaption {
     }
   }
 
-  @media (width >= 75rem) {
+  @media screen and (width >= 75rem) {
     .summary-name {
       translate: 0 6px;
       transition:
@@ -923,5 +1009,224 @@ figcaption {
       translate: 0 0;
       transition-delay: 0s;
     }
+  }
+
+  /* the capture, once decoded, fades in inside its reserved box; a script marks it until then */
+  .capture img {
+    transition: opacity 200ms ease-out;
+  }
+
+  .capture img[data-pending] {
+    opacity: 0;
+  }
+
+  /* a change of language cross-fades, where the browser has transitions between documents */
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* ---------- the page of an unknown path (FR-21): the name, and a line and a link per language ---------- */
+
+.missing {
+  display: grid;
+  align-content: center;
+  gap: 2.2rem;
+  width: min(100% - 2.5rem, 46.9rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-block: 3rem;
+  text-align: center;
+}
+
+/* the name, as the header draws it */
+.missing h1 {
+  font-size: 1.15rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.missing li + li {
+  margin-top: 1.8rem;
+}
+
+.missing p {
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+.missing a {
+  display: inline-block;
+  margin-top: 0.3rem;
+  padding-block: 0.3rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ---------- on paper (FR-22): a plain document, dark on white, each link's address after its text ---------- */
+
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --ink: #231f1e;
+    --muted: #6c645f;
+    --rule: #e2dbd4;
+    --accent: #b8182b;
+    --on-accent: #ffffff;
+  }
+
+  /* the language links, and what only works on a screen */
+  .skip,
+  .languages,
+  .summary-name,
+  .play,
+  .stop,
+  .close,
+  .copy,
+  .facade video,
+  .facade iframe {
+    display: none !important;
+  }
+
+  .enter {
+    animation: none !important;
+  }
+
+  .header {
+    display: block;
+    padding-block: 0 0.5rem;
+  }
+
+  .wordmark {
+    white-space: normal;
+  }
+
+  .header-links {
+    margin-top: 0.3rem;
+  }
+
+  .first {
+    min-height: 0;
+  }
+
+  .opening {
+    padding-top: 1.5rem;
+  }
+
+  .summary {
+    padding-bottom: 2rem;
+  }
+
+  .section {
+    padding-block: 2rem;
+  }
+
+  /*
+   * What belongs together stays on one page: a heading with its lead and
+   * what follows them, down to a project's picture; a picture with its
+   * caption; the figures with their date; the stack line with the actions
+   * after it; a practice, a path entry, the open-source lines; Contact's
+   * actions, profiles and footer.
+   */
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* a heading that ends its block (a path entry without a line) is not held to the next block */
+  h2,
+  h3:not(:last-child),
+  .lead,
+  .section > .wrap:first-child,
+  .figures,
+  .stack {
+    break-after: avoid;
+  }
+
+  .lead,
+  .section > .wrap:first-child,
+  figure,
+  .figures,
+  .pair,
+  .facts li,
+  .practices li,
+  .entries li,
+  .open-source,
+  .contact .actions,
+  .contact footer {
+    break-inside: avoid;
+  }
+
+  .contact .profiles,
+  .contact footer {
+    break-before: avoid;
+  }
+
+  /* the buttons are links again, one under the other */
+  .actions,
+  .pair {
+    display: block;
+  }
+
+  .button,
+  .pair .more {
+    display: block;
+    min-width: 0;
+    margin-top: 0.3rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .profiles {
+    flex-wrap: wrap;
+    gap: 0.2rem 1.2rem;
+  }
+
+  .profiles a {
+    display: flex;
+    align-items: center;
+    width: auto;
+    height: auto;
+    gap: 0.4rem;
+  }
+
+  .icon {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  a {
+    overflow-wrap: anywhere;
+  }
+
+  /* the whole address: of a link out as it is written, of a link to the site's own files as the page names it */
+  a[href^="http"]::after,
+  a[href^="mailto:"]::after {
+    content: " (" attr(href) ")";
+  }
+
+  a[data-address]::after {
+    content: " (" attr(data-address) ")";
+  }
+
+  a::after {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 400;
+  }
+
+  /* the address's own text is its address */
+  .address a::after {
+    content: none;
   }
 }

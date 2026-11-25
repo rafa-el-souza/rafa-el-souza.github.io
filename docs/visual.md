@@ -147,8 +147,14 @@ seen beside it.
   below, small, at the right. Never tiles, icons or arrows.
 - **Actions of a project.** Two equal buttons (the live thing filled, the
   code quiet) and a text link to the document.
-- **Facade.** A still at 16:9 with a round play control of 4.2 rem at its
-  centre, white at 92 % with a dark triangle.
+- **Facade.** A still at 16:9, the last frame of Pendulum's recording,
+  with a round play control of 4.2 rem at its centre, white at 92 % with a
+  dark triangle. The recording plays over the still, in the same box and
+  with the same border and radius, before the play control shows; while it
+  plays, a round stop control of 2.4 rem, white at 92 % with two dark
+  bars, sits 0.6 rem from the box's bottom and right edges. With the live
+  piece in the box,
+  the close control is a small labelled button at its top right.
 - **Practices.** Four entries between hairlines: the name, a link to the
   evidence, in 600; then its line.
 - **Path.** Each entry: the period in muted with tabular numerals, then
@@ -171,6 +177,7 @@ The list is FR-08's; these are its values. All of it sits inside
 | The capture | opacity, 200 ms at most, after decoding |
 | A change of language | the browser's own cross-fade between documents, where it exists |
 | The copy control | its label changes to the confirmation for 2 s; no movement |
+| Pendulum's recording | about 10 s, once, without sound; it starts and ends without a fade, on frames that match the pictures under it |
 
 ## 7. Favicon and preview image
 

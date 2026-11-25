@@ -137,6 +137,13 @@ export const LINKS = {
   source: `${GITHUB}/rafa-el-souza.github.io`,
 } as const;
 
+/**
+ * The live piece the facade frames when the reader asks for it (FR-15,
+ * decision 24): Pendulum's own site, whose origin is the only one the
+ * designed page may frame (S-3).
+ */
+export const PIECE = ADDRESSES.pendulum;
+
 /** A word of a line of copy that is a link, and where it leads. */
 export interface InlineLink {
   readonly text: string;
@@ -156,7 +163,11 @@ export const OPEN_SOURCE_LINKS: readonly (readonly InlineLink[])[] = [
 /** The languages the CV exists in (FR-18). */
 export type CvLanguage = "pt" | "en";
 
-/** The CV files, served from this site; their addresses never change (FR-18). */
+/**
+ * The CV files, served from this site; their addresses never change (FR-18).
+ * Until the author's files arrive, each is a blank one-page placeholder,
+ * which a unit test refuses at launch (docs/design.md §9).
+ */
 export const CV_FILES: Readonly<Record<CvLanguage, string>> = {
   pt: "/cv/rafa-souza-cv-pt.pdf",
   en: "/cv/rafa-souza-cv-en.pdf",

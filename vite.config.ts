@@ -31,12 +31,13 @@ function isFile(path: string): boolean {
  * The pages, made from templates (docs/design.md §6.2). Each is an HTML
  * entry of the build that exists only as the string its template returns,
  * and Vite treats it as it treats any HTML file: its stylesheet is bundled
- * and hashed, and the link to it is written relative to the page. The
- * sitemap and robots.txt come from the same constants. The development
- * server answers the same paths from the templates (the pages' policy keeps
- * out the script Vite adds there, so nothing reloads by itself); the
- * preview server answers an unknown path as GitHub Pages does, with
- * 404.html and the status 404.
+ * and hashed, as is the designed page's script, and the links to them are
+ * written relative to the page. The sitemap and robots.txt come from the
+ * same constants. The development server answers the same paths from the
+ * templates (the policies allow no connection, so the client Vite adds
+ * there cannot reach it and nothing reloads by itself); the preview server
+ * answers an unknown path as GitHub Pages does, with 404.html and the
+ * status 404.
  */
 function pages(): Plugin {
   const entries = new Map(
@@ -104,6 +105,14 @@ export default defineConfig({
   // every page is a file of its own; an unknown path is not answered with the root
   appType: "mpa",
   plugins: [pages()],
+  build: {
+    // The one script is the page's own modules (docs/design.md §6.5). The
+    // browsers that run module scripts preload modules by themselves, so no
+    // polyfill is added; and its code reads no property for an effect, so
+    // what it does not use of the constants it imports is left out.
+    modulePreload: { polyfill: false },
+    rolldownOptions: { treeshake: { propertyReadSideEffects: false } },
+  },
   experimental: {
     // GitHub Pages serves 404.html at any unknown path, however deep, so the
     // links from it to the build's assets start from the root
