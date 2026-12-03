@@ -28,13 +28,13 @@ export const en: PageCopy = {
         lead: "Balcão",
       },
       {
-        text: "Native Portuguese, professional English, advanced Spanish",
-        lead: "Native Portuguese",
+        text: "3 languages: native Portuguese, professional English, advanced Spanish",
+        lead: "3 languages",
       },
     ],
     place: "Belo Horizonte, Brazil · UTC−3",
     availability:
-      "Open to backend roles: remote, or hybrid in Belo Horizonte, São Paulo or Florianópolis.",
+      "Available for backend roles: remote, and open to hybrid in Belo Horizonte.",
     asOf: "November 2026",
     actions: {
       cv: "CV (PDF)",
@@ -47,19 +47,19 @@ export const en: PageCopy = {
   balcao: {
     title: "Balcão",
     sentence:
-      "An AI attendant for a neighbourhood pharmacy. Fictional. Working. With the glass box open.",
+      "An AI attendant for a neighborhood pharmacy. Fictional. Working. With the glass box open.",
     look: "It looks up stock and prices, reserves products for pickup and refuses clinical advice. Beside the chat it shows every model call, every tool call, the tokens and the cost.",
     note: "The pharmacy is fictional; the site is a demo, on the web and on Telegram.",
     figures: [
-      { value: "1,400", label: "RSpec examples" },
+      { value: "2,096", label: "RSpec examples" },
       {
-        value: "13/13",
-        label: "clinical-boundary cases, against the real model",
+        value: "33/33",
+        label: "health questions tested against the real model",
       },
-      { value: "19", label: "architecture decisions on record" },
+      { value: "22", label: "architecture decisions on record" },
       { value: "6 days", label: "to the MVP, half the planned time" },
     ],
-    asOf: "as of 16 Nov 2026",
+    asOf: "as of 24 Nov 2026",
     stack:
       "Rails 8.1 · PostgreSQL 18 · React + TypeScript · Claude (official Ruby SDK) · Kamal 2 · one VM",
     actions: {
@@ -78,18 +78,19 @@ export const en: PageCopy = {
       { value: "92", label: "equations of the paper checked" },
       {
         value: "1e-12",
-        label: "tolerance of the browser physics against the oracle",
+        label: "tolerance of the browser physics against the reference",
       },
       { value: "3", label: "browser engines on every change" },
     ],
     asOf: "as of 16 Nov 2026",
-    stack: "TypeScript · raw WebGL2, no graphics library · a Python oracle",
+    stack:
+      "TypeScript · raw WebGL2, no graphics library · a reference calculation in Python",
     actions: {
       open: "Open the piece",
       code: "Code",
       check: "The paper check",
     },
-    alt: "A chain of pendulums drawn as light on a dark ground, with copies of it fanning out.",
+    alt: "A chain of pendulums in white on a dark ground, in the middle of a disc of pink and violet light trails.",
     play: "Try it here",
     stop: "Stop the recording",
     close: "Close the piece",
@@ -139,11 +140,12 @@ export const en: PageCopy = {
       "This site is TypeScript with no framework and no runtime dependency, written by AI coding agents (Claude Code) from a written specification, with tests and CI. The code is open.",
     source: "See the code",
     privacy:
-      "No cookies. The site is hosted on GitHub Pages, which logs the IP address of each request under GitHub's policy.",
+      "No cookies. The site is hosted on GitHub Pages, which logs the IP address of each request under GitHub's policy. Pendulum, once you start it, is loaded from its own site, pendulum.rafasouza.dev.br.",
     licence:
-      "© 2026 Rafa Souza. Code under the MIT licence; texts, CV and visual identity, all rights reserved.",
+      "© 2026 Rafa Souza. Code under the MIT license; texts and CV, all rights reserved.",
   },
   notFound: {
+    title: "Page not found · Rafa Souza",
     line: "This page does not exist.",
     link: "Back to the start",
   },

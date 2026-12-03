@@ -569,10 +569,68 @@ says how this site is made, stays.
 
 **Why.** The author's decision, in the session on the content.
 
+## 38. The copy of the session on the content
+
+*2026-12-03.* The session on the content that decision 23 left room for,
+begun on 2026-11-25 (decision 37), has ended with the page's strings
+approved in the three languages, and the content files hold them. What
+changed from version 1's copy:
+
+- **The availability line** names remote work, and hybrid work in Belo
+  Horizonte. This replaces the three cities of decision 12; that the line
+  carries its date stands, and so does decision 29.
+- **The third fact** opens with "3 idiomas", "3 languages", "3 idiomas",
+  the words that head its column where the facts are columns (decision
+  26), and goes on with the three languages and how each is spoken.
+- **Balcão's figures** are those of 24 November 2026: 2,096 RSpec
+  examples, 33 of 33 health questions tested against the real model, 22
+  architecture decisions on record. The days to the MVP are unchanged.
+- **Pendulum** calls its check in Python a reference calculation, in the
+  stack line and in its second figure's label in Portuguese and English;
+  the still's alternative text describes the still the page shows, the
+  recording's last frame (decision 28).
+- **The licence line** names the code, the texts and the CV. Since
+  decision 21 the page has no visual identity of its own to reserve; this
+  replaces that part of decision 10, which otherwise stands.
+- **The privacy note** adds that Pendulum, once the reader starts it, is
+  loaded from its own site (S-1).
+- **The English page** is in American spelling ("neighborhood",
+  "license"). The repository's own documents keep theirs.
+
+The names read by assistive technology, the colophon and Contact's
+sentence stay as versions 1 and 2 had them. On the day the build is
+merged, each project's figures are read again at their source and its
+date becomes the day of that reading; the availability line's month
+becomes the month the page is published.
+
+**Why.** The author's decision, in the session on the content.
+
+## 39. The page of an unknown address has a title of its own
+
+*2026-12-03.* The 404 page's title says that the page was not found,
+then the name: "Página não encontrada · Rafa Souza". Its tab showed the
+name alone. Each language's content file holds the title in its
+language, as it holds every other string; the page shows the Portuguese
+one, the language the document declares (FR-21). Its heading stays the
+name.
+
+**Why.** A tab, the history and a bookmark show the title alone, and the
+name alone there reads as the site's home. The host serves one page for
+every unknown address and a document has one title, so it is the title
+of the document's language; the three lines inside it stay in their own
+languages.
+
+## 40. The Spanish page offers the English CV
+
+*2026-12-03.* No CV is written in Spanish. The Spanish page offers the
+English file and says it is in English, as FR-18 and the content files
+have it. This answers OD-5 of the design document.
+
+**Why.** The author's decision, in the session on the content.
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.
 
 Decided in words, not yet: the counting service (recommended: GoatCounter's
-hosted service, with its script served from this site); whether the Spanish
-page gets a CV in Spanish.
+hosted service, with its script served from this site).

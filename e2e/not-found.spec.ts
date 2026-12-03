@@ -17,13 +17,14 @@ const THEME = {
 } as const;
 
 for (const scheme of ["light", "dark"] as const) {
-  test(`FR-21 an unknown path, however deep, answers 404 with the site's ${scheme} theme, a line and a link in each language, and no script`, async ({
+  test(`FR-21 an unknown path, however deep, answers 404 with its own title, the site's ${scheme} theme, a line and a link in each language, and no script`, async ({
     page,
   }) => {
     const errors = collectErrors(page);
     await page.emulateMedia({ colorScheme: scheme });
     const response = await page.goto(UNKNOWN_PATH);
     expect(response?.status()).toBe(404);
+    await expect(page).toHaveTitle(PAGE_COPY.pt.notFound.title);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       PAGE_COPY.pt.site.name,
     );

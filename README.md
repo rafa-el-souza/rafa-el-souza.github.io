@@ -71,9 +71,9 @@ staged workflows with actionlint.
 
 ## Licence
 
-The code is under the MIT licence ([`LICENSE`](LICENSE)). The texts, the CV
-files and the visual identity are not licensed for reuse: all rights
-reserved (`docs/decisions.md`, decision 10).
+The code is under the MIT licence ([`LICENSE`](LICENSE)). The texts and the
+CV files are not licensed for reuse: all rights reserved
+(`docs/decisions.md`, decisions 10 and 38).
 
 Not the author's, and under their own terms: the typeface, Fira Sans,
 under the SIL Open Font License

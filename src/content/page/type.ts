@@ -136,7 +136,14 @@ export interface PageCopy {
     readonly privacy: string;
     readonly licence: string;
   };
+  /**
+   * The page of an unknown address (FR-21): one page in the three languages
+   * at once, a line and a link in each. A document has one title, so the
+   * page shows the title of the language it declares, Portuguese
+   * (decision 39); each language holds its own, as every string here.
+   */
   readonly notFound: {
+    readonly title: string;
     readonly line: string;
     readonly link: string;
   };

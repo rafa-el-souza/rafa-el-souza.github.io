@@ -28,13 +28,13 @@ export const pt: PageCopy = {
         lead: "Balcão",
       },
       {
-        text: "Português nativo, inglês profissional, espanhol avançado",
-        lead: "Português nativo",
+        text: "3 idiomas: português nativo, inglês profissional, espanhol avançado",
+        lead: "3 idiomas",
       },
     ],
     place: "Belo Horizonte, Brasil · UTC−3",
     availability:
-      "Disponível para vagas de back-end: remoto, ou híbrido em Belo Horizonte, São Paulo ou Florianópolis.",
+      "Disponível para vagas de back-end: remoto, e aberto a híbrido em Belo Horizonte.",
     asOf: "novembro de 2026",
     actions: {
       cv: "Currículo (PDF)",
@@ -51,15 +51,15 @@ export const pt: PageCopy = {
     look: "Ele consulta estoque e preço, reserva produtos para retirada e recusa orientação clínica. Ao lado da conversa, mostra cada chamada ao modelo, cada ferramenta, os tokens e o custo.",
     note: "A farmácia é fictícia; o site é uma demonstração, na web e no Telegram.",
     figures: [
-      { value: "1.400", label: "exemplos de RSpec" },
+      { value: "2.096", label: "exemplos de RSpec" },
       {
-        value: "13/13",
-        label: "casos na fronteira clínica, contra o modelo real",
+        value: "33/33",
+        label: "perguntas de saúde testadas contra o modelo real",
       },
-      { value: "19", label: "decisões de arquitetura registradas" },
+      { value: "22", label: "decisões de arquitetura registradas" },
       { value: "6 dias", label: "até o MVP, metade do prazo planejado" },
     ],
-    asOf: "em 16 de nov. de 2026",
+    asOf: "em 24 de nov. de 2026",
     stack:
       "Rails 8.1 · PostgreSQL 18 · React + TypeScript · Claude (SDK oficial de Ruby) · Kamal 2 · uma VM",
     actions: {
@@ -78,19 +78,19 @@ export const pt: PageCopy = {
       { value: "92", label: "equações do artigo conferidas" },
       {
         value: "1e-12",
-        label: "tolerância da física do navegador contra o oráculo",
+        label: "tolerância da física do navegador contra a referência",
       },
       { value: "3", label: "motores de navegador a cada mudança" },
     ],
     asOf: "em 16 de nov. de 2026",
     stack:
-      "TypeScript · WebGL2 puro, sem biblioteca gráfica · oráculo em Python",
+      "TypeScript · WebGL2 puro, sem biblioteca gráfica · cálculo de referência em Python",
     actions: {
       open: "Abrir a peça",
       code: "Código",
       check: "A conferência do artigo",
     },
-    alt: "Uma corrente de pêndulos desenhada como luz sobre um fundo escuro, com cópias dela abrindo em leque.",
+    alt: "Uma corrente de pêndulos em branco sobre um fundo escuro, no meio de um disco de rastros de luz rosa e violeta.",
     play: "Experimente aqui",
     stop: "Parar a gravação",
     close: "Fechar a peça",
@@ -143,11 +143,12 @@ export const pt: PageCopy = {
       "Este site é TypeScript sem framework e sem dependências em execução, escrito por agentes de código (Claude Code) a partir de uma especificação escrita, com testes e CI. O código é aberto.",
     source: "Ver o código",
     privacy:
-      "Sem cookies. A hospedagem é do GitHub Pages, que registra o endereço IP de cada acesso segundo a política do GitHub.",
+      "Sem cookies. A hospedagem é do GitHub Pages, que registra o endereço IP de cada acesso segundo a política do GitHub. O Pendulum, quando você o inicia, é carregado do site dele, pendulum.rafasouza.dev.br.",
     licence:
-      "© 2026 Rafa Souza. Código sob licença MIT; textos, currículo e identidade visual, todos os direitos reservados.",
+      "© 2026 Rafa Souza. Código sob licença MIT; textos e currículo, todos os direitos reservados.",
   },
   notFound: {
+    title: "Página não encontrada · Rafa Souza",
     line: "Esta página não existe.",
     link: "Voltar ao início",
   },

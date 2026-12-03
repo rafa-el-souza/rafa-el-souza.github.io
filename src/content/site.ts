@@ -169,7 +169,7 @@ export const CV_TYPE = "application/pdf";
 
 /**
  * Which CV each page offers: its own language's, and the other one. The
- * Spanish page offers the English file (OD-5).
+ * Spanish page offers the English file (decision 40).
  */
 export const CV_OFFER: Readonly<
   Record<Language, { readonly own: CvLanguage; readonly other: CvLanguage }>

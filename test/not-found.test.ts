@@ -9,8 +9,10 @@ import { NOT_FOUND_FILE, built, landingFile, tags, text } from "./built.ts";
 
 const html = built(NOT_FOUND_FILE);
 
-test("FR-21 the page of an unknown path names the site, in its title and its heading", () => {
-  expect(text(html, "title")).toBe(PAGE_COPY.pt.site.name);
+test("FR-21 the page of an unknown path has a title of its own, in the language it declares, and its heading names the site", () => {
+  expect(tags(html, "html")[0]?.lang).toBe(LOCALES.pt.lang);
+  expect(text(html, "title")).toBe(PAGE_COPY.pt.notFound.title);
+  expect(PAGE_COPY.pt.notFound.title).not.toBe(PAGE_COPY.pt.site.name);
   expect(text(html, "h1")).toBe(PAGE_COPY.pt.site.name);
 });
 

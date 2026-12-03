@@ -415,8 +415,8 @@ make true; the licence line says what may be reused (decision 10).
 **FR-18 The CV files.** The CV is a PDF per language, served from this site:
 the Portuguese file on the Portuguese page, the English one on the English
 page. The Spanish page offers the English file and says in which language
-it is (OD-5). A file's name starts with the author's name as shown on the
-page (decision 11) and ends with the language; files are replaced in place
+it is (decision 40). A file's name starts with the author's name as shown
+on the page (decision 11) and ends with the language; files are replaced in place
 and their addresses never change. Every link to a CV file declares the
 file's language and kind, whatever its text. They obey §7's rule on
 personal data.
@@ -446,11 +446,13 @@ allows everything and names the sitemap. Prototype pages and the preview
 
 **FR-21 The page that is not there.** `/404.html`, which the host serves for
 any unknown path, is one static page in the three languages at once: a line
-in each, with a link to that language's root. It is styled like the site,
-in both themes, and needs no script.
+in each, with a link to that language's root. Its heading is the name. Its
+title is its own, saying that the page was not found, with the name, in
+Portuguese, the language the document declares (decision 39). It is
+styled like the site, in both themes, and needs no script.
 - Given an unknown path several directories deep, Then the answer is 404
-  with this page, in the browser's theme, with a line and a link to the
-  root in each language, and no script runs.
+  with this page, under its own title, in the browser's theme, with a line
+  and a link to the root in each language, and no script runs.
 
 **FR-22 On paper.** Printed, the page is a plain document: the five sections
 in order, dark on white, without the language links, the header's CV link
@@ -613,7 +615,7 @@ type):
 | `balcao`, `pendulum` | title, sentence, what to look at, figures (value, label, date), the stack line, actions, the visual's alternative text; for Pendulum, the labels of the play, stop and close controls |
 | `path` | the sentence, the entries (period, heading, an optional line), the open-source title and items (line, links) |
 | `contact` | the sentence, the labels of the items, languages spoken, the colophon, the privacy note, the licence line (the city and time zone are the Opening's strings, shown again) |
-| `notFound` | a line and a link label per language |
+| `notFound` | the page's title, a line and a link label per language |
 
 Beside the copy, one module of constants holds what is data and not prose:
 the addresses (the profiles, the repositories, the demo, the piece, the CV
@@ -715,7 +717,8 @@ the counter.
 - **After a deploy that changes text or tags:** paste the link into a
   messaging app and look at the preview (FR-19).
 - **Figures age.** Each has a date; a project's figures are read again at
-  its source when that project closes a milestone.
+  its source when that project closes a milestone, and on the day the
+  build is merged (decision 38).
 - **Going back.** Revert the commit; the deploy job publishes the previous
   build.
 - **Watching.** Nothing beyond CI's request after a deploy: the page has no
@@ -768,7 +771,6 @@ page and says yes or names what changes:
 - **OD-1 The counting service.** Recommended: GoatCounter's hosted service,
   with its script served from this site; the alternative is to count
   nothing.
-- **OD-5 The CV on the Spanish page:** the English file, or a Spanish one.
 
 **Decided since version 1:** the form of the page, its model, its motion,
 its typeface, its colours, the card, the theme, the language line, the
@@ -778,7 +780,9 @@ screen without the card (25), the three facts in columns (26), and the
 breakpoint of the wide layout, the dark theme's filled button, the
 favicon and the first screen on a phone, which FR-14 now binds in the
 three languages (27), and Pendulum's start as a recording that plays by
-itself (28).
+itself (28); and, in the session on the content, How I work's removal
+(37), the copy (38), the 404 page's title (39) and, for OD-5, the English
+CV on the Spanish page (40).
 
 ---
 
@@ -793,8 +797,6 @@ itself (28).
 - Pendulum's live piece playing by itself, in place of the recording:
   it needs an embed mode in Pendulum (no interface, a pause at a set time,
   no counting), a step in that repository.
-- The session on the content alone, before launch: under way since
-  2026-11-25 (decision 37).
 
 ---
 
