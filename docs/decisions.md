@@ -627,6 +627,19 @@ have it. This answers OD-5 of the design document.
 
 **Why.** The author's decision.
 
+## 41. The figures and the month, read for the merge
+
+*2026-12-03.* Read again at their sources, as decision 38 asks. Balcão has
+2,112 RSpec examples (the suite's run on its main branch), 33 of 33 health
+questions tested against the real model and 22 architecture decisions on
+record; its date is 3 December 2026. Pendulum's three figures are
+unchanged, and its date is the same day. The availability line carries
+December 2026. The CV files are the author's, in the placeholders' place
+(decision 33). This replaces the 2,096 examples and the date of 24
+November in decision 38.
+
+**Why.** A figure shown with a date is read on that date.
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.

@@ -35,7 +35,7 @@ export const es: PageCopy = {
     place: "Belo Horizonte, Brasil · UTC−3",
     availability:
       "Disponible para puestos de backend: remoto, y abierto a híbrido en Belo Horizonte.",
-    asOf: "noviembre de 2026",
+    asOf: "diciembre de 2026",
     actions: {
       cv: "CV (PDF, en inglés)",
       email: "Correo",
@@ -51,7 +51,7 @@ export const es: PageCopy = {
     look: "Consulta stock y precios, reserva productos para retirar y se niega a dar orientación clínica. Junto al chat muestra cada llamada al modelo, cada herramienta, los tokens y el costo.",
     note: "La farmacia es ficticia; el sitio es una demostración, en la web y en Telegram.",
     figures: [
-      { value: "2096", label: "ejemplos de RSpec" },
+      { value: "2112", label: "ejemplos de RSpec" },
       {
         value: "33/33",
         label: "preguntas de salud probadas contra el modelo real",
@@ -59,7 +59,7 @@ export const es: PageCopy = {
       { value: "22", label: "decisiones de arquitectura registradas" },
       { value: "6 días", label: "hasta el MVP, la mitad del plazo previsto" },
     ],
-    asOf: "al 24 de nov. de 2026",
+    asOf: "al 3 de dic. de 2026",
     stack:
       "Rails 8.1 · PostgreSQL 18 · React + TypeScript · Claude (SDK oficial de Ruby) · Kamal 2 · una VM",
     actions: {
@@ -82,7 +82,7 @@ export const es: PageCopy = {
       },
       { value: "3", label: "motores de navegador en cada cambio" },
     ],
-    asOf: "al 16 de nov. de 2026",
+    asOf: "al 3 de dic. de 2026",
     stack:
       "TypeScript · WebGL2 puro, sin biblioteca gráfica · cálculo de referencia en Python",
     actions: {
