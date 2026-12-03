@@ -115,6 +115,11 @@ export const pt: PageCopy = {
         heading: "Trybe · formação em desenvolvimento web",
       },
       {
+        period: "2014–2020",
+        heading: "Olympia · cofundador e operação",
+        line: "Bar cooperativo em Belo Horizonte.",
+      },
+      {
         period: "2011–2014",
         heading: "Hospital das Clínicas da UFMG · farmacêutico",
         line: "Dispensação de medicamentos e almoxarifado num ambulatório do SUS.",

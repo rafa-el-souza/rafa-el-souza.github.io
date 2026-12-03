@@ -112,6 +112,11 @@ export const en: PageCopy = {
       },
       { period: "2021–2022", heading: "Trybe · web development training" },
       {
+        period: "2014–2020",
+        heading: "Olympia · co-founder and operations",
+        line: "A cooperative bar in Belo Horizonte.",
+      },
+      {
         period: "2011–2014",
         heading: "Hospital das Clínicas, UFMG · pharmacist",
         line: "Dispensing medication and running the stockroom at a public outpatient clinic.",

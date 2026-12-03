@@ -78,7 +78,7 @@ export const es: PageCopy = {
       { value: "92", label: "ecuaciones del artículo verificadas" },
       {
         value: "1e-12",
-        label: "tolerancia de la física del navegador frente al oráculo",
+        label: "tolerancia de la física del navegador ante la referencia",
       },
       { value: "3", label: "motores de navegador en cada cambio" },
     ],
@@ -111,6 +111,11 @@ export const es: PageCopy = {
         line: "Sistema de gestión de las unidades de salud pública en decenas de municipios, en Rails y PostgreSQL. Asumí el módulo de asignación de camas hospitalarias y lo volví confiable, y construí tres integraciones con APIs de laboratorios.",
       },
       { period: "2021–2022", heading: "Trybe · formación en desarrollo web" },
+      {
+        period: "2014–2020",
+        heading: "Olympia · cofundador y operación",
+        line: "Bar cooperativo en Belo Horizonte.",
+      },
       {
         period: "2011–2014",
         heading: "Hospital das Clínicas de la UFMG · farmacéutico",

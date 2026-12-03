@@ -586,9 +586,12 @@ changed from version 1's copy:
   examples, 33 of 33 health questions tested against the real model, 22
   architecture decisions on record. The days to the MVP are unchanged.
 - **Pendulum** calls its check in Python a reference calculation, in the
-  stack line and in its second figure's label in Portuguese and English;
+  stack line and in its second figure's label;
   the still's alternative text describes the still the page shows, the
   recording's last frame (decision 28).
+- **The Path** has six entries: between the training in web development
+  and the pharmacy, Olympia, a cooperative bar in Belo Horizonte, from
+  2014 to 2020.
 - **The licence line** names the code, the texts and the CV. Since
   decision 21 the page has no visual identity of its own to reserve; this
   replaces that part of decision 10, which otherwise stands.

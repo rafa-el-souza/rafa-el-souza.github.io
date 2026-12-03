@@ -129,7 +129,7 @@ The table binds content and order.
 | 1 | `opening` | the sentence, as the page's heading; the role and stack in one line; three facts; the availability line with its date; the city and time zone; the actions CV, e-mail, LinkedIn, GitHub |
 | 2 | `balcao` | what Balcão is, in one sentence; that the pharmacy is fictional and the site a live demo; what to look at; up to four figures with their date; the stack in one line; the actions open the demo, the repository, the design document; one capture |
 | 3 | `pendulum` | what Pendulum is, in one sentence; the paper check; up to three figures with their date; the stack in one line; the actions open the piece, the repository, the paper check; one facade (FR-15) |
-| 4 | `path` | one sentence; the entries, each with its period: the independent projects, the three years of public-health software, the training in web development, the pharmacy before that, the degree; open source (the merged upstream pull request, the three tools) |
+| 4 | `path` | one sentence; the entries, each with its period: the independent projects, the three years of public-health software, the training in web development, a cooperative bar, the pharmacy before that, the degree; open source (the merged upstream pull request, the three tools) |
 | 5 | `contact` | one sentence; the e-mail address with its copy control, LinkedIn, GitHub, the CV files; city and time zone; languages spoken; the colophon (how the site is made, with a link to this repository; the privacy note; the licence line) |
 
 - Given any language, When the page is rendered, Then the five sections
