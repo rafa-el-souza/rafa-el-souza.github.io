@@ -145,7 +145,7 @@ export const en: PageCopy = {
       "This site is TypeScript with no framework and no runtime dependency, written by AI coding agents (Claude Code) from a written specification, with tests and CI. The code is open.",
     source: "See the code",
     privacy:
-      "No cookies. The site is hosted on GitHub Pages, which logs the IP address of each request under GitHub's policy. Pendulum, once you start it, is loaded from its own site, pendulum.rafasouza.dev.br.",
+      "No cookies. The site is hosted on GitHub Pages, which logs the IP address of each request under GitHub's policy. Pendulum, once you start it, is loaded from its own site, pendulum.rafasouza.dev.br, which counts visits with Cloudflare Web Analytics.",
     licence:
       "© 2026 Rafa Souza. Code under the MIT license; texts and CV, all rights reserved.",
   },

@@ -659,8 +659,9 @@ the counter.
 - **S-1 Storage.** No cookie, and nothing in local or session storage. A
   browser test asserts an empty `document.cookie` and empty storage after
   a full walk. The piece of FR-15 runs in its own site's frame, with that
-  site's storage, only after the reader starts it; the privacy note says
-  so.
+  site's storage and its count of visits, only after the reader starts
+  it; the privacy note says where the piece is loaded from and that that
+  site counts visits.
 - **S-2 Personal data on the page.** The name, the city, the public e-mail
   address, the public profile links, the CV files. Never a phone number, a
   street address, an identity number or a date of birth; the CV files obey

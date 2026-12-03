@@ -148,7 +148,7 @@ export const pt: PageCopy = {
       "Este site é TypeScript sem framework e sem dependências em execução, escrito por agentes de código (Claude Code) a partir de uma especificação escrita, com testes e CI. O código é aberto.",
     source: "Ver o código",
     privacy:
-      "Sem cookies. A hospedagem é do GitHub Pages, que registra o endereço IP de cada acesso segundo a política do GitHub. O Pendulum, quando você o inicia, é carregado do site dele, pendulum.rafasouza.dev.br.",
+      "Sem cookies. A hospedagem é do GitHub Pages, que registra o endereço IP de cada acesso segundo a política do GitHub. O Pendulum, quando você o inicia, é carregado do site dele, pendulum.rafasouza.dev.br, que conta as visitas pelo Cloudflare Web Analytics.",
     licence:
       "© 2026 Rafa Souza. Código sob licença MIT; textos e currículo, todos os direitos reservados.",
   },

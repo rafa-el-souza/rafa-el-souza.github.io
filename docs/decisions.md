@@ -596,7 +596,8 @@ changed from version 1's copy:
   decision 21 the page has no visual identity of its own to reserve; this
   replaces that part of decision 10, which otherwise stands.
 - **The privacy note** adds that Pendulum, once the reader starts it, is
-  loaded from its own site (S-1).
+  loaded from its own site, and that that site counts visits with
+  Cloudflare Web Analytics (S-1).
 - **The English page** is in American spelling ("neighborhood",
   "license"). The repository's own documents keep theirs.
 
