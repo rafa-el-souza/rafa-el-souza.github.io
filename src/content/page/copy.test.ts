@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 
 import { linked } from "../../pages/html.ts";
-import { LANGUAGES, LINKS, OPEN_SOURCE_LINKS } from "../site.ts";
+import { LANGUAGES, OPEN_SOURCE_LINKS } from "../site.ts";
 import { PAGE_COPY } from "./copy.ts";
 import { BUDGETS, MOST_FIGURES } from "./type.ts";
 
@@ -82,10 +82,9 @@ test("FR-01 a project section shows no more figures than its place holds", () =>
   }
 });
 
-test("FR-16 each practice has its evidence, and each open-source line holds its links, in every language", () => {
+test("FR-16 each open-source line holds its links, in every language", () => {
   for (const language of LANGUAGES) {
-    const { method, path } = PAGE_COPY[language];
-    expect(LINKS.practices).toHaveLength(method.practices.length);
+    const { path } = PAGE_COPY[language];
     expect(OPEN_SOURCE_LINKS).toHaveLength(path.open.items.length);
     path.open.items.forEach((line, index) => {
       expect(() => linked(line, OPEN_SOURCE_LINKS[index] ?? [])).not.toThrow();

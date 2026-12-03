@@ -554,6 +554,21 @@ was 231 s of 827. What a quick run does not see is what only Firefox or
 WebKit does, as WebKit taking up again a recording the page had paused,
 found in the same review; the full run sees it.
 
+## 37. How I work leaves the page
+
+*2026-11-25.* The page has five sections: Opening, Balcão, Pendulum, Path
+and open source, Contact. How I work, the fourth of decision 3's six
+subjects, is removed whole, in the three languages. Its addresses
+(`#como-trabalho`, `#how-i-work`, `#como-trabajo`) are retired; one of
+them opened directly lands at the top of the page, as any fragment that
+names no section does (FR-04). The page was never published with the
+section, so no link outside points to them. The card beside the text on
+wide screens spans nine rows of the grid, the five sections and the four
+rules between them, where it spanned eleven. Contact's colophon, which
+says how this site is made, stays.
+
+**Why.** The author's decision, in the session on the content.
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.

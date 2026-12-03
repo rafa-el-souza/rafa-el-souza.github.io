@@ -689,30 +689,7 @@ figcaption {
   white-space: nowrap;
 }
 
-/* ---------- How I work, the Path, Contact ---------- */
-
-.practices {
-  margin-top: 1.6rem;
-}
-
-.practices li {
-  padding-block: 0.9rem;
-  border-top: 1px solid var(--rule);
-}
-
-.practices li:last-child {
-  border-bottom: 1px solid var(--rule);
-}
-
-/* a target of at least 24 px (NFR-04): the padding of a word in its line moves no line */
-.practice {
-  padding-block: 0.1rem;
-  font-weight: 600;
-}
-
-.practices p {
-  margin-top: 0.2rem;
-}
+/* ---------- the Path, Contact ---------- */
 
 .entries {
   margin-top: 0.2rem;
@@ -919,9 +896,9 @@ figcaption {
     text-align: left;
   }
 
-  /* beside every row of the text: the six sections and the five rules between them */
+  /* beside every row of the text: the five sections and the four rules between them */
   .first > .summary {
-    grid-row: 1 / span 11;
+    grid-row: 1 / span 9;
     grid-column: 2;
     width: auto;
     margin-top: 3.2rem;
@@ -1207,7 +1184,7 @@ figcaption {
    * What belongs together stays on one page: a heading with its lead and
    * what follows them, down to a project's picture; a picture with its
    * caption; the figures with their date; the stack line with the actions
-   * after it; a practice, a path entry, the open-source lines; Contact's
+   * after it; a path entry, the open-source lines; Contact's
    * actions, profiles and footer.
    */
   p {
@@ -1231,7 +1208,6 @@ figcaption {
   .figures,
   .pair,
   .facts li,
-  .practices li,
   .entries li,
   .open-source,
   .contact .actions,

@@ -83,13 +83,13 @@ async function walk(
 test.describe("FR-04 an address for each section", () => {
   test.use({ viewport: WIDE });
 
-  test("FR-04 /en/#how-i-work opened directly puts that section's heading at the top, and the entrance does not play", async ({
+  test("FR-04 /en/#path opened directly puts that section's heading at the top, and the entrance does not play", async ({
     page,
   }) => {
     await recordMotion(page);
-    await page.goto(sectionAddress("en", "method"));
+    await page.goto(sectionAddress("en", "path"));
     await settled(page);
-    const heading = sectionOf(page, "en", "method").getByRole("heading", {
+    const heading = sectionOf(page, "en", "path").getByRole("heading", {
       level: 2,
     });
     const box = await heading.boundingBox();
@@ -183,7 +183,7 @@ test.describe("FR-05 the header and the card", () => {
       page,
     }) => {
       await page.setViewportSize(WIDE);
-      await page.goto(sectionAddress(language, "method"));
+      await page.goto(sectionAddress(language, "path"));
       await settled(page);
       const copy = PAGE_COPY[language];
       const card = page.locator(".summary");
@@ -423,7 +423,7 @@ test.describe("FR-05 the header and the card", () => {
 test.describe("FR-07 without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("FR-07 with scripts off, /es/ holds every string of the six sections, each visible by scrolling", async ({
+  test("FR-07 with scripts off, /es/ holds every string of the five sections, each visible by scrolling", async ({
     page,
   }) => {
     const copy = PAGE_COPY.es;
@@ -454,9 +454,6 @@ test.describe("FR-07 without JavaScript", () => {
       copy.pendulum.actions.open,
       copy.pendulum.actions.code,
       copy.pendulum.actions.check,
-      copy.method.title,
-      copy.method.sentence,
-      ...copy.method.practices.flatMap(({ name, line }) => [name, line]),
       copy.path.title,
       copy.path.sentence,
       ...copy.path.entries.flatMap(({ period, line }) =>
@@ -1184,7 +1181,7 @@ test.describe("NFR-04 the keyboard", () => {
         })
         .map((element) => element.outerHTML),
     );
-    expect(controls.length).toBeGreaterThan(30);
+    expect(controls.length).toBeGreaterThan(26);
     const reached: string[] = [];
     for (let step = 0; step < controls.length + 5; step += 1) {
       await page.keyboard.press("Tab");

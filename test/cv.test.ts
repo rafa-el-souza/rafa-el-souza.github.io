@@ -20,7 +20,7 @@ import { placeholderCv } from "./placeholder-cv.ts";
 // a PDF. A placeholder must not reach the root: the launch, when the
 // designed page takes it, fails while one is left in the build.
 
-/** Whether a page holds the designed page: its six sections, by their addresses in the page's language. */
+/** Whether a page holds the designed page: its five sections, by their addresses in the page's language. */
 function holdsDesignedPage(html: string, language: Language): boolean {
   const ids = tags(html, "section").map((section) => section.id);
   return SECTIONS.every((section) =>

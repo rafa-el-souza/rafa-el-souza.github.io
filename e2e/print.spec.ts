@@ -10,7 +10,7 @@ import {
 } from "../src/content/site.ts";
 import { designed, expect, test } from "./designed.ts";
 
-// On paper (docs/design.md FR-22): a plain document, dark on white, the six
+// On paper (docs/design.md FR-22): a plain document, dark on white, the five
 // sections in order, without the language links, the header's CV link and
 // the controls of Pendulum's figure, the card's block in the Opening, and
 // each link's address after its text. The browser is in its dark theme, so
@@ -36,7 +36,7 @@ interface Printed {
 
 for (const viewport of WIDTHS) {
   for (const language of LANGUAGES) {
-    test(`FR-22 ${language} at ${String(viewport.width)} px: printed, the page is the six sections, dark on white, without the language links, the header's CV link and the figure's controls, the block in the Opening, each link followed by its address, and no address printed twice in one place`, async ({
+    test(`FR-22 ${language} at ${String(viewport.width)} px: printed, the page is the five sections, dark on white, without the language links, the header's CV link and the figure's controls, the block in the Opening, each link followed by its address, and no address printed twice in one place`, async ({
       page,
     }) => {
       const copy = PAGE_COPY[language];
@@ -129,8 +129,6 @@ for (const viewport of WIDTHS) {
         copy.balcao.look,
         copy.pendulum.sentence,
         copy.pendulum.look,
-        copy.method.sentence,
-        ...copy.method.practices.map(({ line: practice }) => practice),
         copy.path.sentence,
         copy.contact.sentence,
         copy.contact.privacy,
@@ -171,7 +169,7 @@ for (const viewport of WIDTHS) {
               .join(""),
           })),
       );
-      expect(printed.length).toBeGreaterThan(20);
+      expect(printed.length).toBeGreaterThan(16);
       for (const { href, drawn } of printed) {
         expect(drawn, href).toMatch(/^ \((https:\/\/|mailto:)\S+\)$/);
       }

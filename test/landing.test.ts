@@ -42,7 +42,7 @@ describe.each(LANGUAGES)("the designed page in %s", (language) => {
     expect(text(html, "title")).toBe(copy.site.title);
   });
 
-  test("FR-01 the six sections, in order, each with its own address (FR-04)", () => {
+  test("FR-01 the five sections, in order, each with its own address (FR-04)", () => {
     const ids = tags(html, "section").map((section) => section.id);
     expect(ids).toEqual(SECTIONS.map((each) => FRAGMENTS[each][language]));
   });
@@ -52,7 +52,6 @@ describe.each(LANGUAGES)("the designed page in %s", (language) => {
     expect(texts(html, "h2")).toEqual([
       copy.balcao.title,
       copy.pendulum.title,
-      copy.method.title,
       copy.path.title,
       copy.contact.title,
     ]);
@@ -172,8 +171,6 @@ describe.each(LANGUAGES)("the designed page in %s", (language) => {
       copy.pendulum.asOf,
       copy.pendulum.stack,
       ...copy.pendulum.figures.flatMap(({ value, label }) => [value, label]),
-      copy.method.sentence,
-      ...copy.method.practices.flatMap(({ name, line }) => [name, line]),
       copy.path.sentence,
       ...copy.path.entries.flatMap(({ period, heading, line }) =>
         line === undefined ? [period, heading] : [period, heading, line],

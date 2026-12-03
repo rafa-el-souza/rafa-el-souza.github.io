@@ -113,7 +113,7 @@ function figures(rows: readonly Figure[], asOf: string): string {
 
 /**
  * The designed page in one language (docs/design.md FR-01): one scrolling
- * document of six sections, a header that scrolls away and, on a wide
+ * document of five sections, a header that scrolls away and, on a wide
  * viewport tall enough to hold it, a card that stays. The card's block is a
  * named group that follows the Opening's section (FR-05); the name above
  * the card repeats the header's link, so it is neither a stop of the
@@ -154,15 +154,6 @@ export function landingPage(language: Language, base = "/"): string {
   const identity = `${escape(copy.site.name)} <span>${escape(copy.site.role)}</span>`;
   const profiles = `${iconLink(ADDRESSES.linkedin, escape(copy.opening.actions.linkedin), LINKEDIN_ICON)}
           ${iconLink(ADDRESSES.github, escape(copy.opening.actions.github), GITHUB_ICON)}`;
-
-  const practices = copy.method.practices
-    .map(
-      ({ name, line }, index) => `<li>
-            <a class="practice" href="${escape(LINKS.practices[index] ?? "")}">${escape(name)}</a>
-            <p>${escape(line)}</p>
-          </li>`,
-    )
-    .join("\n          ");
 
   const entries = copy.path.entries
     .map(
@@ -265,14 +256,6 @@ export function landingPage(language: Language, base = "/"): string {
             <a class="more" href="${LINKS.pendulum.check}">${escape(copy.pendulum.actions.check)}</a>
           </div>
         </div>
-      </section>
-      <hr class="divider" />
-      <section class="section wrap" id="${fragment("method")}" aria-labelledby="${fragment("method")}-title">
-        <h2 id="${fragment("method")}-title">${escape(copy.method.title)}</h2>
-        <p class="lead">${escape(copy.method.sentence)}</p>
-        <ul class="practices" role="list">
-          ${practices}
-        </ul>
       </section>
       <hr class="divider" />
       <section class="section wrap" id="${fragment("path")}" aria-labelledby="${fragment("path")}-title">

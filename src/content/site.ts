@@ -89,12 +89,11 @@ export const LANGUAGE_NAMES: Readonly<Record<Language, string>> = {
   es: "Español",
 };
 
-/** The six sections, in the page's order (FR-01). */
+/** The five sections, in the page's order (FR-01). */
 export const SECTIONS = [
   "opening",
   "balcao",
   "pendulum",
-  "method",
   "path",
   "contact",
 ] as const;
@@ -107,7 +106,6 @@ export const FRAGMENTS: Readonly<
   opening: { pt: "abertura", en: "opening", es: "apertura" },
   balcao: { pt: "balcao", en: "balcao", es: "balcao" },
   pendulum: { pt: "pendulum", en: "pendulum", es: "pendulum" },
-  method: { pt: "como-trabalho", en: "how-i-work", es: "como-trabajo" },
   path: { pt: "trajetoria", en: "path", es: "trayectoria" },
   contact: { pt: "contato", en: "contact", es: "contacto" },
 };
@@ -126,13 +124,6 @@ export const LINKS = {
     code: `${GITHUB}/pendulum`,
     check: `${GITHUB}/pendulum/tree/main/physics`,
   },
-  /** The evidence of each practice, in the copy's order. */
-  practices: [
-    `${GITHUB}/balcao/blob/main/docs/design.md`,
-    `${GITHUB}/balcao/tree/main/docs/adr`,
-    `${GITHUB}/balcao/blob/main/docs/adr/0013-review-policy-own-finder-verifier-reach-triage.md`,
-    `${GITHUB}/balcao/blob/main/evals/scorecard.md`,
-  ],
   /** This site's repository. */
   source: `${GITHUB}/rafa-el-souza.github.io`,
 } as const;

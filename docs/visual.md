@@ -75,7 +75,7 @@ in that `rem`.
 | Figure value | 1.45 rem | 1.2 | 600 | tabular numerals |
 | A fact's first words, in columns | 1.15 rem | 1.3 | 600 | the rest: 0.86 rem, 1.45, muted |
 | Buttons, the header's links | 0.83 to 0.95 rem | 1.3 | 600 | |
-| Practice names, the Path's headings | 1 rem | 1.4 | 600 | |
+| The Path's headings | 1 rem | 1.4 | 600 | |
 | The name in the header | 1.15 rem | 1.3 | 800 | above the card: 0.95 rem |
 | Small: captions, dates, the stack line, the footer | 0.78 rem | 1.5 | 400 | muted |
 
@@ -164,9 +164,6 @@ seen beside it.
   bars, sits 0.6 rem from the box's bottom and right edges. With the live
   piece in the box,
   the close control is a small labelled button at its top right.
-- **Practices.** Four entries between hairlines: the name, a link to the
-  evidence, in 600, with 0.1 rem of padding above and below for its
-  target; then its line.
 - **Path.** Each entry: the period in muted with tabular numerals, then
   the heading in 600; its line below. Open source follows as two lines
   with their links.

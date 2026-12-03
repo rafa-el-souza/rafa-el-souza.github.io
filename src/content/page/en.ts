@@ -94,29 +94,6 @@ export const en: PageCopy = {
     stop: "Stop the recording",
     close: "Close the piece",
   },
-  method: {
-    title: "How I work",
-    sentence:
-      "I define the requirements and make every design decision; AI coding agents (Claude Code) write the code under independent review, tests and CI gates that I require.",
-    practices: [
-      {
-        name: "Written requirements",
-        line: "Every requirement has a number and an acceptance scenario, and every test says which requirement it proves.",
-      },
-      {
-        name: "Decisions on record",
-        line: "Each decision is written down with its reason; a change of mind is a new record, not an edit.",
-      },
-      {
-        name: "Independent review",
-        line: "Nothing critical is merged without a review independent of its writer, and nothing is merged with CI red.",
-      },
-      {
-        name: "Measured, not assumed",
-        line: "Performance, cost and the model's behaviour are measured before anything is claimed.",
-      },
-    ],
-  },
   path: {
     title: "Path",
     sentence:

@@ -7,7 +7,7 @@ time; the author set that form aside after seeing it drawn (decisions 13
 to 24). What changed is listed in §13.
 
 The landing page of a backend developer's career, at the root of his own
-domain: one scrolling document of six sections, in three languages and two
+domain: one scrolling document of five sections, in three languages and two
 themes, static on GitHub Pages. It has to answer someone who is hiring in
 thirty seconds and hold up for three minutes under an engineer's eye.
 Every requirement below has an identifier; tests name the identifier they
@@ -43,7 +43,7 @@ looking for freelance work.
 
 ### 1.2 Vocabulary
 
-- **Section** — one of the six parts of the page, each with its heading
+- **Section** — one of the five parts of the page, each with its heading
   and its address. Version 1 called them levels.
 - **Opening** — the first section.
 - **Header** — the line at the top of the page: the name and role, the
@@ -98,14 +98,14 @@ Each journey is one browser test, run in the three engines.
   `?ref=cv`. On the first screen the reader finds the name, the sentence,
   the role and stack, and the CV and e-mail actions (FR-14). The CV action
   answers with a PDF. Nothing asked for scrolling.
-- **J2 Three minutes.** A desktop at 1280 × 720 reads the six sections from
+- **J2 Three minutes.** A desktop at 1280 × 720 reads the five sections from
   top to bottom, by scrolling and with the keyboard. The card stays in
   view. The reader opens the Balcão demo, returns with Back, and is at the
   place that was left.
 - **J3 A link to one thing.** `/en/#balcao` opens at the Balcão section.
   Choosing Spanish lands on `/es/#balcao`.
 - **J4 Without JavaScript.** With scripts off, `/` is a complete document
-  with the six sections in order; the language links work; the theme
+  with the five sections in order; the language links work; the theme
   follows the browser.
 - **J5 Sharing.** Each language's root carries its own title, description
   and preview image, and the image answers with the right size.
@@ -121,7 +121,7 @@ retired is not used again.
 
 ### 4.1 Sections, header and card
 
-**FR-01 The six sections.** The page has these sections, in this order.
+**FR-01 The five sections.** The page has these sections, in this order.
 The table binds content and order.
 
 | # | Id | Must contain |
@@ -129,11 +129,10 @@ The table binds content and order.
 | 1 | `opening` | the sentence, as the page's heading; the role and stack in one line; three facts; the availability line with its date; the city and time zone; the actions CV, e-mail, LinkedIn, GitHub |
 | 2 | `balcao` | what Balcão is, in one sentence; that the pharmacy is fictional and the site a live demo; what to look at; up to four figures with their date; the stack in one line; the actions open the demo, the repository, the design document; one capture |
 | 3 | `pendulum` | what Pendulum is, in one sentence; the paper check; up to three figures with their date; the stack in one line; the actions open the piece, the repository, the paper check; one facade (FR-15) |
-| 4 | `method` | the author's sentence on how the code is written and what his part is; four practices, each one line and one link to its evidence |
-| 5 | `path` | one sentence; the entries, each with its period: the independent projects, the three years of public-health software, the training in web development, the pharmacy before that, the degree; open source (the merged upstream pull request, the three tools) |
-| 6 | `contact` | one sentence; the e-mail address with its copy control, LinkedIn, GitHub, the CV files; city and time zone; languages spoken; the colophon (how the site is made, with a link to this repository; the privacy note; the licence line) |
+| 4 | `path` | one sentence; the entries, each with its period: the independent projects, the three years of public-health software, the training in web development, the pharmacy before that, the degree; open source (the merged upstream pull request, the three tools) |
+| 5 | `contact` | one sentence; the e-mail address with its copy control, LinkedIn, GitHub, the CV files; city and time zone; languages spoken; the colophon (how the site is made, with a link to this repository; the privacy note; the licence line) |
 
-- Given any language, When the page is rendered, Then the six sections
+- Given any language, When the page is rendered, Then the five sections
   exist in this order, each a `section` with its heading, and the page has
   exactly one `h1`, the Opening's sentence; the name is in the header and
   in the document's title.
@@ -151,11 +150,10 @@ each language. The address bar is not rewritten while the reader scrolls.
 | `opening` | `#abertura` | `#opening` | `#apertura` |
 | `balcao` | `#balcao` | `#balcao` | `#balcao` |
 | `pendulum` | `#pendulum` | `#pendulum` | `#pendulum` |
-| `method` | `#como-trabalho` | `#how-i-work` | `#como-trabajo` |
 | `path` | `#trajetoria` | `#path` | `#trayectoria` |
 | `contact` | `#contato` | `#contact` | `#contacto` |
 
-- Given `/en/#how-i-work` opened directly, Then that section's heading is
+- Given `/en/#path` opened directly, Then that section's heading is
   at the top of the viewport and the entrance does not play.
 - Given a fragment that names no section, Then the page opens at its top.
 - Given a return through the browser's Back, from the demo or from the CV,
@@ -199,7 +197,7 @@ Content takes the height it needs. What must fit a small first screen is
 FR-14's.
 
 **FR-07 Without JavaScript.** With scripts off or failed, the page is a
-complete, styled document: the six sections in order, the header, the card
+complete, styled document: the five sections in order, the header, the card
 on wide viewports, the theme following the browser. Absent: the name above
 the card, the copy control, Pendulum's recording and its live piece (the
 still and the link to the piece remain), the carried fragment of FR-12 and
@@ -207,7 +205,7 @@ the visit counter. No content is rendered by script: a script adds only
 the empty status region through which the copy control's confirmation
 reaches assistive technology, and the recording's video and the live
 piece's frame while they are there.
-- Given scripts off, When `/es/` loads, Then every string of the six
+- Given scripts off, When `/es/` loads, Then every string of the five
   sections is in the HTML response and visible by scrolling.
 
 ### 4.2 Motion
@@ -454,7 +452,7 @@ in both themes, and needs no script.
   with this page, in the browser's theme, with a line and a link to the
   root in each language, and no script runs.
 
-**FR-22 On paper.** Printed, the page is a plain document: the six sections
+**FR-22 On paper.** Printed, the page is a plain document: the five sections
 in order, dark on white, without the language links, the header's CV link
 (the Opening prints the same file's address) and the controls of the
 Pendulum figure,
@@ -591,7 +589,7 @@ framework.
 The build makes the pages from templates (plain TypeScript functions that
 return HTML) and the content files: `/index.html`, `/en/index.html`,
 `/es/index.html` and `/404.html`. Each page carries the full text of its
-six sections. One stylesheet serves the designed page in its three
+five sections. One stylesheet serves the designed page in its three
 languages and the 404 page; one deferred script bundle serves the designed
 page alone; there is no inline script. Links between pages and to assets are
 relative, so the same build works at the root and under the preview path;
@@ -613,7 +611,6 @@ type):
 | `header` | the labels of the CV link and of the language links, the names of the languages, the skip link, the names read by assistive technology |
 | `opening` | the sentence, three facts, the city and time zone, the availability line and its date, the four actions |
 | `balcao`, `pendulum` | title, sentence, what to look at, figures (value, label, date), the stack line, actions, the visual's alternative text; for Pendulum, the labels of the play, stop and close controls |
-| `method` | the author's sentence, four practices (name, line, link) |
 | `path` | the sentence, the entries (period, heading, an optional line), the open-source title and items (line, links) |
 | `contact` | the sentence, the labels of the items, languages spoken, the colophon, the privacy note, the licence line (the city and time zone are the Opening's strings, shown again) |
 | `notFound` | a line and a link label per language |
@@ -735,7 +732,7 @@ estimates, and each slice records what it actually took.
 |---|---|---|---|
 | **M0 Skeleton** (done 2026-11-18) | the toolchain, CI, Pages and the domain; the sober page (FR-24) with its preview and search tags | the three addresses answer on the domain over HTTPS; CI is green and required on `main` | 3 (took 2.1) |
 | **M1 Design** (closed 2026-11-24) | six full-screen levels drawn as static pages; set aside by the author after seeing them (decision 13). Its branch is kept and not merged | — | 9 (took 6.9) |
-| **M3 Build** | the six sections, the header and the card, the two layouts, themes, languages, motion, the facade, the fallbacks (FR-01 to FR-17, FR-21, FR-22) with their tests. First slice: the page as static HTML and CSS in the three languages and both themes, for the author to see before anything else is built | every journey passes in the three engines; the author has seen the static page at 360, 1024 and 1280 px wide and accepted it | 23 |
+| **M3 Build** | the five sections, the header and the card, the two layouts, themes, languages, motion, the facade, the fallbacks (FR-01 to FR-17, FR-21, FR-22) with their tests. First slice: the page as static HTML and CSS in the three languages and both themes, for the author to see before anything else is built | every journey passes in the three engines; the author has seen the static page at 360, 1024 and 1280 px wide and accepted it | 23 |
 | **M4 Hardening** | published at the preview address: accessibility, the engines and the in-app browsers by hand, the weight and speed budgets, the final preview images, the counter (FR-23) | NFR-01 to NFR-05 hold, with their numbers recorded | 4 |
 | **M5 Launch** | the final copy in the three languages, the CV files (FR-18), the two closing tests, the link check; then the designed page takes the root and the preview goes | both closing tests pass; no placeholder is left in the build; the author says go, and the root shows the designed page | 3 |
 
@@ -788,7 +785,7 @@ itself (28).
 ## 11. After the first version (planned, not scheduled)
 
 - Writing: a blog under `/blog`, in its own repository (decision 1); when
-  it has a first text, a line in the fifth section, or a seventh section,
+  it has a first text, a line in the fourth section, or a sixth section,
   points to it.
 - A mark in the Balcão section that says whether the demo is up, read from
   its health endpoint.
@@ -796,8 +793,8 @@ itself (28).
 - Pendulum's live piece playing by itself, in place of the recording:
   it needs an embed mode in Pendulum (no interface, a pause at a set time,
   no counting), a step in that repository.
-- A session on the content alone, before launch if the author calls it:
-  the sections stay until then as version 1 wrote them.
+- The session on the content alone, before launch: under way since
+  2026-11-25 (decision 37).
 
 ---
 
@@ -805,7 +802,7 @@ itself (28).
 
 | Id | Milestone | Checked by |
 |---|---|---|
-| FR-01 The six sections | M3 | browser test |
+| FR-01 The five sections | M3 | browser test |
 | FR-04 An address for each section | M3 | browser test |
 | FR-05 The header and the card | M3 | browser test |
 | FR-07 Without JavaScript | M3 | browser test |
@@ -843,7 +840,7 @@ Retired: FR-02, FR-03, FR-06.
 
 | Version 1 | Version 2 | Decision |
 |---|---|---|
-| Six full-screen levels, one at a time, changed by gesture (FR-02, FR-03); a floor and a fit to the viewport (FR-06) | one scrolling document of six sections | 13 |
+| Six full-screen levels, one at a time, changed by gesture (FR-02, FR-03); a floor and a fit to the viewport (FR-06) | one scrolling document of six sections (five since decision 37) | 13 |
 | A look to be invented in design sessions | the anatomy of two pages in use, measured, with the author choosing among researched models | 14 |
 | A frame over every level: name, index, actions, selectors (FR-05) | a header that scrolls away; on wide viewports a card that stays, with the name above it | 13, 18 |
 | The name as the only `h1` | the Opening's sentence as the `h1`; the name in the header | 14 |
@@ -856,3 +853,4 @@ Retired: FR-02, FR-03, FR-06.
 | The Opening's thirty-second answer whole at 360 × 560 (FR-14) | at 360 × 560 the name, the sentence, the role and the two actions; availability from 390 × 844 up | 14 |
 | Local and session storage for theme, language and entrance (S-1) | nothing stored | 19, 20 |
 | A project's visual to be chosen: a capture, a drawing or a live miniature (FR-15) | Balcão a capture; Pendulum a recording of its start that plays once, then a still that frames the live piece only when asked | 24, 28 |
+| Six subjects (FR-01) | five sections: How I work removed, and its addresses retired | 37 |

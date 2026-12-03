@@ -22,12 +22,6 @@ export interface Fact {
   readonly lead: string;
 }
 
-/** One way of working: its name, which links to its evidence, and one line. */
-export interface Practice {
-  readonly name: string;
-  readonly line: string;
-}
-
 /** One stretch of the path: its period, what it was, and a line where there is one. */
 export interface PathEntry {
   readonly period: string;
@@ -110,11 +104,6 @@ export interface PageCopy {
     readonly play: string;
     readonly stop: string;
     readonly close: string;
-  };
-  readonly method: {
-    readonly title: string;
-    readonly sentence: string;
-    readonly practices: readonly [Practice, Practice, Practice, Practice];
   };
   readonly path: {
     readonly title: string;

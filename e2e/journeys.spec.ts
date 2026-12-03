@@ -96,7 +96,7 @@ test.describe("J1", () => {
 test.describe("J2", () => {
   test.use({ viewport: { width: 1280, height: 720 } });
 
-  test("J2 three minutes: a desktop reads the six sections by scrolling and by keyboard with the card always in view, opens the Balcão demo, and Back returns to the place left", async ({
+  test("J2 three minutes: a desktop reads the five sections by scrolling and by keyboard with the card always in view, opens the Balcão demo, and Back returns to the place left", async ({
     page,
     away,
   }) => {
@@ -138,7 +138,6 @@ test.describe("J2", () => {
     const titles = [
       copy.balcao.title,
       copy.pendulum.title,
-      copy.method.title,
       copy.path.title,
       copy.contact.title,
     ];
@@ -205,7 +204,7 @@ test("J3 a link to one thing: /en/#balcao opens at the Balcão section, and choo
 test.describe("J4", () => {
   test.use({ javaScriptEnabled: false, colorScheme: "dark" });
 
-  test("J4 without JavaScript: / is a complete document with the six sections in order, the language links work, and the theme follows the browser", async ({
+  test("J4 without JavaScript: / is a complete document with the five sections in order, the language links work, and the theme follows the browser", async ({
     page,
   }) => {
     await page.goto(designed("pt"));
@@ -219,7 +218,6 @@ test.describe("J4", () => {
       copy.opening.sentence,
       copy.balcao.sentence,
       copy.pendulum.sentence,
-      copy.method.sentence,
       copy.path.sentence,
       copy.contact.sentence,
     ]) {

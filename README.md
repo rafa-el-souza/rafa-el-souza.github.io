@@ -1,7 +1,7 @@
 # rafasouza.dev.br
 
 The landing page of Rafa Souza, backend developer: one scrolling page of
-six sections, in Portuguese, English and Spanish, in a light and a dark
+five sections, in Portuguese, English and Spanish, in a light and a dark
 theme, static on GitHub Pages. This repository holds its source, its
 design and its decisions.
 
@@ -14,8 +14,8 @@ who decides the hire gives it three minutes. The first screen answers the
 first reader without scrolling: who, what, the CV, a way to write. The
 sections below hold the evidence for the second: two projects with live
 sites ([Balcão](https://github.com/rafa-el-souza/balcao) and
-[Pendulum](https://github.com/rafa-el-souza/pendulum)), how the work is
-done, the path so far.
+[Pendulum](https://github.com/rafa-el-souza/pendulum)) and the path so
+far.
 
 ## How it is built
 

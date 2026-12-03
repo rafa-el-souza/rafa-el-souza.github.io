@@ -23,7 +23,7 @@ test("FR-12 a fragment names a section only in the page's own language", () => {
 test("FR-12 a language link carries the section's fragment in its own language, or none", () => {
   expect(carried("../es/", "path", "es")).toBe("../es/#trayectoria");
   expect(carried("../es/#apertura", "path", "es")).toBe("../es/#trayectoria");
-  expect(carried("./", "method", "en")).toBe("./#how-i-work");
+  expect(carried("./", "pendulum", "en")).toBe("./#pendulum");
   expect(carried("../#contato", undefined, "pt")).toBe("../");
   expect(carried("./en/", undefined, "en")).toBe("./en/");
 });

@@ -95,29 +95,6 @@ export const es: PageCopy = {
     stop: "Detener la grabación",
     close: "Cerrar la pieza",
   },
-  method: {
-    title: "Cómo trabajo",
-    sentence:
-      "Yo defino los requisitos y tomo cada decisión de diseño; agentes de código (Claude Code) escriben el código bajo revisión independiente, pruebas y CI que yo exijo.",
-    practices: [
-      {
-        name: "Requisitos escritos",
-        line: "Cada requisito tiene número y escenario de aceptación, y cada prueba dice qué requisito demuestra.",
-      },
-      {
-        name: "Decisiones registradas",
-        line: "Cada decisión queda escrita con su motivo; cambiar de idea es un registro nuevo, no una edición.",
-      },
-      {
-        name: "Revisión independiente",
-        line: "Nada crítico entra sin una revisión independiente de quien lo escribió, y nada entra con el CI en rojo.",
-      },
-      {
-        name: "Medido, no supuesto",
-        line: "El rendimiento, el costo y el comportamiento del modelo se miden antes de afirmar nada.",
-      },
-    ],
-  },
   path: {
     title: "Trayectoria",
     sentence:
