@@ -539,11 +539,10 @@ anywhere.
 Firefox and WebKit. The base experience (the sections, the card, themes,
 languages) uses only features that the three engines have had for two
 years or more; newer ones (§6.4) come in behind a feature query, as
-enhancement. By hand, at hardening, on the owner's laptop and phone: the
-phone's own browser, and the browsers inside the LinkedIn app, an e-mail
-app and Telegram. The other phone platform is covered by its engine in CI
-and, when it differs, by the outside person's phone at the second closing
-test (§9). Viewports from 360 × 560 to 2560 × 1440; pointer, touch and
+enhancement. By hand, at hardening, on a laptop and a phone: the phone's
+own browser, and the browsers inside the LinkedIn app, an e-mail app and
+a messenger. The other phone platform is covered by its engine in CI and,
+when it differs, by a second phone at the second closing test (§9). Viewports from 360 × 560 to 2560 × 1440; pointer, touch and
 keyboard.
 
 **NFR-04 Accessibility.** WCAG 2.2 at level AA. In CI: axe, in Chromium,
@@ -709,9 +708,8 @@ the counter.
   built and seen locally, then published under `/preview/`, marked
   `noindex` and outside the sitemap, for hardening (M4). CI publishes
   whatever is on `main`, so the build's pull request is merged only when
-  hardening starts: after the author's session on the content, his
-  approval of the documents, and with his CV files in the placeholders'
-  place (decision 33). Launch is one pull request: the designed page moves
+  hardening starts: after the copy and the documents are approved, and
+  with the CV files in the placeholders' place (decision 33). Launch is one pull request: the designed page moves
   to the root and the preview goes.
 - **Changing the content.** A change to the content files is a pull request
   like any other. CV files are replaced in place.
@@ -781,7 +779,7 @@ screen without the card (25), the three facts in columns (26), and the
 breakpoint of the wide layout, the dark theme's filled button, the
 favicon and the first screen on a phone, which FR-14 now binds in the
 three languages (27), and Pendulum's start as a recording that plays by
-itself (28); and, in the session on the content, How I work's removal
+itself (28); and, with the launch copy, How I work's removal
 (37), the copy (38), the 404 page's title (39) and, for OD-5, the English
 CV on the Spanish page (40).
 

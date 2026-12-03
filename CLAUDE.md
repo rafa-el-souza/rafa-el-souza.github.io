@@ -14,8 +14,8 @@ three languages and lives in the content files.
 ## Decisions
 
 - The author decides technologies, formats, constraints, and how anything
-  looks, reads or moves. Bring a recommendation and wait for the answer in
-  the author's own words; not objecting is not a yes.
+  looks, reads or moves. Bring a recommendation and wait for an
+  explicit decision from the author.
 - How something looks or moves is decided by seeing it: build the
   recommended option for the author to try, keep the others on record, ask
   afterwards.
@@ -39,8 +39,9 @@ three languages and lives in the content files.
 - One pull request per slice, on a branch from `main`. Commit each coherent
   piece as soon as it is done and green.
 - Commit subjects: `type(scope): what now exists, as a sentence` (`feat`,
-  `fix`, `docs`, `test`, `build`, `ci`, `chore`, `refactor`). No co-author
-  trailers.
+  `fix`, `docs`, `test`, `build`, `ci`, `chore`, `refactor`). Commits carry
+  no co-author trailers; the colophon and the README say how the code is
+  written.
 - Pull request bodies follow `.github/pull_request_template.md`.
 - A session merges its own pull request once CI is green, with a merge
   commit, and never merges red.

@@ -213,7 +213,7 @@ test.describe("FR-05 the header and the card", () => {
       page,
     }) => {
       test.setTimeout(60_000);
-      // too short for the card: the reviewer's case, and one just under the line
+      // too short for the card, and one just under the line
       for (const viewport of [
         { width: 1920, height: 600 },
         { width: 1200, height: 660 },

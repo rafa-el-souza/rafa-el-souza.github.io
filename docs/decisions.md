@@ -169,9 +169,8 @@ motion prototype of decision 9 go with it.
 
 **Why.** The levels were drawn in full, as static pages in three languages
 and two themes. A page that behaves like an application reads as frontend
-work on a backend developer's page, and says something about its maker
-that this one should not say; a document that scrolls says nothing and
-costs a fraction to build and to keep.
+work, which is not what a backend developer's page is for; a document
+that scrolls costs a fraction to build and to keep.
 
 ## 14. The design follows pages in use; the model is a product sheet with a poster
 
@@ -181,8 +180,7 @@ project pages, read in their markup and stylesheets, the shortlists also
 seen in a browser), scored on a written rubric drawn from decision 2's
 readers, and reduced to
 three models: one column with the proof in it; a paper with a margin; a
-product sheet with a poster. The author opened their source pages and
-chose the third, whose anatomy comes from the pages of Kamal and of
+product sheet with a poster. The author chose the third, whose anatomy comes from the pages of Kamal and of
 Campfire (`visual.md`). With the model, the Opening's sentence
 becomes the page's heading and the name moves to the header; and on a
 phone-sized viewport the first screen holds the name, the sentence, the
@@ -242,9 +240,9 @@ page is about. Every pair of text and ground passes WCAG AA, computed.
 line and the actions sit in a card beside the text that stays in view
 while the page scrolls; when the header has scrolled away, the name and
 the role appear above the card. Below that width there is no card and the
-same block sits in the Opening. The author decided by width, after
-seeing the page with and without the card: the card on wide screens, none
-at all on medium and narrow ones.
+same block sits in the Opening. Seen with and without the card at each
+width, the page keeps it on wide screens and has none on medium and
+narrow ones.
 
 **Why.** On a wide screen the card keeps who this is, the CV and the
 e-mail one activation away at any depth, which the frame of version 1 did
@@ -295,15 +293,15 @@ longer, not broken.
 
 ## 23. Built locally, then a preview, then the root
 
-*2026-11-24.* The designed page is built and seen on the author's machine,
+*2026-11-24.* The designed page is built and seen locally,
 starting with a static page in the three languages; it is published under
-`/preview/` only for hardening, and takes the root at launch. A session on
-the content alone may come before launch, if the author calls it; until
-then the sections keep the content of version 1.
+`/preview/` only for hardening, and takes the root at launch. The copy
+may be revised before launch; until then the sections keep the content of
+version 1.
 
 **Why.** Seeing the page is how its look is decided, and that needs no
 public address. The preview stays for what only a public address allows:
-the author's phone and the browsers inside other apps.
+a phone and the browsers inside other apps.
 
 ## 24. Balcão is shown as a capture; Pendulum behind a facade
 
@@ -412,8 +410,7 @@ at the corner where this page's stop control sits.
 block, which is the card on a wide viewport, and nowhere else. Contact
 does not repeat it. This replaces the part of decision 12 that put the
 line "on the Opening and on the last level"; what the line says, and that
-it carries its date, stand as decision 12 has them. The author chose to
-leave it out.
+it carries its date, stand as decision 12 has them.
 
 **Why.** Version 1 showed one level at a time, so a reader on the last
 level had the line nowhere in sight. Version 2 is one document: on a wide
@@ -433,7 +430,7 @@ rules for WCAG 2.0 to 2.2 at levels A and AA and its best practices, in
 Chromium alone: tried in the three engines, it found the same in each, and
 the other two added more than two minutes to the suite. It is the first
 development dependency that did not come with the toolchain copied from
-Pendulum, so it needed the author's approval, which it has. Nothing of it
+Pendulum. Nothing of it
 reaches the published site: `package.json` still has no `dependencies`
 (NFR-05). Its first run found no violation.
 
@@ -482,8 +479,8 @@ to everyone.
 ## 33. The build is merged when hardening starts
 
 *2026-11-25.* The pull request that brings the designed page to `main` is
-merged only after the author's session on the content, his approval of
-version 2's documents, and with his CV files in place of the placeholders.
+merged only after the copy and version 2's documents are approved, and
+with the CV files in place of the placeholders.
 Until then the work is committed locally and not pushed. The author chose
 this over the alternative, merging at once with CI keeping the preview
 and the CV files out of what it publishes.
@@ -545,8 +542,7 @@ alone. It is for working between changes; before a commit, and in CI,
 the full run in the three engines stays (NFR-03). The author chose it
 from the same review as decision 35.
 
-**Why.** Where the site is developed the suite runs one test at a time:
-a second worker made FR-09's test of
+**Why.** The suite runs one test at a time: a second worker made FR-09's test of
 the entrance's first frame fail in WebKit in both runs that tried it.
 Each test there pays about half a second to open its page in Firefox and
 in WebKit, and a tenth of that in Chromium, whose share of the full run
@@ -567,14 +563,13 @@ wide screens spans nine rows of the grid, the five sections and the four
 rules between them, where it spanned eleven. Contact's colophon, which
 says how this site is made, stays.
 
-**Why.** The author's decision, in the session on the content.
+**Why.** The author's decision.
 
-## 38. The copy of the session on the content
+## 38. The launch copy
 
-*2026-12-03.* The session on the content that decision 23 left room for,
-begun on 2026-11-25 (decision 37), has ended with the page's strings
-approved in the three languages, and the content files hold them. What
-changed from version 1's copy:
+*2026-12-03.* The page's strings are approved in the three languages, in
+the revision that decision 23 left room for, and the content files hold
+them. What changed from version 1's copy:
 
 - **The availability line** names remote work, and hybrid work in Belo
   Horizonte. This replaces the three cities of decision 12; that the line
@@ -607,7 +602,7 @@ merged, each project's figures are read again at their source and its
 date becomes the day of that reading; the availability line's month
 becomes the month the page is published.
 
-**Why.** The author's decision, in the session on the content.
+**Why.** The author's decision.
 
 ## 39. The page of an unknown address has a title of its own
 
@@ -630,7 +625,7 @@ languages.
 English file and says it is in English, as FR-18 and the content files
 have it. This answers OD-5 of the design document.
 
-**Why.** The author's decision, in the session on the content.
+**Why.** The author's decision.
 
 ## Open
 
