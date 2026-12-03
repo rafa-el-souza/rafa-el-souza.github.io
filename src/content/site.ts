@@ -19,7 +19,7 @@ interface Locale {
   readonly lang: string;
   /**
    * Open Graph's locale, which takes a language and a country. The English
-   * copy spells as in Britain; `es_LA` is the code Facebook, the protocol's
+   * copy spells as in the United States; `es_LA` is the code Facebook, the protocol's
    * author, uses for Latin American Spanish, which the Spanish copy is.
    */
   readonly ogLocale: string;
@@ -29,7 +29,7 @@ interface Locale {
 
 export const LOCALES: Readonly<Record<Language, Locale>> = {
   pt: { lang: "pt-BR", ogLocale: "pt_BR", path: "/" },
-  en: { lang: "en", ogLocale: "en_GB", path: "/en/" },
+  en: { lang: "en", ogLocale: "en_US", path: "/en/" },
   es: { lang: "es", ogLocale: "es_LA", path: "/es/" },
 };
 
