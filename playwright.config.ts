@@ -13,6 +13,11 @@ const CHROMIUM_ONLY = "accessibility.spec.ts";
 export default defineConfig({
   testDir: "e2e",
   forbidOnly: Boolean(process.env.CI),
+  // One test at a time on every machine (decision 36). Left to Playwright,
+  // the number of workers is half the cores: one on a two-core machine, two
+  // on CI's runner, where WebKit's tests of the entrance, the first frame
+  // and the scroll restored by Back failed with the second worker.
+  workers: 1,
   reporter: process.env.CI ? [["list"], ["github"]] : "list",
   use: { baseURL: URL },
   webServer: {
