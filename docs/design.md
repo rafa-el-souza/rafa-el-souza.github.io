@@ -157,7 +157,10 @@ each language. The address bar is not rewritten while the reader scrolls.
   at the top of the viewport and the entrance does not play.
 - Given a fragment that names no section, Then the page opens at its top.
 - Given a return through the browser's Back, from the demo or from the CV,
-  Then the scroll position that was left is restored.
+  Then the reader is at the place that was left: the link followed is in
+  view again. WebKit, reloading the page, restores the position before the
+  page's fonts arrive, and their swap moves it by some tens of pixels
+  (decision 44).
 
 **FR-05 The header and the card.** The header shows the name and the role
 (a link to the top), the three language links with the current one marked,

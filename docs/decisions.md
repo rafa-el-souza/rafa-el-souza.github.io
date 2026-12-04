@@ -681,6 +681,28 @@ with the page at its top and no `:target`, the fragment matched about
 45 ms later. With the rule that turns the entrance off removed, both tests
 still fail, in Chromium and in WebKit.
 
+## 44. Back returns to the place left, not to its pixel
+
+*2026-12-03.* The browser tests of Back from the Balcão demo (J2, FR-04)
+let the page rest half a second on the demo's link before following it,
+as a reader does, and after Back check that the link is in view again,
+not that the scroll is at the pixel that was left. FR-04's scenario says
+so. The shift that WebKit shows is left to hardening, with Safari by hand.
+The author chose this over giving the page a fallback font with Fira
+Sans's measures now, so that the swap moves nothing; that belongs with
+hardening's measure of layout shift.
+
+**Why.** On CI's runner, WebKit reloads the page on Back, with no page
+cache, and two things move the place. With the click following a scroll
+at once, the position it keeps is at times the one from before the scroll
+(0, or 3255 for 1335). And it restores the position in the first layout,
+before the page's fonts arrive: when Fira Sans replaces the fallback, the
+page grows 140 px shorter and the place moves 34 px on the Portuguese page,
+and about 105 px on the English one in J2's first run. A diagnostic run on CI, three times for each
+case in each engine, showed it; Chromium and Firefox came back to the
+pixel every time, and no run outside CI did otherwise. With the page set to
+forget its scroll, both tests fail, in Chromium and in WebKit.
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.

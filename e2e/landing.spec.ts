@@ -119,7 +119,7 @@ test.describe("FR-04 an address for each section", () => {
     expect(await page.evaluate(() => history.length)).toBe(entries);
   });
 
-  test("FR-04 Back from the Balcão demo restores the scroll position that was left", async ({
+  test("FR-04 Back from the Balcão demo returns to the place left: the link followed is in view again", async ({
     page,
     away,
   }) => {
@@ -129,15 +129,21 @@ test.describe("FR-04 an address for each section", () => {
       name: PAGE_COPY.pt.balcao.actions.demo,
     });
     await demo.scrollIntoViewIfNeeded();
-    const left = await page.evaluate(() => window.scrollY);
-    expect(left).toBeGreaterThan(500);
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
+    // a reader stays a moment on a place before following a link from it:
+    // WebKit can keep the position from before a scroll that a click
+    // follows at once (decision 44)
+    await page.waitForTimeout(500);
     await demo.click();
     await page.waitForURL((url) => url.hostname.startsWith("balcao."));
     expect(away).toHaveLength(1);
     await page.goBack();
+    // the place, not the pixel: WebKit reloads the page, restores the
+    // position before the page's fonts arrive, and their swap moves it by
+    // some tens of pixels (decision 44)
     await expect
-      .poll(() => page.evaluate(() => window.scrollY))
-      .toBeCloseTo(left, -1);
+      .poll(async () => inside(await demo.boundingBox(), page.viewportSize()))
+      .toBe(true);
   });
 });
 

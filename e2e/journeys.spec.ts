@@ -163,7 +163,9 @@ test.describe("J2", () => {
       name: copy.balcao.actions.demo,
     });
     await demo.scrollIntoViewIfNeeded();
-    const left = await stillScroll(page);
+    await stillScroll(page);
+    // a reader stays a moment before following the link (decision 44)
+    await page.waitForTimeout(500);
     await demo.click();
     await page.waitForURL((url) => url.hostname.startsWith("balcao."));
     expect(away.map((address) => new URL(address).origin)).toEqual([
@@ -171,9 +173,10 @@ test.describe("J2", () => {
     ]);
     await page.goBack();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    // the place, not the pixel: the link followed is in view again (decision 44)
     await expect
-      .poll(() => page.evaluate(() => window.scrollY))
-      .toBeCloseTo(left, -1);
+      .poll(async () => inside(await demo.boundingBox(), viewport))
+      .toBe(true);
     expect(errors).toEqual([]);
   });
 });
