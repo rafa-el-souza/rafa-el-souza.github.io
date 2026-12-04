@@ -1,4 +1,16 @@
-import { COUNTER, ORIGIN } from "../content/site.ts";
+import {
+  ADDRESSES,
+  COUNTER,
+  CV_FILES,
+  FRAGMENTS,
+  LINKS,
+  OPEN_SOURCE_LINKS,
+  ORIGIN,
+  SECTIONS,
+  type CvLanguage,
+  type Language,
+} from "../content/site.ts";
+import { languageOf, sectionNamed } from "./languages.ts";
 
 /** The query parameter of a link the author spreads that names its source (`?ref=cv`). */
 const SOURCE = "ref";
@@ -83,6 +95,118 @@ export function counts(origin: string): boolean {
   return origin === ORIGIN;
 }
 
+/**
+ * The kinds of event (FR-23): the section an address named on arrival, a
+ * section the first time its heading comes into view, and an action the
+ * first time it is used.
+ */
+export type EventKind = "arrival" | "seen" | "click";
+
+/** An event's name: the page's language, the kind, and what it is of (`en/click/opening-cv-en`). */
+export function eventName(
+  language: Language,
+  kind: EventKind,
+  what: string,
+): string {
+  return `${language}/${kind}/${what}`;
+}
+
+/**
+ * The address that counts an event: GoatCounter's `/count` with the event's
+ * name as its path and the flag that makes it an event, and nothing of the
+ * visit.
+ */
+export function eventAddress(
+  name: string,
+  bot: boolean,
+  random: string,
+): string {
+  const parameters = new URLSearchParams({ p: name, e: "true" });
+  if (bot) parameters.set("b", DRIVEN);
+  parameters.set("rnd", random);
+  return `${COUNTER}?${parameters.toString()}`;
+}
+
+/** The links out that the page counts, by the address they lead to, each with its action's name. */
+const LINK_ACTIONS: ReadonlyMap<string, string> = new Map(
+  [
+    [ADDRESSES.linkedin, "linkedin"],
+    [ADDRESSES.github, "github"],
+    [LINKS.balcao.demo, "demo"],
+    [LINKS.balcao.code, "code"],
+    [LINKS.balcao.design, "design"],
+    [LINKS.pendulum.open, "open"],
+    [LINKS.pendulum.code, "code"],
+    [LINKS.pendulum.check, "check"],
+    [LINKS.source, "source"],
+    ...OPEN_SOURCE_LINKS.flat().map(
+      ({ text, href }) => [href, text.replace(/^#/, "pr-")] as const,
+    ),
+  ].map(([href, name]) => [new URL(href).href, name] as const),
+);
+
+/**
+ * The action a link is, by where it leads: a CV file of this site (`cv-en`),
+ * the e-mail, or one of the links out the page names. Any other link is no
+ * action, and is not counted.
+ */
+export function linkAction(href: string): string | undefined {
+  const url = new URL(href);
+  if (url.protocol === "mailto:") return "email";
+  if (url.origin === ORIGIN) {
+    const languages = Object.keys(CV_FILES) as CvLanguage[];
+    const cv = languages.find(
+      (language) => CV_FILES[language] === url.pathname,
+    );
+    return cv === undefined ? undefined : `cv-${cv}`;
+  }
+  return LINK_ACTIONS.get(url.href);
+}
+
+/**
+ * The action a click is, named with where it is (`opening-cv-en`): the
+ * header, or the section that holds it, the card counting as the
+ * Opening's. It is a counted link, a language link, Pendulum's play
+ * control or the e-mail's copy control. The picture of Balcão, which leads
+ * to the demo, is told from the demo's button.
+ */
+function clickAction(
+  target: EventTarget | null,
+  language: Language,
+): string | undefined {
+  if (!(target instanceof Element)) return undefined;
+  const control = target.closest("a[href], button");
+  if (control === null) return undefined;
+  // the card beside the Opening holds its actions, outside its section
+  const section = (
+    control.closest("section[id]") ??
+    control.closest(".first")?.querySelector("section[id]")
+  )?.id;
+  const place =
+    control.closest("header") === null
+      ? SECTIONS.find((each) => FRAGMENTS[each][language] === section)
+      : "header";
+  if (place === undefined) return undefined;
+  let action: string | undefined;
+  if (control instanceof HTMLButtonElement) {
+    if (control.classList.contains("play")) action = "play";
+    else if (control.classList.contains("copy")) action = "email-copy";
+  } else if (control instanceof HTMLAnchorElement) {
+    const language =
+      control.closest("nav.languages") === null
+        ? undefined
+        : languageOf(control.hreflang);
+    action =
+      language === undefined
+        ? linkAction(control.href)
+        : `language-${language}`;
+    if (action === "demo" && control.querySelector("img") !== null) {
+      action = "demo-picture";
+    }
+  }
+  return action === undefined ? undefined : `${place}-${action}`;
+}
+
 /** Runs once the page has loaded and is shown: not while it is prerendered or in a tab never opened. */
 function whenUsable(document: Document, run: () => void): void {
   const whenShown = () => {
@@ -101,15 +225,64 @@ function whenUsable(document: Document, run: () => void): void {
   else window.addEventListener("load", whenShown, { once: true });
 }
 
+/** Five letters that mean nothing, so that no cache answers in the counter's place. */
+function random(): string {
+  return Math.random().toString(36).slice(2, 7);
+}
+
+/**
+ * Sends one count. Its answer is not read; it goes without cookies, and is
+ * kept alive when the page is left, as a link out leaves it. A request that
+ * fails or is blocked changes nothing.
+ */
+function send(address: string): void {
+  fetch(address, {
+    mode: "no-cors",
+    credentials: "omit",
+    cache: "no-store",
+    keepalive: true,
+  }).catch(() => undefined);
+}
+
+/** Calls `seen` with each section the first time its heading comes into the upper four fifths of the viewport. */
+function watchSections(
+  document: Document,
+  language: Language,
+  seen: (section: string) => void,
+): void {
+  if (!("IntersectionObserver" in window)) return;
+  const headings = new Map<Element, string>();
+  for (const section of SECTIONS) {
+    const heading = document.querySelector(
+      `section#${CSS.escape(FRAGMENTS[section][language])} :is(h1, h2)`,
+    );
+    if (heading !== null) headings.set(heading, section);
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        const section = headings.get(entry.target);
+        if (section !== undefined) seen(section);
+      }
+    },
+    { rootMargin: "0px 0px -20% 0px" },
+  );
+  for (const heading of headings.keys()) observer.observe(heading);
+}
+
 /**
  * The visit counter (FR-23, S-7). A link the author spreads carries its
  * source as `?ref=<tag>`; the tag is taken out of the address shown at
  * once, counted or not. At the site's own address, unless the browser
- * sends Global Privacy Control or Do Not Track, one request goes to the
- * counter once the page has loaded and is shown, with the path, the
- * referrer, the tag and the screen's width; without cookies, and nothing
- * is stored. Its answer is not read, and a request that fails or is
- * blocked changes nothing on the page.
+ * sends Global Privacy Control or Do Not Track: once the page has loaded
+ * and is shown, one request counts the visit, with the path, the referrer,
+ * the tag and the screen's width; then one counts the section the address
+ * named, if it named one; and one counts each section the first time its
+ * heading comes into view. Each action, the first time it is used, is
+ * counted by one request too. An event carries its name alone; each name
+ * is sent once in a page's life. Nothing is stored.
  */
 export function countVisit(document: Document): void {
   const { source, shown } = takeSource(window.location.href);
@@ -118,21 +291,43 @@ export function countVisit(document: Document): void {
     window.history.replaceState(window.history.state, "", shown);
   }
   if (!counts(window.location.origin) || declined(navigator)) return;
+  const language = languageOf(document.documentElement.lang);
+  const arrival =
+    language === undefined ? undefined : sectionNamed(hash, language);
+  const sent = new Set<string>();
+  const event = (kind: EventKind, what: string) => {
+    if (language === undefined) return;
+    const name = eventName(language, kind, what);
+    if (sent.has(name)) return;
+    sent.add(name);
+    send(eventAddress(name, navigator.webdriver, random()));
+  };
+  const onUse = (use: MouseEvent) => {
+    if (language === undefined) return;
+    if (use.type === "auxclick" && use.button !== 1) return;
+    const action = clickAction(use.target, language);
+    if (action !== undefined) event("click", action);
+  };
+  document.addEventListener("click", onUse, { capture: true });
+  document.addEventListener("auxclick", onUse, { capture: true });
   whenUsable(document, () => {
-    const address = countAddress(
-      {
-        path: window.location.pathname,
-        referrer: document.referrer,
-        ...(source === undefined ? {} : { source }),
-        width: window.screen.width,
-        bot: navigator.webdriver,
-      },
-      Math.random().toString(36).slice(2, 7),
+    send(
+      countAddress(
+        {
+          path: window.location.pathname,
+          referrer: document.referrer,
+          ...(source === undefined ? {} : { source }),
+          width: window.screen.width,
+          bot: navigator.webdriver,
+        },
+        random(),
+      ),
     );
-    fetch(address, {
-      mode: "no-cors",
-      credentials: "omit",
-      cache: "no-store",
-    }).catch(() => undefined);
+    if (arrival !== undefined) event("arrival", arrival);
+    if (language !== undefined) {
+      watchSections(document, language, (section) => {
+        event("seen", section);
+      });
+    }
   });
 }

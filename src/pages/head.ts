@@ -55,9 +55,9 @@ export function headStart(policy: string = POLICY): string {
  * image), connections to the site's own origin and the counter's alone,
  * and frames from Pendulum's origin alone, for the live piece the facade
  * puts in the still's place when the reader asks (FR-15). The counter's is
- * for the one call that counts a visit (FR-23); the site's own makes no
- * call of the page's, and lets a tool that reads `robots.txt` from the page,
- * as Lighthouse does, read it (decision 47).
+ * for the calls that count a visit and its events (FR-23); the site's own
+ * makes no call of the page's, and lets a tool that reads `robots.txt` from
+ * the page, as Lighthouse does, read it (decision 47).
  */
 export const PAGE_POLICY = [
   "default-src 'none'",

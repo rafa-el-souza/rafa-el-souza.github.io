@@ -15,8 +15,7 @@ import { playRecording } from "./recording.ts";
  * changes where a link leads, and Pendulum's recording is a video of this
  * site's own. None renders content or stores anything; the facade frames
  * Pendulum's site only when the reader asks (FR-15), and the counter makes
- * the one call to another origin, at the site's own address alone
- * (FR-23).
+ * the calls to another origin, at the site's own address alone (FR-23).
  */
 const MODULES: readonly ((document: Document) => void)[] = [
   watchHeader,

@@ -794,6 +794,35 @@ valid. The site's own origin serves public static files alone, and only
 the site's own script runs (`script-src 'self'`, no inline script), so
 allowing it lets nothing out that is not already public.
 
+## 48. The counter also counts the sections seen and the actions used
+
+*2026-12-04.* Besides the visit (decision 45), the page counts, as
+GoatCounter's events: the section the address names on arrival; each
+section the first time its heading comes into view; and each action the
+first time it is used, named with its place and the page's language
+(`en/click/opening-cv-en`). The actions are the CV links, the e-mail and
+its copy control, the profiles, each project's links, Pendulum's play
+control, the language links, the open-source links and this site's code.
+An event carries its name alone, and each name is sent once in a page's
+life, so a visit sends at most one request per section and per action. The
+request of a click on a link out is kept alive, so that it is counted
+though the page is left. The author chose these three over the visit
+alone, and over sending also the screen's height and density, the page's
+title, or the theme and reduced motion. This extends decision 45, whose
+count of the visit stands.
+
+**Why.** The page is made for a job search (decision 7). A CV is a file of
+this site, and no counter sees it downloaded: a click on its link is the
+only sign that it was opened. The sections seen say whether readers go
+past the Opening; the arrival says which links to a section are used. The
+counter's script grows from 1,387 to 4,126 bytes, 1,504 compressed with
+gzip; all the JavaScript is 3,657 bytes compressed, of NFR-01's 30,000.
+GoatCounter's terms, read on 2026-12-04, offer the hosted service free
+for "reasonable public usage", a personal website among it. What is not
+counted: a request an ad blocker refuses (GoatCounter's documentation
+estimates that a third of pageviews are lost so), and a CV opened from a
+long press's menu, which fires no click.
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.

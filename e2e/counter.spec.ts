@@ -1,4 +1,4 @@
-import type { BrowserContext } from "@playwright/test";
+import type { BrowserContext, Page } from "@playwright/test";
 
 import {
   COUNTER,
@@ -7,7 +7,14 @@ import {
   PREVIEW_PATH,
   type Language,
 } from "../src/content/site.ts";
-import { expect, sectionOf, settled, test } from "./designed.ts";
+import {
+  expect,
+  scrollTo,
+  sectionOf,
+  settled,
+  test,
+  toTheStill,
+} from "./designed.ts";
 
 // The visit counter (docs/design.md FR-23, S-7). It counts at the site's own
 // address alone, so these tests load the build under that address: every
@@ -17,6 +24,30 @@ import { expect, sectionOf, settled, test } from "./designed.ts";
 
 /** The counter's host. */
 const COUNTER_HOST = new URL(COUNTER).host;
+
+/** The counts that are visits. */
+function visits(counted: readonly URL[]): URL[] {
+  return counted.filter((count) => !count.searchParams.has("e"));
+}
+
+/** The names of the counts that are events, in the order they were sent. */
+function events(counted: readonly URL[]): string[] {
+  return counted
+    .filter((count) => count.searchParams.get("e") === "true")
+    .map((count) => count.searchParams.get("p") ?? "");
+}
+
+/** Scrolls the page to its end and back to its top, a step at a time. */
+async function readDownAndUp(page: Page): Promise<void> {
+  const end = await page.evaluate(
+    () => document.documentElement.scrollHeight - window.innerHeight,
+  );
+  for (let top = 0; top <= end + 300; top += 300) {
+    await scrollTo(page, Math.min(top, end));
+  }
+  await scrollTo(page, 0);
+  await settled(page);
+}
 
 /** The designed page of a language at the site's own address, with what follows its path. */
 function atTheSite(language: Language, rest = ""): string {
@@ -58,7 +89,7 @@ async function serveTheSite(
   return counted;
 }
 
-test("FR-23 at the site's address, /en/?ref=cv#balcao counts one visit with the source cv, and the address shows /en/#balcao", async ({
+test("FR-23 at the site's address, /en/?ref=cv#balcao counts one visit with the source cv, the arrival at Balcão and Balcão seen, and the address shows /en/#balcao", async ({
   page,
   context,
   baseURL,
@@ -68,17 +99,82 @@ test("FR-23 at the site's address, /en/?ref=cv#balcao counts one visit with the 
   const hosts = new Set<string>();
   page.on("request", (request) => hosts.add(new URL(request.url()).host));
   await page.goto(atTheSite("en", "?ref=cv#balcao"));
-  await expect.poll(() => counted.length).toBe(1);
-  const [count] = counted;
-  expect(count?.searchParams.get("p")).toBe(`${PREVIEW_PATH}en/`);
-  expect(count?.searchParams.get("q")).toBe("?ref=cv");
+  await expect.poll(() => visits(counted).length).toBe(1);
+  const [visit] = visits(counted);
+  expect(visit?.searchParams.get("p")).toBe(`${PREVIEW_PATH}en/`);
+  expect(visit?.searchParams.get("q")).toBe("?ref=cv");
   expect(page.url()).toBe(atTheSite("en", "#balcao"));
   await expect(sectionOf(page, "en", "balcao")).toBeInViewport();
+  await expect
+    .poll(() => events(counted))
+    .toEqual(expect.arrayContaining(["en/arrival/balcao", "en/seen/balcao"]));
   await settled(page);
-  expect(counted).toHaveLength(1);
+  expect(visits(counted)).toHaveLength(1);
   expect([...hosts].sort()).toEqual([new URL(ORIGIN).host, COUNTER_HOST]);
   expect(away).toEqual([]);
   expect(await context.cookies()).toEqual([]);
+});
+
+test("FR-23 each section is counted the first time its heading comes into view, and not again", async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  const counted = await serveTheSite(context, baseURL, "answers");
+  await page.goto(atTheSite("pt"));
+  await settled(page);
+  await readDownAndUp(page);
+  await readDownAndUp(page);
+  await expect
+    .poll(() => events(counted).sort())
+    .toEqual(
+      ["balcao", "contact", "opening", "path", "pendulum"].map(
+        (section) => `pt/seen/${section}`,
+      ),
+    );
+  expect(visits(counted)).toHaveLength(1);
+});
+
+test("FR-23 each action is counted the first time it is used, named by its place and the page's language", async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  const counted = await serveTheSite(context, baseURL, "answers");
+  await page.goto(atTheSite("en"));
+  await settled(page);
+  await toTheStill(page);
+  for (let time = 0; time < 2; time++) {
+    await page.locator("button.play").click();
+    await expect(page.locator("figure.facade iframe")).toBeVisible();
+    await page.locator("button.close").click();
+  }
+  const copy = page.locator("button.copy");
+  await copy.click();
+  await copy.click();
+  await expect
+    .poll(() => events(counted).filter((name) => name.includes("/click/")))
+    .toEqual(["en/click/pendulum-play", "en/click/contact-email-copy"]);
+  await settled(page);
+  expect(
+    events(counted).filter((name) => name.includes("/click/")),
+  ).toHaveLength(2);
+});
+
+test("FR-23 following a link out of the page still counts its click", async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  const counted = await serveTheSite(context, baseURL, "answers");
+  await page.goto(atTheSite("es"));
+  await settled(page);
+  // the card beside the Opening, which holds its actions
+  await page
+    .locator(".summary")
+    .getByRole("link", { name: "GitHub" })
+    .click({ noWaitAfter: true });
+  await expect.poll(() => events(counted)).toContain("es/click/opening-github");
 });
 
 const REFUSALS = {
@@ -108,6 +204,8 @@ for (const [signal, sendIt] of Object.entries(REFUSALS)) {
     await page.goto(atTheSite("pt", "?ref=li#contato"));
     await settled(page);
     expect(page.url()).toBe(atTheSite("pt", "#contato"));
+    await page.locator("button.copy").click();
+    await readDownAndUp(page);
     expect(counted).toEqual([]);
     expect([...hosts]).toEqual([new URL(ORIGIN).host]);
     expect(away).toEqual([]);
@@ -123,7 +221,7 @@ test("FR-23 with the counter's host unreachable, the page throws no error and it
   const thrown: string[] = [];
   page.on("pageerror", (error) => thrown.push(error.message));
   await page.goto(atTheSite("es", "?ref=gh#balcao"));
-  await expect.poll(() => counted.length).toBe(1);
+  await expect.poll(() => visits(counted).length).toBe(1);
   await settled(page);
   expect(page.url()).toBe(atTheSite("es", "#balcao"));
   // the other modules ran: the copy control is shown, and the language links carry the section

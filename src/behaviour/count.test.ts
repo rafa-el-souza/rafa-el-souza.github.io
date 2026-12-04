@@ -1,7 +1,23 @@
 import { expect, test } from "vitest";
 
-import { COUNTER, ORIGIN } from "../content/site.ts";
-import { countAddress, counts, declined, takeSource } from "./count.ts";
+import {
+  ADDRESSES,
+  COUNTER,
+  CV_FILES,
+  EMAIL,
+  LINKS,
+  OPEN_SOURCE_LINKS,
+  ORIGIN,
+} from "../content/site.ts";
+import {
+  countAddress,
+  counts,
+  declined,
+  eventAddress,
+  eventName,
+  linkAction,
+  takeSource,
+} from "./count.ts";
 
 test("FR-23 the source tag is read from the address and taken out of it, the fragment and any other query kept", () => {
   expect(takeSource(`${ORIGIN}/en/?ref=cv#balcao`)).toEqual({
@@ -76,4 +92,52 @@ test("FR-23 only the site's own address counts: not the build on a machine, a co
   expect(counts("https://rafa-el-souza.github.io")).toBe(false);
   expect(counts("http://127.0.0.1:4173")).toBe(false);
   expect(counts("null")).toBe(false);
+});
+
+test("FR-23 an event is named by the page's language, its kind and what it is of", () => {
+  expect(eventName("en", "arrival", "balcao")).toBe("en/arrival/balcao");
+  expect(eventName("pt", "seen", "path")).toBe("pt/seen/path");
+  expect(eventName("es", "click", "opening-cv-en")).toBe(
+    "es/click/opening-cv-en",
+  );
+});
+
+test("FR-23 an event's count names the event alone, flagged as one", () => {
+  const sent = new URL(eventAddress("en/click/opening-cv-en", false, "x1"));
+  expect(`${sent.origin}${sent.pathname}`).toBe(COUNTER);
+  expect(Object.fromEntries(sent.searchParams)).toEqual({
+    p: "en/click/opening-cv-en",
+    e: "true",
+    rnd: "x1",
+  });
+  expect(
+    new URL(eventAddress("pt/seen/path", true, "x2")).searchParams.get("b"),
+  ).toBe("153");
+});
+
+test("FR-23 a link is counted by what it leads to: the CV in its language, the e-mail, a profile, a project's demo, code or document, this site's code, an open-source link", () => {
+  const at = `${ORIGIN}/preview/en/`;
+  const action = (href: string) => linkAction(new URL(href, at).href);
+  expect(action("../../cv/rafa-souza-cv-en.pdf")).toBe("cv-en");
+  expect(action(CV_FILES.pt)).toBe("cv-pt");
+  expect(action(`mailto:${EMAIL}`)).toBe("email");
+  expect(action(ADDRESSES.linkedin)).toBe("linkedin");
+  expect(action(ADDRESSES.github)).toBe("github");
+  expect(action(LINKS.balcao.demo)).toBe("demo");
+  expect(action(LINKS.balcao.code)).toBe("code");
+  expect(action(LINKS.balcao.design)).toBe("design");
+  expect(action(LINKS.pendulum.open)).toBe("open");
+  expect(action(LINKS.pendulum.code)).toBe("code");
+  expect(action(LINKS.pendulum.check)).toBe("check");
+  expect(action(LINKS.source)).toBe("source");
+  expect(OPEN_SOURCE_LINKS.flat().map((link) => action(link.href))).toEqual([
+    "pr-15451",
+    "sandbox-ai",
+    "vmlease",
+    "vmseed",
+  ]);
+  // a link the page does not name as an action is not counted
+  expect(action("./")).toBeUndefined();
+  expect(action("#opening")).toBeUndefined();
+  expect(action("https://example.org/")).toBeUndefined();
 });

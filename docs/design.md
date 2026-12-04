@@ -471,20 +471,33 @@ after its text, except where the text is the address.
 ### 4.6 Measuring
 
 **FR-23 Counting visits.** The site counts visits in aggregate, without
-cookies and without storing anything that identifies a visitor, through one
-call made after the page is usable. The privacy note says so and names the
-service, GoatCounter (decision 45). The call is the page's own script's,
-not the service's, and it is made at the site's own address alone: the
-build on a machine, CI's runs, a copy served elsewhere and a file opened
-from disk count nothing. Links that the author spreads carry `?ref=<tag>`
-(`cv`, `li`, `gh` and so on): the tag is counted as the source, and
-removed from the address shown whether it is counted or not. When the
-browser sends Global Privacy Control or Do Not Track, no call is made. A
-failed or blocked call changes nothing the visitor sees.
-- Given `/en/?ref=cv#balcao`, When the page has loaded, Then one count is
-  sent with the source `cv`, and the address shows `/en/#balcao`.
+cookies and without storing anything that identifies a visitor, through
+calls of the page's own script to GoatCounter (decision 45), made at the
+site's own address alone: the build on a machine, CI's runs, a copy served
+elsewhere and a file opened from disk count nothing. Once the page is
+usable, one call counts the visit. Then, as events (decision 48), one call
+counts the section the address named on arrival, if it named one; one
+counts each section the first time its heading comes into view; and one
+counts each action the first time it is used: a CV, the e-mail and its
+copy control, a profile, a project's links, Pendulum's play control, the
+language links, the open-source links and this site's code, each named
+with its place and the page's language (`en/click/opening-cv-en`). An
+event carries its name alone, and each is sent once in a page's life. The
+privacy note says so and names the service. Links that the author spreads
+carry `?ref=<tag>` (`cv`, `li`, `gh` and so on): the tag is counted as the
+visit's source, and removed from the address shown whether it is counted
+or not. When the browser sends Global Privacy Control or Do Not Track, no
+call is made. A failed or blocked call changes nothing the visitor sees.
+- Given `/en/?ref=cv#balcao`, When the page has loaded, Then one visit is
+  counted with the source `cv`, the arrival at Balcão and Balcão seen are
+  counted, and the address shows `/en/#balcao`.
+- Given the page read to its end and back again, Then each section is
+  counted as seen once.
+- Given an action used twice, Then it is counted once, named with its
+  place and the page's language; a link out is counted though the page is
+  left.
 - Given a browser with Global Privacy Control or Do Not Track on, Then no
-  request leaves the site's own origin.
+  request leaves the site's own origin, whatever is read or used.
 - Given the counter's host unreachable, Then the page throws no error and
   its script does the rest of its work. Every journey runs at the address
   of the server under test, where no call is made.
@@ -696,12 +709,21 @@ the counter.
 - **S-6 The domain.** Verified for GitHub Pages at the account, which stops
   another account from claiming it. The apex and `www` only, no wildcard
   record. HTTPS enforced.
-- **S-7 What the counter learns.** The path, the referrer, the `ref` tag
-  and the screen size; the IP address and the user agent only in passing,
-  to count one visit once, and neither is stored (decision 45 names the
-  service and its own description of this). Global Privacy Control and Do Not Track
-  are honoured. The host, GitHub Pages, keeps its own request logs under
-  GitHub's policy. The privacy note says both things.
+- **S-7 What the counter learns.** Of a visit, the path, the referrer, the
+  `ref` tag and the screen's width; of an event, its name alone: the
+  section an address named, a section seen, an action used, with its place
+  and the page's language. From the request itself GoatCounter derives the
+  browser and the system (from the user agent), the country (from the IP
+  address) and the language (from the browser's language header), and
+  stores each only as counts per day, apart from the others. It keeps the
+  site, the IP address and the user agent in memory for up to eight hours,
+  as a random identifier, to count one visit once, and stores neither
+  (decision 45 names the service; its privacy policy, read on 2026-12-04,
+  describes this). Each derived item can be switched off in the site's
+  settings; on 2026-12-04 all four are collected, and switching one off
+  changes this paragraph and the privacy note. Global Privacy Control and
+  Do Not Track are honoured. The host, GitHub Pages, keeps its own request
+  logs under GitHub's policy. The privacy note says both things.
 - **S-8 A public repository.** No private name, machine, account, path or
   working note in tracked files, commits or pull requests.
 
