@@ -253,9 +253,11 @@ rest), each step in 300 ms at most, the steps at most 70 ms apart.
    motion is asked for (FR-10). It is CSS alone, so it cannot tell a
    reload that the browser restores to a place further down, or a fragment
    that names no section: there it plays, out of view or at the top. This holds from the first frame the browser
-   draws; before that frame a browser may not yet have matched the fragment
-   to its section, so a test looks at what is drawn, not at the document's
-   first state.
+   draws at the address; before that frame a browser may not yet have
+   matched the fragment to its section, so a test looks at what is drawn
+   once it has, not at the document's first state. WebKit draws its first
+   frames at the page's top and matches the fragment after the load: the
+   entrance starts there and is cut short when it matches (decision 43).
 6. It fits NFR-02's budget for Largest Contentful Paint, which is measured
    with the entrance playing.
 - Given a load of `/`, When 500 ms have passed since the first paint, Then

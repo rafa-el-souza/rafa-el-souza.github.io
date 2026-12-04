@@ -660,6 +660,29 @@ back short of where it was left (1230 and 1301 px of 1335, then 0), as a
 page restored before its stylesheet applies would be. Nothing visible
 changes: the first frame already waited for the stylesheet.
 
+## 43. In WebKit, the entrance's tests count from the matched address
+
+*2026-12-03.* On a load at a section's address, WebKit draws its first
+frames at the page's top and matches the fragment to its section only
+after the load; the entrance, which `:target` turns off (FR-09), starts in
+those frames and is cut short when the fragment matches. The browser tests
+of FR-04 and FR-09 count the animations that start, and the frames drawn,
+once the fragment is matched, as FR-09's fifth point now says. Chromium and
+Firefox match it before their first frame, so their tests lose nothing. The
+page does not change; Safari itself is seen at hardening. The author chose
+this over a small script of the site's own in the head, run before the
+first frame, that would turn the entrance off from it.
+
+**Why.** Nothing in the page as it is can act in those frames: its
+stylesheet cannot see the fragment before WebKit matches it, and its one
+script runs after the stylesheet (decision 42). A blocking script would add
+a request before the first paint and a second script to §6.5, to change a
+frame or two of a page that then jumps to its section. Traced in WebKit
+27.2 (Playwright 1.65.0) on Ubuntu 24.04: the first frame at about 120 ms
+with the page at its top and no `:target`, the fragment matched about
+45 ms later. With the rule that turns the entrance off removed, both tests
+still fail, in Chromium and in WebKit.
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.

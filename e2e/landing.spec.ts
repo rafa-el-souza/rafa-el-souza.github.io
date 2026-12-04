@@ -20,6 +20,7 @@ import {
   sectionAddress,
   sectionOf,
   settled,
+  shownAnimationsAtAddress,
   shownAnimationsSince,
   stayHere,
   test,
@@ -95,7 +96,8 @@ test.describe("FR-04 an address for each section", () => {
     const box = await heading.boundingBox();
     expect(box?.y).toBeGreaterThanOrEqual(0);
     expect(box?.y).toBeLessThan(60);
-    expect(await shownAnimationsSince(page)).toEqual([]);
+    // once the address is matched: WebKit draws the page's top first (decision 43)
+    expect(await shownAnimationsAtAddress(page)).toEqual([]);
   });
 
   test("FR-04 a fragment that names no section opens the page at its top", async ({
@@ -887,13 +889,16 @@ test.describe("FR-09 the entrance", () => {
     page,
   }) => {
     await recordMotion(page);
-    // the Opening's opacity just before each of the first frames, with the frame's time
+    // the Opening's opacity just before each of the first frames, with the
+    // frame's time and whether the address was matched to its section yet
     await page.addInitScript(() => {
-      const frames: { at: number; opacities: number[] }[] = [];
+      const frames: { at: number; matched: boolean; opacities: number[] }[] =
+        [];
       Object.assign(window, { frames });
       const sample = (at: number) => {
         frames.push({
           at,
+          matched: document.querySelector(":target") !== null,
           opacities: [...document.querySelectorAll(".enter")].map((element) =>
             Number(getComputedStyle(element).opacity),
           ),
@@ -905,12 +910,13 @@ test.describe("FR-09 the entrance", () => {
     await page.goto(sectionAddress("pt", "balcao"));
     await settled(page);
     await page.waitForTimeout(600);
-    // the entrance is applied there with no length, so it is over before it shows
-    expect(await shownAnimationsSince(page)).toEqual([]);
+    // the entrance is applied there with no length, so it is over before it
+    // shows, from the first frame drawn at the address (decision 43)
+    expect(await shownAnimationsAtAddress(page)).toEqual([]);
     const { frames, painted } = await page.evaluate(() => ({
       frames: (
         window as unknown as {
-          frames: { at: number; opacities: number[] }[];
+          frames: { at: number; matched: boolean; opacities: number[] }[];
         }
       ).frames,
       painted:
@@ -920,8 +926,13 @@ test.describe("FR-09 the entrance", () => {
     }));
     // a frame laid out before the first paint is not shown: Chromium holds
     // a new page back until it has something to show, and sets the address's
-    // target meanwhile; where an engine gives no paint time, every frame counts
-    const shown = frames.filter(({ at }) => at >= painted - 17);
+    // target meanwhile; where an engine gives no paint time, every frame
+    // counts. WebKit draws its first frames at the page's top, before it
+    // matches the address, and the entrance starts there (decision 43): the
+    // frames that count are those drawn at the address
+    const shown = frames.filter(
+      ({ at, matched }) => matched && at >= painted - 17,
+    );
     expect(shown.length).toBeGreaterThan(5);
     for (const { opacities } of shown) expect(opacities).toEqual([1, 1, 1]);
   });

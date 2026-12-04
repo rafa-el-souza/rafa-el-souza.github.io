@@ -249,6 +249,8 @@ export async function recordMotion(page: Page): Promise<void> {
       target: string;
       property: string;
       at: number;
+      // whether the address's fragment was matched to its section yet
+      matched: boolean;
       duration: number;
       delay: number;
     }[] = [];
@@ -315,6 +317,7 @@ export async function recordMotion(page: Page): Promise<void> {
           target: describe(event.target),
           property: event.animationName,
           at: performance.now(),
+          matched: document.querySelector(":target") !== null,
           ...timing(event.target, "animation", event.animationName),
         });
       },
@@ -328,6 +331,7 @@ export async function recordMotion(page: Page): Promise<void> {
           target: describe(event.target),
           property: event.propertyName,
           at: performance.now(),
+          matched: document.querySelector(":target") !== null,
           ...timing(event.target, "transition", event.propertyName),
         });
       },
@@ -400,6 +404,40 @@ export async function shownAnimationsSince(
         each.kind === "animation" && (each.duration > 0 || each.delay > 0),
     )
     .map(({ target, property }) => ({ target, property }));
+}
+
+/**
+ * The animations that showed something and started once the address's
+ * fragment was matched to its section (`:target`). Chromium and Firefox
+ * match it before their first frame; WebKit draws its first frames at the
+ * page's top and matches it after the load, and the entrance starts in
+ * those frames (decision 43).
+ */
+export async function shownAnimationsAtAddress(
+  page: Page,
+): Promise<{ target: string; property: string }[]> {
+  await page.waitForFunction(() => document.querySelector(":target") !== null);
+  return page.evaluate(() =>
+    (
+      window as unknown as {
+        motion: {
+          kind: string;
+          target: string;
+          property: string;
+          matched: boolean;
+          duration: number;
+          delay: number;
+        }[];
+      }
+    ).motion
+      .filter(
+        (each) =>
+          each.kind === "animation" &&
+          each.matched &&
+          (each.duration > 0 || each.delay > 0),
+      )
+      .map(({ target, property }) => ({ target, property })),
+  );
 }
 
 /** Whether the page will play Pendulum's recording: neither less motion nor saving data is asked for. */
