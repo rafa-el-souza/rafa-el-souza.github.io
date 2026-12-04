@@ -823,6 +823,56 @@ counted: a request an ad blocker refuses (GoatCounter's documentation
 estimates that a third of pageviews are lost so), and a CV opened from a
 long press's menu, which fires no click.
 
+## 49. The budgets, as measured at hardening
+
+*2026-12-04.* What NFR-01, NFR-02 and NFR-04 measured at hardening, on
+this branch's build and on the preview published from `main`.
+
+**NFR-01**, this branch's build, compressed with gzip; the unit test over
+the build holds. The designed page's HTML: 5,122 bytes in Portuguese,
+4,908 in English, 5,119 in Spanish, of 20,000. All CSS: 4,220 of 30,000.
+All JavaScript, the counter's included: 3,657 of 30,000. The three fonts:
+73,848 of 120,000. The first view: 85,566, 85,352 and 85,563 of 200,000.
+Everything a language loads but Pendulum's recording: 359,249, 359,035
+and 359,246 of 600,000. The larger recording, as served: 851,636 of
+900,000.
+
+**NFR-02**, Lighthouse 13.7.0, mobile emulation with simulated
+throttling, run from a container on a machine of two cores, on the
+published preview (before decisions 45 to 48), three runs per language:
+Performance from 74 to 100, medians 95, 99 and 100 (pt, en, es);
+Accessibility and Best Practices 100 in all nine; SEO 54 in Portuguese and
+61 in English and Spanish. Largest Contentful Paint from 0.92 to 1.18 s,
+of 1.8. Cumulative Layout Shift up to 0.0442, on the English page, of
+0.02: decision 46. Total Blocking Time, medians 52, 105 and 61 ms, of 50,
+from 28 to 1,077 ms.
+
+SEO's three findings: the preview's `noindex`, which goes at launch (§8);
+the Portuguese page's canonical address, the domain's root, which
+Lighthouse reads as a page pointing to the home page, and which is the
+page's own address at launch; and `robots.txt` read through the page's
+policy, decision 47.
+
+Total Blocking Time follows the machine's load more than the page. This
+branch's build served on the same machine, five runs per language: medians
+54, 65 and 57 ms, from 18 to 317, for the same page; between two runs its
+main thread's time went from 1.1 s to 2.4 s, with the machine's load
+average between 2.3 and 4 on its two cores. The long tasks are the
+document's style, layout and paint, on 165 elements; the page's script
+takes from 72 to 139 ms of the load under the fourfold slowdown. It is
+measured again at launch, on a machine at rest.
+
+**NFR-04**, beyond CI's axe run, keyboard walk and contrast test. By a
+session, on this branch's build in Chromium, Firefox and WebKit: at 200 %
+and 400 % zoom of a window of 1280 × 720 (640 and 320 CSS pixels wide),
+in the three languages, and in both themes in Chromium, no horizontal
+scroll and no element outside the viewport; with reduced motion asked
+for, no animation or transition starts and the recording does not play,
+its play control shown; the English page's accessibility tree, read in
+Chromium, has one first-level heading, the four sections after the
+Opening as named regions, heading levels without a gap, and a name for
+every link, button and image. The screen reader's pass is by hand.
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.
