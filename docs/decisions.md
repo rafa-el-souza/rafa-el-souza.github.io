@@ -735,6 +735,44 @@ and CI's runs are not counted as visits; the browser tests load the build
 under the site's address, with every request answered on the machine, to
 check the call itself.
 
+## 46. Until Fira Sans arrives, a fallback with its measures
+
+*2026-12-04.* After Fira Sans, the page's type names fallback faces made
+of fonts the system has: Arial, or Liberation Sans, which has Arial's
+measures, then Roboto. Each is scaled by `size-adjust` so that the page's
+own text in the three languages takes the width it takes in Fira Sans, and
+given Fira Sans's ascent and descent and no line gap, so that the swap to
+Fira Sans moves the page as little as one width for all its text can.
+Fira Sans's 600 and 800 are measured against the bold. This is the
+fallback decision 44 left to hardening. The fonts are not preloaded; that
+alternative was measured and is kept on record below.
+
+**Why.** On the published preview, Lighthouse 13.7.0 with mobile
+emulation measured a Cumulative Layout Shift of up to 0.044 on the English
+page, over NFR-02's 0.02, and its audit named the web font's arrival as
+the cause. Fira Sans has 1000 units to the em, an ascent of 935, a
+descent of 265 and no line gap. Its width over Arial's, read from the font
+files over the visible text of the three pages, is 100.78 % at 400, and
+94.67 % and 94.80 % at 600 and 800 against Arial Bold; over Roboto's,
+101.69 %, 100.41 % and 100.54 %. Measured on the wrapping text alone, as
+Firefox and WebKit shape it, the ratio at 400 is 100.6 %.
+
+The layout shift of a first visit in Chromium, throttled as Lighthouse's
+mobile run is (150 ms of round trip, 1.6 Mbit/s, the processor four times
+slower), at 412 × 823, the median of three loads, each language in the
+order pt, en, es: before, 0.0463, 0.0431, 0.0204; with the fallback,
+0.0029, 0.0007, 0.0192. The first paint stayed at about 0.7 s. With the
+three fonts preloaded as well, the shift was 0 in each language, and the
+first paint came about 0.23 s later, at about 0.93 s, the time the fonts
+take to arrive.
+
+What it does not do. One width for all the text cannot match each
+paragraph: a paragraph is up to 5 % wider or narrower in Fira Sans than in
+the fallback, so at 360 px one can still gain or lose a line. Firefox does
+not set text in a `local()` face while the web font is loading; it uses the
+system's font, so it gains nothing. WebKit on Linux does not find the bold
+by its full name; Safari on Apple's systems is seen by hand.
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.
