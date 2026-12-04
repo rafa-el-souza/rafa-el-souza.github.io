@@ -209,6 +209,13 @@ describe.each(LANGUAGES)("the designed page in %s", (language) => {
     );
   });
 
+  test("FR-13 FR-04 the stylesheet comes before the script, so that every engine runs the script on the styled page (decision 42)", () => {
+    const stylesheet = html.search(/<link rel="stylesheet"/);
+    const script = html.search(/<script type="module"/);
+    expect(stylesheet).toBeGreaterThan(-1);
+    expect(script).toBeGreaterThan(stylesheet);
+  });
+
   test("FR-07 FR-15 the HTML names neither Pendulum's recording nor its poster: without a script neither is asked for, and the still is the recording's last frame", () => {
     expect(html).not.toMatch(/<video|<source|\.mp4/);
     expect(html).not.toContain("pendulum-start-first");

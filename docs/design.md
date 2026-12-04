@@ -592,7 +592,8 @@ return HTML) and the content files: `/index.html`, `/en/index.html`,
 `/es/index.html` and `/404.html`. Each page carries the full text of its
 five sections. One stylesheet serves the designed page in its three
 languages and the 404 page; one deferred script bundle serves the designed
-page alone; there is no inline script. Links between pages and to assets are
+page alone, linked after the stylesheet (decision 42); there is no inline
+script. Links between pages and to assets are
 relative, so the same build works at the root and under the preview path;
 the canonical, alternate and preview-image addresses are absolute and
 always name the final addresses. `/404.html` is the exception: the host

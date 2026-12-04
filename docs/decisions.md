@@ -640,6 +640,26 @@ November in decision 38.
 
 **Why.** A figure shown with a date is read on that date.
 
+## 42. The stylesheet comes before the script
+
+*2026-12-03.* In the designed page's head, the stylesheet's link comes
+before the module script. The build wrote them the other way round, as
+Vite writes every page it bundles; a hook of the build now moves the
+stylesheet first (`vite.config.ts`). The sober page and the 404 page have
+no script and do not change.
+
+**Why.** WebKit runs a module script that comes before a stylesheet, and
+fires `DOMContentLoaded`, before the stylesheet applies; Chromium and
+Firefox wait for the head's stylesheets before they run a deferred script.
+Traced in WebKit 27.2 (Playwright 1.65.0) on Ubuntu 24.04, the system of
+CI's runner: `DOMContentLoaded` came before the stylesheet applied, and
+after it with the link first. In CI, WebKit failed FR-13's test of the
+first frame, which reads the ground at `DOMContentLoaded`, and the two
+tests of the scroll that Back restores (J2, FR-04), where the position came
+back short of where it was left (1230 and 1301 px of 1335, then 0), as a
+page restored before its stylesheet applies would be. Nothing visible
+changes: the first frame already waited for the stylesheet.
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.

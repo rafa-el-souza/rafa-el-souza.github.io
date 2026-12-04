@@ -28,6 +28,32 @@ function isFile(path: string): boolean {
 }
 
 /**
+ * A page with the stylesheets of its head moved before its module script.
+ * The build writes the bundled script first and its stylesheet after it;
+ * WebKit then runs the script, and the document is ready, before the
+ * stylesheet applies, where Chromium and Firefox wait for it. With the
+ * stylesheet first, every engine runs the script on the styled page
+ * (decision 42). A page without a module script is left as it is.
+ */
+function stylesheetsFirst(html: string): string {
+  const end = html.indexOf("</head>");
+  const script = /\n\s*<script type="module"[^>]*><\/script>/.exec(
+    html.slice(0, end),
+  );
+  if (end < 0 || script === null) return html;
+  const after = html.slice(script.index + script[0].length, end);
+  const links = after.match(/\n\s*<link rel="stylesheet"[^>]*>/g) ?? [];
+  const rest = links.reduce((text, link) => text.replace(link, ""), after);
+  return (
+    html.slice(0, script.index) +
+    links.join("") +
+    script[0] +
+    rest +
+    html.slice(end)
+  );
+}
+
+/**
  * The pages, made from templates (docs/design.md §6.2). Each is an HTML
  * entry of the build that exists only as the string its template returns,
  * and Vite treats it as it treats any HTML file: its stylesheet is bundled
@@ -54,6 +80,8 @@ function pages(): Plugin {
     }),
     resolveId: (id) => (entries.has(id) ? id : null),
     load: (id) => entries.get(id)?.() ?? null,
+    // after Vite has written the bundled script and stylesheet into the head
+    transformIndexHtml: { order: "post", handler: stylesheetsFirst },
     generateBundle() {
       this.emitFile({
         type: "asset",
