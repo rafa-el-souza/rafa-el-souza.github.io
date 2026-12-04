@@ -774,6 +774,26 @@ not set text in a `local()` face while the web font is loading; it uses the
 system's font, so it gains nothing. WebKit on Linux does not find the bold
 by its full name; Safari on Apple's systems is seen by hand.
 
+## 47. The designed page may connect to its own origin
+
+*2026-12-04.* The designed page's policy allows connections to the site's
+own origin as well as the counter's: `connect-src 'self'
+https://rafasouza.goatcounter.com`. The page makes no call to its own
+origin. The sober page and the page of an unknown address keep their
+policies; at launch the designed page takes the root (§8). The author chose
+this over keeping the policy and checking Lighthouse's `robots.txt` audit
+by hand.
+
+**Why.** Lighthouse reads `robots.txt` from inside the page, under the
+page's policy. Lighthouse 13.7.0, on 2026-12-04, found the published sober
+page's `robots.txt` invalid ("Fetch of robots.txt failed: ... CSP
+violation") and gave it an SEO score of 92, every other SEO audit passing;
+the designed page's policy refused the same fetch. NFR-02 asks for 100. A
+crawler reads the file from the host, not from the page, and the file is
+valid. The site's own origin serves public static files alone, and only
+the site's own script runs (`script-src 'self'`, no inline script), so
+allowing it lets nothing out that is not already public.
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.

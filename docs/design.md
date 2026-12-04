@@ -678,8 +678,9 @@ the counter.
   the same rule. There is no portrait (decision 21).
 - **S-3 Content Security Policy, by meta tag,** because the host sends no
   headers of ours: `default-src 'none'`; scripts, styles, images and fonts
-  and video from this origin; `connect-src` the counter's origin and
-  nothing else;
+  and video from this origin; `connect-src` this origin and the counter's,
+  and nothing else (the page makes no call to this origin; a tool that
+  reads `robots.txt` from the page, as Lighthouse does, can, decision 47);
   `frame-src` Pendulum's origin and nothing else; `base-uri 'none'`;
   `form-action 'none'`. No inline script, no inline style attribute and no
   `eval`. Its limit, said plainly: a meta policy cannot set
