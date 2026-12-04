@@ -12,6 +12,9 @@ const CHROMIUM_ONLY = "accessibility.spec.ts";
 
 export default defineConfig({
   testDir: "e2e",
+  // diagnostic branch only: Back from the demo, three times in each engine
+  testMatch: "back-diag.spec.ts",
+  repeatEach: 3,
   forbidOnly: Boolean(process.env.CI),
   // One test at a time on every machine (decision 36). Left to Playwright,
   // the number of workers is half the cores: one on a two-core machine, two
