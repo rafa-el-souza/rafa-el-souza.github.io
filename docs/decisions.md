@@ -744,8 +744,9 @@ own text in the three languages takes the width it takes in Fira Sans, and
 given Fira Sans's ascent and descent and no line gap, so that the swap to
 Fira Sans moves the page as little as one width for all its text can.
 Fira Sans's 600 and 800 are measured against the bold. This is the
-fallback decision 44 left to hardening. The fonts are not preloaded; that
-alternative was measured and is kept on record below.
+fallback decision 44 left to hardening. The fonts are not preloaded: the
+author chose the fallback alone over the fallback with the three fonts
+preloaded, measured below.
 
 **Why.** On the published preview, Lighthouse 13.7.0 with mobile
 emulation measured a Cumulative Layout Shift of up to 0.044 on the English
