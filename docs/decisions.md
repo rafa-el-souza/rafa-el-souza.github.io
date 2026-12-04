@@ -873,6 +873,26 @@ Chromium, has one first-level heading, the four sections after the
 Opening as named regions, heading levels without a gap, and a name for
 every link, button and image. The screen reader's pass is by hand.
 
+## 50. The privacy note says what is counted
+
+*2026-12-04.* The privacy note, in the three languages, says that the
+site uses no cookies and stores nothing in the browser; that GoatCounter
+counts the visits, and what of them: the page, the section a link opened,
+the sections seen, the links and buttons used, the address the reader came
+from, the tag of a link the author shared and the screen's width; what
+GoatCounter works out from the request and keeps, and for how long; and
+that Global Privacy Control or Do Not Track turns the count off. Its two
+sentences on GitHub Pages and on Pendulum stand. This replaces the note's
+opening of decision 38, "Sem cookies." The author approved the words in
+the three languages, choosing the shorter of two drafts, which names the
+counted links and buttons as a group, over one that lists them.
+
+**Why.** FR-23 and S-7 ask the note to say what the counter makes true
+(FR-17). The page's own storage is none, but Pendulum's frame, once
+started, runs with its own site's (S-1), so the note speaks for this
+site. The settings keep their English names in the three languages: they
+are the names a reader looks for.
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.
