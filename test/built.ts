@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { inject } from "vitest";
 
-import { LOCALES, type Language } from "../src/content/site.ts";
+import { LOCALES, PREVIEW_PATH, type Language } from "../src/content/site.ts";
 
 /** The directory of the build under test (global-setup.ts). */
 export const SITE = inject("site");
@@ -18,12 +18,42 @@ export function rootPage(language: Language): string {
   return built(`${LOCALES[language].path}index.html`);
 }
 
-/** Every page of the build. */
-export const PAGE_FILES = [
+/** The file of a language's designed page, under the preview path until launch. */
+export function landingFile(language: Language): string {
+  return `${PREVIEW_PATH.slice(1)}${LOCALES[language].path.slice(1)}index.html`;
+}
+
+/**
+ * The built designed page of a language, with the spaces that tie a
+ * separator to the word before it read as plain spaces, as the copy has
+ * them.
+ */
+export function landingPage(language: Language): string {
+  return built(landingFile(language)).replaceAll("\u00a0", " ");
+}
+
+/** The sober page in its three languages. */
+export const SOBER_FILES = [
   "index.html",
   "en/index.html",
   "es/index.html",
-  "404.html",
+] as const;
+
+/** The designed page in its three languages. */
+export const LANDING_FILES = [
+  "preview/index.html",
+  "preview/en/index.html",
+  "preview/es/index.html",
+] as const;
+
+/** The page of an unknown path (FR-21). */
+export const NOT_FOUND_FILE = "404.html";
+
+/** Every page of the build. */
+export const PAGE_FILES = [
+  ...SOBER_FILES,
+  ...LANDING_FILES,
+  NOT_FOUND_FILE,
 ] as const;
 
 function unescape(value: string): string {
@@ -61,10 +91,26 @@ export function meta(html: string, key: string, value: string): string[] {
 
 /** The text of the first element of one name. */
 export function text(html: string, name: string): string | undefined {
-  const found = new RegExp(`<${name}(?:\\s[^>]*)?>([^<]*)</${name}>`).exec(
-    html,
-  )?.[1];
-  return found === undefined ? undefined : unescape(found);
+  return texts(html, name)[0];
+}
+
+/** The text of every element of one name that holds text alone, in order. */
+export function texts(html: string, name: string): string[] {
+  return [
+    ...html.matchAll(
+      new RegExp(`<${name}(?:\\s[^>]*)?>([^<]*)</${name}>`, "g"),
+    ),
+  ].map(([, found = ""]) => unescape(found));
+}
+
+/** How many times a string of copy occurs in a page's text. */
+export function occurrences(html: string, copy: string): number {
+  const needle = copy
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+  return html.split(needle).length - 1;
 }
 
 /** The structured data blocks of a page, parsed. */

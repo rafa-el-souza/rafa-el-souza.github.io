@@ -1,20 +1,13 @@
 import { COPY } from "../content/copy.ts";
 import {
   ADDRESSES,
-  DEFAULT_LANGUAGE,
   EMAIL,
   LANGUAGES,
   LANGUAGE_SEPARATOR,
   LOCALES,
-  ORIGIN,
-  PLACE,
-  SAME_AS,
-  SHARE_IMAGE,
-  rootUrl,
-  shareImageUrl,
   type Language,
 } from "../content/site.ts";
-import { STYLESHEET, headStart } from "./head.ts";
+import { STYLESHEET, findingTags, headStart, person } from "./head.ts";
 import { escape, relativeHref } from "./html.ts";
 
 /**
@@ -42,56 +35,6 @@ export function languageLinks(
   );
 }
 
-/** The structured data (FR-20): one Person, with the copy's name and role and the codes and addresses of `site.ts`. */
-function person(language: Language): string {
-  const copy = COPY[language];
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: copy.name,
-    jobTitle: copy.role,
-    url: `${ORIGIN}/`,
-    sameAs: SAME_AS,
-    knowsLanguage: LANGUAGES.map((each) => LOCALES[each].lang),
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: PLACE.city,
-      addressCountry: PLACE.country,
-    },
-  };
-  // written with "<" escaped, so that nothing in the data can end the script element
-  return JSON.stringify(data).replaceAll("<", "\\u003c");
-}
-
-/** The tags of search and of link previews (FR-19, FR-20). */
-function findingTags(language: Language): string {
-  const copy = COPY[language];
-  const others = LANGUAGES.filter((each) => each !== language);
-  return [
-    `<meta name="description" content="${escape(copy.description)}" />`,
-    `<link rel="canonical" href="${escape(rootUrl(language))}" />`,
-    ...LANGUAGES.map(
-      (each) =>
-        `<link rel="alternate" hreflang="${LOCALES[each].lang}" href="${escape(rootUrl(each))}" />`,
-    ),
-    `<link rel="alternate" hreflang="x-default" href="${escape(rootUrl(DEFAULT_LANGUAGE))}" />`,
-    `<meta property="og:type" content="website" />`,
-    `<meta property="og:title" content="${escape(copy.title)}" />`,
-    `<meta property="og:description" content="${escape(copy.description)}" />`,
-    `<meta property="og:url" content="${escape(rootUrl(language))}" />`,
-    `<meta property="og:locale" content="${LOCALES[language].ogLocale}" />`,
-    ...others.map(
-      (each) =>
-        `<meta property="og:locale:alternate" content="${LOCALES[each].ogLocale}" />`,
-    ),
-    `<meta property="og:image" content="${escape(shareImageUrl(language))}" />`,
-    `<meta property="og:image:type" content="image/png" />`,
-    `<meta property="og:image:width" content="${String(SHARE_IMAGE.width)}" />`,
-    `<meta property="og:image:height" content="${String(SHARE_IMAGE.height)}" />`,
-    `<meta name="twitter:card" content="summary_large_image" />`,
-  ].join("\n    ");
-}
-
 /**
  * The sober page in one language (FR-24): the name, the role, one
  * sentence, the place, the links to the two live projects, GitHub, LinkedIn
@@ -113,9 +56,9 @@ export function soberPage(language: Language): string {
   <head>
     ${headStart()}
     <title>${escape(copy.title)}</title>
-    ${findingTags(language)}
+    ${findingTags(language, copy)}
     <link rel="stylesheet" href="${STYLESHEET}" />
-    <script type="application/ld+json">${person(language)}</script>
+    <script type="application/ld+json">${person(copy)}</script>
   </head>
   <body>
     <header>

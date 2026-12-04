@@ -157,14 +157,555 @@ the design document.
 (decision 2), and where he can work is part of that answer; a line about
 availability without a date cannot say whether it still holds.
 
+## 13. One scrolling document of six sections
+
+*2026-11-24.* The page is an ordinary scrolling document. The six subjects
+of decision 3 stay, in the same order, as six sections with their
+addresses; nothing takes over the wheel, the touch or the keys. This
+replaces the form that decision 3 and version 1 of the design gave them:
+full-screen levels shown one at a time, with a frame over them and a fit
+to the viewport (FR-02, FR-03, FR-06, retired). The design slice and the
+motion prototype of decision 9 go with it.
+
+**Why.** The levels were drawn in full, as static pages in three languages
+and two themes. A page that behaves like an application reads as frontend
+work, which is not what a backend developer's page is for; a document
+that scrolls costs a fraction to build and to keep.
+
+## 14. The design follows pages in use; the model is a product sheet with a poster
+
+*2026-11-24.* The look is not invented. Pages in use were surveyed (36
+personal sites of backend and infrastructure engineers and 45 product and
+project pages, read in their markup and stylesheets, the shortlists also
+seen in a browser), scored on a written rubric drawn from decision 2's
+readers, and reduced to
+three models: one column with the proof in it; a paper with a margin; a
+product sheet with a poster. The author chose the third, whose anatomy comes from the pages of Kamal and of
+Campfire (`visual.md`). With the model, the Opening's sentence
+becomes the page's heading and the name moves to the header; and on a
+phone-sized viewport the first screen holds the name, the sentence, the
+role and the two actions, with availability following from 390 × 844 up
+(FR-14).
+
+**Why.** A concept invented for the page is what version 1's design
+sessions produced and what the author set aside (decision 13). A model
+taken from pages that already work replaces invention with a choice
+between things that can be looked at, and its measures can be checked.
+The survey's caution is recorded: the third model is the closest of the
+three to a marketing page, so the rest of these decisions keep it plain.
+
+## 15. Motion answers the reader; one entrance
+
+*2026-11-24.* Nothing moves unless the reader acts, except one entrance of
+the Opening on load: three steps of 300 ms at most. FR-08 lists everything
+that moves. There is no reveal on scroll, no effect tied to the scroll
+position, no figure that counts up. Version 1's motion prototype (M2) is
+not built.
+
+**Why.** Of 36 well-regarded pages read for their motion on 2026-11-24, 23
+never animate their text in, and the seven personal sites that animate on
+load and on scroll all belong to frontend or design engineers. Usability
+research on animation (Nielsen Norman Group, 2017 to 2023) finds that it
+helps as feedback, as a change of state or as orientation, and delays a
+reader with a task when it plays on load or on scroll. One short
+entrance is the part of motion that fits a product sheet without making
+the page a showpiece.
+
+## 16. One typeface, Fira Sans, served from this site
+
+*2026-11-24.* All text is set in Fira Sans, in three weights, from files
+this site serves. The author chose it among eleven candidates seen on the
+page's own text.
+
+**Why.** The model's pages rely on type for their character, which the
+system's font, different on every machine, cannot give. Fira Sans is under the SIL Open Font License, and its three
+files weigh about 74 kB, inside NFR-01's budget; nothing is requested from
+another origin (NFR-05).
+
+## 17. Warm paper and one red
+
+*2026-11-24.* The colours are a warm near-white ground, a near-black ink,
+and one accent, the red of Ruby and of Rails, in a light and a dark theme
+(`visual.md`). The author chose this scheme among three seen on the page's
+own text; the other two were a slate with a blue accent and a black and
+white with no accent.
+
+**Why.** One hue with one meaning (what can be activated, and the name of
+each section) keeps the page plain, and this hue belongs to the stack the
+page is about. Every pair of text and ground passes WCAG AA, computed.
+
+## 18. A card that stays in view on wide viewports, with the name above it
+
+*2026-11-24.* From 1200 px of width up, the three facts, the availability
+line and the actions sit in a card beside the text that stays in view
+while the page scrolls; when the header has scrolled away, the name and
+the role appear above the card. Below that width there is no card and the
+same block sits in the Opening. Seen with and without the card at each
+width, the page keeps it on wide screens and has none on medium and
+narrow ones.
+
+**Why.** On a wide screen the card keeps who this is, the CV and the
+e-mail one activation away at any depth, which the frame of version 1 did
+with far more chrome. On smaller screens it would cover the text or need
+to be moved, and the header's CV link does the job. The name sits outside
+the card's box so that its arrival moves nothing.
+
+## 19. The theme follows the system, and nothing is stored
+
+*2026-11-24.* There is no theme selector. Light and dark follow the
+browser's preference. With decision 20, the page stores nothing in the
+browser: no cookie, no local or session storage.
+
+**Why.** Of the eight product pages shortlisted in the survey, one has a
+dark theme, and it follows the system without a control; a selector is a
+habit of documentation sites. Without it the page needs no script before
+its first paint and no storage, and the privacy note gets shorter.
+
+## 20. No line suggesting another language
+
+*2026-11-24.* The three language links are the only way to change
+language. The line that offered the browser's language, and its memory,
+are gone.
+
+**Why.** The links are in the header of every page. The line needed a
+script, storage and three more strings to save a reader one activation.
+
+## 21. No identity beyond the tokens; no portrait
+
+*2026-11-24.* The page has no logo, no mark and no portrait. Its favicon is
+the initials in the page's ink; its preview image is the sentence, the
+name and the role in the page's type. The identity option drawn during
+version 1 is kept on its branch and not used.
+
+**Why.** An identity reads as frontend work and says nothing of a
+backend career. Type, five colour roles and the content carry the page.
+
+## 22. Character budgets only where the layout needs them
+
+*2026-11-24.* A string has a budget only if the layout breaks without one:
+the Opening's sentence, the labels of the figures, of the actions and of
+the header's links. This replaces the budget on every string that the fit
+of version 1 required.
+
+**Why.** A level had to fit a viewport, so every text had a ceiling. A
+document takes the height its text needs; a longer sentence makes the page
+longer, not broken.
+
+## 23. Built locally, then a preview, then the root
+
+*2026-11-24.* The designed page is built and seen locally,
+starting with a static page in the three languages; it is published under
+`/preview/` only for hardening, and takes the root at launch. The copy
+may be revised before launch; until then the sections keep the content of
+version 1.
+
+**Why.** Seeing the page is how its look is decided, and that needs no
+public address. The preview stays for what only a public address allows:
+a phone and the browsers inside other apps.
+
+## 24. Balcão is shown as a capture; Pendulum behind a facade
+
+*2026-11-20, recorded 2026-11-24.* Balcão's section shows a capture of the
+live demo. Pendulum's shows a still with a play control; activating it
+frames the live piece from Pendulum's own site in the still's place, and
+a close control, Escape pressed outside the piece or scrolling it out of
+view bring the still back. This is the exception that NFR-05 and S-3
+name.
+
+**Why.** Balcão's own security policy refuses to be framed, and a
+conversation started from this page would spend the demo's budget and
+bring its session cookie to a page that promises none. Pendulum can be
+framed, but it answers to drag, wheel and keys, so it must not start, or
+hold the scroll, unless the reader asks.
+
+## 25. Profile icons, and a first screen of its own where there is no card
+
+*2026-11-25.* LinkedIn and GitHub are shown as icons of 1.8 rem,
+in the block of facts and actions and in Contact, where version 2's first
+drawing had two text links. And on a viewport without the card, the
+Opening with its block takes the first screen whole: the second section
+never shows on it, at any height. Both were decided on the static
+page.
+
+**Why.** The two marks are recognised faster than their names and give
+the block a clear end under the two buttons. Without the card, a tall
+window let the top of the Balcão section into the first screen, under a
+block that was meant to be read alone; with the card, the first screen
+is two columns and the section beside it belongs there.
+
+## 26. Without the card, the three facts are three columns
+
+*2026-11-25.* On a viewport without the card and wider than a phone, the
+Opening's three facts stand side by side, each with its first words as a
+short heading and the rest under it. On a phone they are three lines with
+the first words in bold; in the card they stay plain lines. The content
+files mark where each fact's first words end. The author chose this among
+four ways seen on the page: as it was, the first words in bold with lines
+starting at the left, three columns, and the facts moved after the
+actions.
+
+**Why.** As three centred sentences of the text's own weight, stacked
+between the role line and the availability line, the facts read as a
+block of five centred lines with nothing for the eye to hold. Columns
+use the width that was empty on both sides and give each fact a word to be found
+by. The wording of the headings is the first cut and is revisited with
+the rest of the content (decision 23).
+
+## 27. Four things decided by seeing the static page
+
+*2026-11-25.* The author saw the static page in the three languages and
+both themes, with each alternative one switch away, and decided:
+
+- **The wide layout starts at 1200 px** (75 rem). 1100 px and 1280 px
+  were the alternatives. At 1280 × 720 the card ends about 30 px above
+  the bottom of the viewport at the top of the page, and about 90 px
+  above it once it sticks.
+- **In the dark theme a filled button is the light accent with dark
+  text**, as `visual.md` tables it. The alternative, the light theme's
+  red with white text, reaches about 2.9:1 against the dark ground,
+  under the 3:1 an interface part needs.
+- **The favicon is inverted against the browser**: a dark tile with light
+  initials in a light browser, a light tile in a dark one. The first
+  drawing had the page's own ground and vanished into a tab of the same
+  colour.
+- **The first screen on a phone is FR-14's as proposed**: below 40 rem
+  the actions come before the availability line and the facts. Measured
+  in the three languages at 360 × 560, the two buttons end at 396, 400
+  and 447 px and the profile icons at 452, 456 and 504; at 390 × 844 the
+  availability line and the three facts are on the first screen too.
+
+The profile icons are in the text's colour, not the accent, which was the
+other option seen.
+
+## 28. Pendulum's start plays by itself, as a recording
+
+*2026-11-25.* When Pendulum's section comes into view, a recording of the
+piece's first ten seconds plays once, without sound, and ends on its last
+frame, where the play control invites the reader; activating it frames the
+live piece as decision 24 describes, which stands for everything after
+the recording. The recording is a file this site serves. It pauses out of
+view and on a hidden tab, keeps a stop control in view while it plays,
+and is not loaded when the browser asks for reduced motion or to save
+data. It adds a second exception to "nothing moves unless the reader
+acts" (decision 15) and a line of its own to the weight budget: 900 kB
+for one file, asked for only as the section nears. The author chose ten
+seconds, between the still alone, a recording of five seconds and one of
+ten.
+
+**Why.** A still says little of a piece whose point is how order turns
+into chaos; ten seconds show it, and end on the picture that the five
+second cut stops short of. The live piece itself cannot play unasked: its
+site counts visits and keeps a key in the browser, which this page
+promises not to do, and it answers to drag, wheel and keys. A recording
+is this page's own file and under its control. The clips were made from a
+local build of the piece, frame by frame, and encoded as AV1 (560 kB) and
+H.264 (852 kB); both played to their end in the three engines of the test
+image. Not yet checked on Safari and iOS, which hardening covers. For its
+first three seconds the recording shows the piece's own controls button
+at the corner where this page's stop control sits.
+
+## 29. The availability line is shown once, in the Opening
+
+*2026-11-25.* The availability line with its date is in the Opening's
+block, which is the card on a wide viewport, and nowhere else. Contact
+does not repeat it. This replaces the part of decision 12 that put the
+line "on the Opening and on the last level"; what the line says, and that
+it carries its date, stand as decision 12 has them.
+
+**Why.** Version 1 showed one level at a time, so a reader on the last
+level had the line nowhere in sight. Version 2 is one document: on a wide
+viewport the card keeps the line beside every section, Contact included,
+and on a narrow one Contact already lists the ways to reach him and the
+city and time zone. A second dated line is also a second place to forget
+when the date changes.
+
+## 30. axe checks the built page in the browser tests
+
+*2026-11-25.* `axe-core`, through its Playwright package
+(`@axe-core/playwright`, pinned at 4.14.1), is a development dependency,
+and the browser tests run it over the built page as NFR-04 describes: each
+language at 360, 1024 and 1280 px wide, in both themes, with no violation
+allowed, and the page of an unknown address the same way. It runs axe's
+rules for WCAG 2.0 to 2.2 at levels A and AA and its best practices, in
+Chromium alone: tried in the three engines, it found the same in each, and
+the other two added more than two minutes to the suite. It is the first
+development dependency that did not come with the toolchain copied from
+Pendulum. Nothing of it
+reaches the published site: `package.json` still has no `dependencies`
+(NFR-05). Its first run found no violation.
+
+**Why.** The specification has named axe for the accessibility run since
+version 1, and the review of the built page still found, by measuring,
+three targets under 24 × 24 px that no test had looked at. The keyboard
+test and the contrast test cover what they compute; axe covers names,
+roles, landmarks and the structure of the document, and measures contrast
+and target size on the rendered page, on every change. It sees each page
+as it is after loading, at the top: the recording while it plays, the
+framed piece and the name above the card are not in its run. What no tool
+can judge stays with the pass by hand at hardening.
+
+## 31. The profile icons keep the accent on hover
+
+*2026-11-25.* On hover the LinkedIn and GitHub marks take the accent, as
+on the static page the author accepted. The alternative was a slight
+growth, as the play control has, with the mark left in the text's colour;
+the author kept the accent.
+
+**Why.** The marks are in the text's colour at rest and take the accent
+only while pointed at, as the accent marks what can be activated across
+the page (`visual.md` §2).
+
+## 32. The two project pictures answer a click
+
+*2026-11-25.* A click or a tap on Balcão's capture opens the demo, as the
+section's first action does. A click or a tap anywhere on Pendulum's
+still, while its play control shows, does what that control does. The
+author chose both. Offered at the same time and left out: the Opening's
+facts as links to their sections. Not
+recommended, and not built: the section titles as links, Balcão's figures
+as links to their evidence, the employers' names in the Path as links.
+
+Nothing is added for the keyboard or for assistive technology, which
+already have the action and the play control; the capture keeps its
+alternative text, and each section still has one link to its demo in the
+Tab order.
+
+**Why.** A picture of an interface invites a click, and a still with a
+play control at its centre is read as one large control; a reader who
+clicks either and gets nothing takes the page for broken. The actions
+under each picture stay, because a picture that is a link does not say so
+to everyone.
+
+## 33. The build is merged when hardening starts
+
+*2026-11-25.* The pull request that brings the designed page to `main` is
+merged only after the copy and version 2's documents are approved, and
+with the CV files in place of the placeholders.
+Until then the work is committed locally and not pushed. The author chose
+this over the alternative, merging at once with CI keeping the preview
+and the CV files out of what it publishes.
+
+**Why.** CI publishes what is on `main`, so merging the build publishes
+the preview, the CV addresses, the new page for unknown addresses and the
+favicon on the live domain; and the repository is public, so a push
+alone shows copy the author has not approved, which this repository's
+rules do not allow. Decision 23 already publishes the preview "only for
+hardening"; this entry says which event that is.
+
+## 34. Pendulum's play control is a button with words
+
+*2026-11-25.* The control that starts the live piece is a button that
+says "Experimente aqui", "Try it here", "Probar aquí", where there was a
+round control with a triangle. The author chose words over a caption
+under the still, a mark on the recording while it plays, and the piece
+starting by itself when the recording ends (which decision 28 rules out).
+An icon beside the words, a hand that taps, was tried in seven drawings
+from five open-licensed sets and left out. The stop control keeps its two
+bars.
+
+**Why.** A triangle at the centre of a picture, shown as a recording
+ends, means "play it again", and nothing else on the section said that
+the piece itself runs here: the action under it opens Pendulum's own
+site. Two words say both what happens and where. As the control's name
+they also serve a reader who does not see the picture.
+
+## 35. Two click tests run in one language
+
+*2026-11-25.* Two browser tests that clicked through the same behaviour
+once per language now click in English alone, still in the three
+engines, and each language's words are checked apart. The click at a
+corner of Pendulum's still that frames the piece (`facade.spec.ts`): the
+close control's words and the heading that names the frame are checked
+in each language by the test of the play control's words, which loads
+each language already. The click on Balcão's capture and its keyboard
+walk (`capture.spec.ts`): the demo link's words and address and the
+capture's alternative text are checked in each language by a test that
+only loads the page. The copy control (FR-17) keeps its three languages:
+with its 2 s counted on a clock the test moves rather than waited for, a
+language costs about a second there, and the clipboard and the status
+region are worth checking in each. The author chose this from a review
+of the suite's time, measured at 14.1 minutes for 397 tests run one at a
+time, together with reading J2's boxes in one call per step, the clock
+for the copy control, and decision 36.
+
+**Why.** What a click does, where the focus goes and what is requested
+are the page's script, the same in every language; what differs is
+words, and words are checked where they cost little. Run in three
+languages, the two clicks took 38 s of a full run; in one, with the
+words checked apart, 22 s. What is no longer proven is the click itself
+on the Portuguese and Spanish pages.
+
+## 36. A quick run in Chromium, for working
+
+*2026-11-25.* `npm run e2e:quick` runs the browser tests in Chromium
+alone. It is for working between changes; before a commit, and in CI,
+the full run in the three engines stays (NFR-03). The author chose it
+from the same review as decision 35.
+
+**Why.** The suite runs one test at a time: a second worker made FR-09's test of
+the entrance's first frame fail in WebKit in both runs that tried it.
+Each test there pays about half a second to open its page in Firefox and
+in WebKit, and a tenth of that in Chromium, whose share of the full run
+was 231 s of 827. What a quick run does not see is what only Firefox or
+WebKit does, as WebKit taking up again a recording the page had paused,
+found in the same review; the full run sees it.
+
+## 37. How I work leaves the page
+
+*2026-11-25.* The page has five sections: Opening, Balcão, Pendulum, Path
+and open source, Contact. How I work, the fourth of decision 3's six
+subjects, is removed whole, in the three languages. Its addresses
+(`#como-trabalho`, `#how-i-work`, `#como-trabajo`) are retired; one of
+them opened directly lands at the top of the page, as any fragment that
+names no section does (FR-04). The page was never published with the
+section, so no link outside points to them. The card beside the text on
+wide screens spans nine rows of the grid, the five sections and the four
+rules between them, where it spanned eleven. Contact's colophon, which
+says how this site is made, stays.
+
+**Why.** The author's decision.
+
+## 38. The launch copy
+
+*2026-12-03.* The page's strings are approved in the three languages, in
+the revision that decision 23 left room for, and the content files hold
+them. What changed from version 1's copy:
+
+- **The availability line** names remote work, and hybrid work in Belo
+  Horizonte. This replaces the three cities of decision 12; that the line
+  carries its date stands, and so does decision 29.
+- **The third fact** opens with "3 idiomas", "3 languages", "3 idiomas",
+  the words that head its column where the facts are columns (decision
+  26), and goes on with the three languages and how each is spoken.
+- **Balcão's figures** are those of 24 November 2026: 2,096 RSpec
+  examples, 33 of 33 health questions tested against the real model, 22
+  architecture decisions on record. The days to the MVP are unchanged.
+- **Pendulum** calls its check in Python a reference calculation, in the
+  stack line and in its second figure's label;
+  the still's alternative text describes the still the page shows, the
+  recording's last frame (decision 28).
+- **The Path** has six entries: between the training in web development
+  and the pharmacy, Olympia, a cooperative bar in Belo Horizonte, from
+  2014 to 2020.
+- **The licence line** names the code, the texts and the CV. Since
+  decision 21 the page has no visual identity of its own to reserve; this
+  replaces that part of decision 10, which otherwise stands.
+- **The privacy note** adds that Pendulum, once the reader starts it, is
+  loaded from its own site, and that that site counts visits with
+  Cloudflare Web Analytics (S-1).
+- **The English page** is in American spelling ("neighborhood",
+  "license"). The repository's own documents keep theirs.
+
+The names read by assistive technology, the colophon and Contact's
+sentence stay as versions 1 and 2 had them. On the day the build is
+merged, each project's figures are read again at their source and its
+date becomes the day of that reading; the availability line's month
+becomes the month the page is published.
+
+**Why.** The author's decision.
+
+## 39. The page of an unknown address has a title of its own
+
+*2026-12-03.* The 404 page's title says that the page was not found,
+then the name: "Página não encontrada · Rafa Souza". Its tab showed the
+name alone. Each language's content file holds the title in its
+language, as it holds every other string; the page shows the Portuguese
+one, the language the document declares (FR-21). Its heading stays the
+name.
+
+**Why.** A tab, the history and a bookmark show the title alone, and the
+name alone there reads as the site's home. The host serves one page for
+every unknown address and a document has one title, so it is the title
+of the document's language; the three lines inside it stay in their own
+languages.
+
+## 40. The Spanish page offers the English CV
+
+*2026-12-03.* No CV is written in Spanish. The Spanish page offers the
+English file and says it is in English, as FR-18 and the content files
+have it. This answers OD-5 of the design document.
+
+**Why.** The author's decision.
+
+## 41. The figures and the month, read for the merge
+
+*2026-12-03.* Read again at their sources, as decision 38 asks. Balcão has
+2,112 RSpec examples (the suite's run on its main branch), 33 of 33 health
+questions tested against the real model and 22 architecture decisions on
+record; its date is 3 December 2026. Pendulum's three figures are
+unchanged, and its date is the same day. The availability line carries
+December 2026. The CV files are the author's, in the placeholders' place
+(decision 33). This replaces the 2,096 examples and the date of 24
+November in decision 38.
+
+**Why.** A figure shown with a date is read on that date.
+
+## 42. The stylesheet comes before the script
+
+*2026-12-03.* In the designed page's head, the stylesheet's link comes
+before the module script. The build wrote them the other way round, as
+Vite writes every page it bundles; a hook of the build now moves the
+stylesheet first (`vite.config.ts`). The sober page and the 404 page have
+no script and do not change.
+
+**Why.** WebKit runs a module script that comes before a stylesheet, and
+fires `DOMContentLoaded`, before the stylesheet applies; Chromium and
+Firefox wait for the head's stylesheets before they run a deferred script.
+Traced in WebKit 27.2 (Playwright 1.65.0) on Ubuntu 24.04, the system of
+CI's runner: `DOMContentLoaded` came before the stylesheet applied, and
+after it with the link first. In CI, WebKit failed FR-13's test of the
+first frame, which reads the ground at `DOMContentLoaded`; with the link
+first it passes. Nothing visible changes: the first frame already waited
+for the stylesheet.
+
+## 43. In WebKit, the entrance's tests count from the matched address
+
+*2026-12-03.* On a load at a section's address, WebKit draws its first
+frames at the page's top and matches the fragment to its section only
+after the load; the entrance, which `:target` turns off (FR-09), starts in
+those frames and is cut short when the fragment matches. The browser tests
+of FR-04 and FR-09 count the animations that start, and the frames drawn,
+once the fragment is matched, as FR-09's fifth point now says. Chromium and
+Firefox match it before their first frame, so their tests lose nothing. The
+page does not change; Safari itself is seen at hardening. The author chose
+this over a small script of the site's own in the head, run before the
+first frame, that would turn the entrance off from it.
+
+**Why.** Nothing in the page as it is can act in those frames: its
+stylesheet cannot see the fragment before WebKit matches it, and its one
+script runs after the stylesheet (decision 42). A blocking script would add
+a request before the first paint and a second script to §6.5, to change a
+frame or two of a page that then jumps to its section. Traced in WebKit
+27.2 (Playwright 1.65.0) on Ubuntu 24.04: the first frame at about 120 ms
+with the page at its top and no `:target`, the fragment matched about
+45 ms later. With the rule that turns the entrance off removed, both tests
+still fail, in Chromium and in WebKit.
+
+## 44. Back returns to the place left, not to its pixel
+
+*2026-12-03.* The browser tests of Back from the Balcão demo (J2, FR-04)
+let the page rest half a second on the demo's link before following it,
+as a reader does, and after Back check that the link is in view again,
+not that the scroll is at the pixel that was left. FR-04's scenario says
+so. The shift that WebKit shows is left to hardening, with Safari by hand.
+The author chose this over giving the page a fallback font with Fira
+Sans's measures now, so that the swap moves nothing; that belongs with
+hardening's measure of layout shift.
+
+**Why.** On CI's runner, WebKit reloads the page on Back, with no page
+cache, and two things move the place. With the click following a scroll
+at once, the position it keeps is at times the one from before the scroll
+(0, or 3255 for 1335). And it restores the position in the first layout,
+before the page's fonts arrive: when Fira Sans replaces the fallback, the
+page grows 140 px shorter and the place moves 34 px on the Portuguese page,
+and about 105 px on the English one in J2's first run. A diagnostic run on CI, three times for each
+case in each engine, showed it; Chromium and Firefox came back to the
+pixel every time, and no run outside CI did otherwise. With the page set to
+forget its scroll, both tests fail, in Chromium and in WebKit.
+
 ## Open
 
-Decided by seeing, in the design slice and the motion prototype: the visual
-direction; how a level changes (the browser's own scrolling with snap
-points, or a conducted change); the transition between levels; the
-entrance; a portrait or none; the selectors' form; the favicon and the
-preview image.
+Decided by seeing: the preview image, at hardening.
 
 Decided in words, not yet: the counting service (recommended: GoatCounter's
-hosted service, with its script served from this site); whether the Spanish
-page gets a CV in Spanish.
+hosted service, with its script served from this site).
