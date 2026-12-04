@@ -717,7 +717,7 @@ the counter.
   address) and the language (from the browser's language header), and
   stores each only as counts per day, apart from the others. It keeps the
   site, the IP address and the user agent in memory for up to eight hours,
-  as a random identifier, to count one visit once, and stores neither
+  tied to a random identifier, to count one visit once, and stores neither
   (decision 45 names the service; its privacy policy, read on 2026-12-04,
   describes this). Each derived item can be switched off in the site's
   settings; on 2026-12-04 all four are collected, and switching one off

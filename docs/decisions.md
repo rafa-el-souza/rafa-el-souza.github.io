@@ -720,8 +720,8 @@ OD-1 recommended; and counting at the site's own address alone over
 counting everywhere but on a local address, as GoatCounter's script does.
 
 **Why.** GoatCounter sets no cookie and stores neither the IP address nor
-the user agent: it keeps a visit's session in memory for eight hours, as a
-random identifier, to count one visit once (its documentation, "Sessions
+the user agent: it keeps them in memory for eight hours, tied to a random
+identifier, to count one visit once (its documentation, "Sessions
 and visitors", read on 2026-12-04). Its script, `count.js`, read the same
 day, writes to local storage when an address ends in
 `#toggle-goatcounter`, which S-1 does not allow; honours neither Global
