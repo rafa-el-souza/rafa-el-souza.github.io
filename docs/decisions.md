@@ -654,11 +654,9 @@ Firefox wait for the head's stylesheets before they run a deferred script.
 Traced in WebKit 27.2 (Playwright 1.65.0) on Ubuntu 24.04, the system of
 CI's runner: `DOMContentLoaded` came before the stylesheet applied, and
 after it with the link first. In CI, WebKit failed FR-13's test of the
-first frame, which reads the ground at `DOMContentLoaded`, and the two
-tests of the scroll that Back restores (J2, FR-04), where the position came
-back short of where it was left (1230 and 1301 px of 1335, then 0), as a
-page restored before its stylesheet applies would be. Nothing visible
-changes: the first frame already waited for the stylesheet.
+first frame, which reads the ground at `DOMContentLoaded`; with the link
+first it passes. Nothing visible changes: the first frame already waited
+for the stylesheet.
 
 ## 43. In WebKit, the entrance's tests count from the matched address
 

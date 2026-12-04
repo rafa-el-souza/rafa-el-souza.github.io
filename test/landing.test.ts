@@ -209,7 +209,7 @@ describe.each(LANGUAGES)("the designed page in %s", (language) => {
     );
   });
 
-  test("FR-13 FR-04 the stylesheet comes before the script, so that every engine runs the script on the styled page (decision 42)", () => {
+  test("FR-13 the stylesheet comes before the script, so that every engine runs the script on the styled page (decision 42)", () => {
     const stylesheet = html.search(/<link rel="stylesheet"/);
     const script = html.search(/<script type="module"/);
     expect(stylesheet).toBeGreaterThan(-1);
