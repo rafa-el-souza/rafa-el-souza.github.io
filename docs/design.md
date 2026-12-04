@@ -473,17 +473,22 @@ after its text, except where the text is the address.
 **FR-23 Counting visits.** The site counts visits in aggregate, without
 cookies and without storing anything that identifies a visitor, through one
 call made after the page is usable. The privacy note says so and names the
-service (OD-1). Links that the author spreads carry `?ref=<tag>` (`cv`,
-`li`, `gh` and so on): the tag is counted as the source, then removed from
-the address shown. When the browser sends Global Privacy Control or Do Not
-Track, no call is made. If the counter needs a script, this site serves it.
-A failed or blocked call changes nothing the visitor sees.
+service, GoatCounter (decision 45). The call is the page's own script's,
+not the service's, and it is made at the site's own address alone: the
+build on a machine, CI's runs, a copy served elsewhere and a file opened
+from disk count nothing. Links that the author spreads carry `?ref=<tag>`
+(`cv`, `li`, `gh` and so on): the tag is counted as the source, and
+removed from the address shown whether it is counted or not. When the
+browser sends Global Privacy Control or Do Not Track, no call is made. A
+failed or blocked call changes nothing the visitor sees.
 - Given `/en/?ref=cv#balcao`, When the page has loaded, Then one count is
   sent with the source `cv`, and the address shows `/en/#balcao`.
-- Given a browser with Global Privacy Control on, Then no request leaves
-  the site's own origin.
-- Given the counter's host unreachable, Then the page shows no error and
-  every journey passes.
+- Given a browser with Global Privacy Control or Do Not Track on, Then no
+  request leaves the site's own origin.
+- Given the counter's host unreachable, Then the page throws no error and
+  its script does the rest of its work. Every journey runs at the address
+  of the server under test, where no call is made.
+- Given any address but the site's own, Then nothing is counted.
 
 ### 4.7 The favicon
 
@@ -692,8 +697,8 @@ the counter.
   record. HTTPS enforced.
 - **S-7 What the counter learns.** The path, the referrer, the `ref` tag
   and the screen size; the IP address and the user agent only in passing,
-  to count one visit once, and neither is stored (OD-1 names the service
-  and its own description of this). Global Privacy Control and Do Not Track
+  to count one visit once, and neither is stored (decision 45 names the
+  service and its own description of this). Global Privacy Control and Do Not Track
   are honoured. The host, GitHub Pages, keeps its own request logs under
   GitHub's policy. The privacy note says both things.
 - **S-8 A public repository.** No private name, machine, account, path or
@@ -771,12 +776,6 @@ page and says yes or names what changes:
 - the preview image (decision 21), drawn at the first slice and made
   final at hardening.
 
-**Decided in words, still open.**
-
-- **OD-1 The counting service.** Recommended: GoatCounter's hosted service,
-  with its script served from this site; the alternative is to count
-  nothing.
-
 **Decided since version 1:** the form of the page, its model, its motion,
 its typeface, its colours, the card, the theme, the language line, the
 identity, the budgets, the plan and Pendulum's facade (decisions 13 to
@@ -787,7 +786,8 @@ favicon and the first screen on a phone, which FR-14 now binds in the
 three languages (27), and Pendulum's start as a recording that plays by
 itself (28); and, with the launch copy, How I work's removal
 (37), the copy (38), the 404 page's title (39) and, for OD-5, the English
-CV on the Spanish page (40).
+CV on the Spanish page (40); and, at hardening, for OD-1, the counting
+service, GoatCounter, called by the page's own script (45).
 
 ---
 
@@ -828,7 +828,7 @@ CV on the Spanish page (40).
 | FR-20 To be found | M0 | unit test |
 | FR-21 The page that is not there | M3 | browser test |
 | FR-22 On paper | M3 | browser test |
-| FR-23 Counting visits | M4 | browser test |
+| FR-23 Counting visits | M4 | unit test; browser test |
 | FR-24 The sober page first | M0 | browser test |
 | FR-25 The favicon | M3 | unit test |
 | NFR-01 Weight | M3, M4 | unit test over the build |

@@ -703,9 +703,38 @@ case in each engine, showed it; Chromium and Firefox came back to the
 pixel every time, and no run outside CI did otherwise. With the page set to
 forget its scroll, both tests fail, in Chromium and in WebKit.
 
+## 45. Visits are counted by GoatCounter, through the page's own call
+
+*2026-12-04.* GoatCounter's hosted service counts visits (decision 7), at
+the site's code `rafasouza`. The page does not load GoatCounter's script:
+a module of its own (`src/behaviour/count.ts`) sends one request to the
+service's `/count` once the page has loaded and is shown, with the path,
+the referrer, the `ref` tag and the screen's width, and without cookies;
+it does not read the answer. The tag goes as the query from which
+GoatCounter reads a campaign's source, and leaves the address shown
+whether it is counted or not. The page counts at the site's own address
+alone. The policy's `connect-src` names the counter's origin (S-3). The
+author chose GoatCounter over counting nothing, which answers OD-1; the
+page's own call over GoatCounter's script served from this site, which
+OD-1 recommended; and counting at the site's own address alone over
+counting everywhere but on a local address, as GoatCounter's script does.
+
+**Why.** GoatCounter sets no cookie and stores neither the IP address nor
+the user agent: it keeps a visit's session in memory for eight hours, as a
+random identifier, to count one visit once (its documentation, "Sessions
+and visitors", read on 2026-12-04). Its script, `count.js`, read the same
+day, writes to local storage when an address ends in
+`#toggle-goatcounter`, which S-1 does not allow; honours neither Global
+Privacy Control nor Do Not Track; sends the page's title; and, refused,
+falls back to an image, which would bring the counter's origin into
+`img-src` too. Its documentation says that the parameters of `/count` are
+stable and that an integration of one's own is safe. The module adds
+1,387 bytes to the script, 534 compressed with gzip. At the site's own
+address alone, the review copy opened from disk, the build on a machine
+and CI's runs are not counted as visits; the browser tests load the build
+under the site's address, with every request answered on the machine, to
+check the call itself.
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.
-
-Decided in words, not yet: the counting service (recommended: GoatCounter's
-hosted service, with its script served from this site).

@@ -77,9 +77,9 @@ test("S-3 the policy forbids by default and allows the site's own styles and ima
   );
 });
 
-test("S-3 the designed page's policy adds the site's own fonts, script and video, and frames from Pendulum's origin alone", () => {
+test("S-3 the designed page's policy adds the site's own fonts, script and video, connections to the counter's origin alone, and frames from Pendulum's origin alone", () => {
   expect(PAGE_POLICY).toBe(
-    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; frame-src https://pendulum.rafasouza.dev.br; base-uri 'none'; form-action 'none'",
+    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://rafasouza.goatcounter.com; frame-src https://pendulum.rafasouza.dev.br; base-uri 'none'; form-action 'none'",
   );
 });
 

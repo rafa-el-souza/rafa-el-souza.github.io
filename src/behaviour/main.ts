@@ -1,5 +1,6 @@
 import { revealCapture } from "./capture.ts";
 import { enableCopy } from "./copy.ts";
+import { countVisit } from "./count.ts";
 import { enableFacade } from "./facade.ts";
 import { watchHeader } from "./header.ts";
 import { carryFragment } from "./languages.ts";
@@ -12,9 +13,10 @@ import { playRecording } from "./recording.ts";
  * page is complete without any of them (FR-07): each shows a control that
  * the HTML holds hidden, sets a state the stylesheet already knows, or
  * changes where a link leads, and Pendulum's recording is a video of this
- * site's own. None renders content, stores anything or calls another
- * origin; the facade frames Pendulum's site only when the reader asks
- * (FR-15). The visit counter (FR-23) is a later slice.
+ * site's own. None renders content or stores anything; the facade frames
+ * Pendulum's site only when the reader asks (FR-15), and the counter makes
+ * the one call to another origin, at the site's own address alone
+ * (FR-23).
  */
 const MODULES: readonly ((document: Document) => void)[] = [
   watchHeader,
@@ -23,6 +25,7 @@ const MODULES: readonly ((document: Document) => void)[] = [
   enableFacade,
   playRecording,
   revealCapture,
+  countVisit,
 ];
 
 for (const start of MODULES) {
