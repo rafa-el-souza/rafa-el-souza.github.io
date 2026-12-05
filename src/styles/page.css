@@ -30,6 +30,87 @@
   font-display: swap;
 }
 
+/*
+ * The fallbacks, with Fira Sans's measures (decision 46): a font the system
+ * has, scaled so that the page's own text in the three languages takes the
+ * width it takes in Fira Sans, and given Fira Sans's ascent and descent, so
+ * that the swap moves nothing. Arial, or Liberation Sans, which has Arial's
+ * measures; then Roboto, for the systems that have neither. Fira Sans's
+ * 600 and 800 are measured against the bold.
+ */
+
+@font-face {
+  font-family: "Fira Sans Fallback";
+  src:
+    local("Arial"), local("ArialMT"), local("Liberation Sans"),
+    local("LiberationSans");
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 100.78%;
+  ascent-override: 92.78%;
+  descent-override: 26.29%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Fira Sans Fallback";
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"),
+    local("LiberationSans-Bold");
+  font-weight: 600;
+  font-style: normal;
+  size-adjust: 94.67%;
+  ascent-override: 98.76%;
+  descent-override: 27.99%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Fira Sans Fallback";
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"),
+    local("LiberationSans-Bold");
+  font-weight: 800;
+  font-style: normal;
+  size-adjust: 94.8%;
+  ascent-override: 98.63%;
+  descent-override: 27.95%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Fira Sans Fallback Roboto";
+  src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular");
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 101.69%;
+  ascent-override: 91.94%;
+  descent-override: 26.06%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Fira Sans Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600;
+  font-style: normal;
+  size-adjust: 100.41%;
+  ascent-override: 93.11%;
+  descent-override: 26.39%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Fira Sans Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 800;
+  font-style: normal;
+  size-adjust: 100.54%;
+  ascent-override: 93%;
+  descent-override: 26.36%;
+  line-gap-override: 0%;
+}
+
 /* ---------- tokens: five roles and two derived ones, in two themes (FR-13) ---------- */
 
 :root {
@@ -42,8 +123,8 @@
   --accent: #b8182b;
   --on-accent: #ffffff;
   --font:
-    "Fira Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
-    Arial, sans-serif;
+    "Fira Sans", "Fira Sans Fallback", "Fira Sans Fallback Roboto", system-ui,
+    -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
 
   font-size: 112.5%;
 }

@@ -91,3 +91,12 @@ test("FR-16 each open-source line holds its links, in every language", () => {
     });
   }
 });
+
+test("FR-23 the privacy note names the service that counts visits, and the two settings that turn it off, in each language", () => {
+  for (const language of LANGUAGES) {
+    const note = PAGE_COPY[language].contact.privacy;
+    expect(note).toContain("GoatCounter");
+    expect(note).toContain("Global Privacy Control");
+    expect(note).toContain("Do Not Track");
+  }
+});

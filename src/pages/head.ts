@@ -1,4 +1,5 @@
 import {
+  COUNTER,
   DEFAULT_LANGUAGE,
   LANGUAGES,
   LOCALES,
@@ -51,10 +52,12 @@ export function headStart(policy: string = POLICY): string {
  * The designed page's policy (S-3): the sober page's, the site's own fonts,
  * the site's own script (the modules of §6.5, one file, no inline script and
  * no `eval`), the site's own video (Pendulum's recording, whose poster is an
- * image), and frames from Pendulum's origin alone, for the live piece the
- * facade puts in the still's place when the reader asks (FR-15). The
- * counter's origin (FR-23) enters `connect-src` with the slice that brings
- * it; until then nothing may be fetched.
+ * image), connections to the site's own origin and the counter's alone,
+ * and frames from Pendulum's origin alone, for the live piece the facade
+ * puts in the still's place when the reader asks (FR-15). The counter's is
+ * for the calls that count a visit and its events (FR-23); the site's own
+ * makes no call of the page's, and lets a tool that reads `robots.txt` from
+ * the page, as Lighthouse does, read it (decision 47).
  */
 export const PAGE_POLICY = [
   "default-src 'none'",
@@ -63,6 +66,7 @@ export const PAGE_POLICY = [
   "img-src 'self'",
   "font-src 'self'",
   "media-src 'self'",
+  `connect-src 'self' ${new URL(COUNTER).origin}`,
   `frame-src ${new URL(PIECE).origin}`,
   "base-uri 'none'",
   "form-action 'none'",

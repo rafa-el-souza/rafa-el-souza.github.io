@@ -471,19 +471,37 @@ after its text, except where the text is the address.
 ### 4.6 Measuring
 
 **FR-23 Counting visits.** The site counts visits in aggregate, without
-cookies and without storing anything that identifies a visitor, through one
-call made after the page is usable. The privacy note says so and names the
-service (OD-1). Links that the author spreads carry `?ref=<tag>` (`cv`,
-`li`, `gh` and so on): the tag is counted as the source, then removed from
-the address shown. When the browser sends Global Privacy Control or Do Not
-Track, no call is made. If the counter needs a script, this site serves it.
-A failed or blocked call changes nothing the visitor sees.
-- Given `/en/?ref=cv#balcao`, When the page has loaded, Then one count is
-  sent with the source `cv`, and the address shows `/en/#balcao`.
-- Given a browser with Global Privacy Control on, Then no request leaves
-  the site's own origin.
-- Given the counter's host unreachable, Then the page shows no error and
-  every journey passes.
+cookies and without storing anything that identifies a visitor, through
+calls of the page's own script to GoatCounter (decision 45), made at the
+site's own address alone: the build on a machine, CI's runs, a copy served
+elsewhere and a file opened from disk count nothing. Once the page is
+usable, one call counts the visit. Then, as events (decision 48), one call
+counts the section the address named on arrival, if it named one; one
+counts each section the first time its heading comes into view; and one
+counts each action the first time it is used: a CV, the e-mail and its
+copy control, a profile, a project's links, Pendulum's play control, the
+language links, the open-source links and this site's code, each named
+with its place and the page's language (`en/click/opening-cv-en`). An
+event carries its name alone, and each is sent once in a page's life. The
+privacy note says so and names the service. Links that the author spreads
+carry `?ref=<tag>` (`cv`, `li`, `gh` and so on): the tag is counted as the
+visit's source, and removed from the address shown whether it is counted
+or not. When the browser sends Global Privacy Control or Do Not Track, no
+call is made. A failed or blocked call changes nothing the visitor sees.
+- Given `/en/?ref=cv#balcao`, When the page has loaded, Then one visit is
+  counted with the source `cv`, the arrival at Balcão and Balcão seen are
+  counted, and the address shows `/en/#balcao`.
+- Given the page read to its end and back again, Then each section is
+  counted as seen once.
+- Given an action used twice, Then it is counted once, named with its
+  place and the page's language; a link out is counted though the page is
+  left.
+- Given a browser with Global Privacy Control or Do Not Track on, Then no
+  request leaves the site's own origin, whatever is read or used.
+- Given the counter's host unreachable, Then the page throws no error and
+  its script does the rest of its work. Every journey runs at the address
+  of the server under test, where no call is made.
+- Given any address but the site's own, Then nothing is counted.
 
 ### 4.7 The favicon
 
@@ -673,8 +691,9 @@ the counter.
   the same rule. There is no portrait (decision 21).
 - **S-3 Content Security Policy, by meta tag,** because the host sends no
   headers of ours: `default-src 'none'`; scripts, styles, images and fonts
-  and video from this origin; `connect-src` the counter's origin and
-  nothing else;
+  and video from this origin; `connect-src` this origin and the counter's,
+  and nothing else (the page makes no call to this origin; a tool that
+  reads `robots.txt` from the page, as Lighthouse does, can, decision 47);
   `frame-src` Pendulum's origin and nothing else; `base-uri 'none'`;
   `form-action 'none'`. No inline script, no inline style attribute and no
   `eval`. Its limit, said plainly: a meta policy cannot set
@@ -690,12 +709,21 @@ the counter.
 - **S-6 The domain.** Verified for GitHub Pages at the account, which stops
   another account from claiming it. The apex and `www` only, no wildcard
   record. HTTPS enforced.
-- **S-7 What the counter learns.** The path, the referrer, the `ref` tag
-  and the screen size; the IP address and the user agent only in passing,
-  to count one visit once, and neither is stored (OD-1 names the service
-  and its own description of this). Global Privacy Control and Do Not Track
-  are honoured. The host, GitHub Pages, keeps its own request logs under
-  GitHub's policy. The privacy note says both things.
+- **S-7 What the counter learns.** Of a visit, the path, the referrer, the
+  `ref` tag and the screen's width; of an event, its name alone: the
+  section an address named, a section seen, an action used, with its place
+  and the page's language. From the request itself GoatCounter derives the
+  browser and the system (from the user agent), the country (from the IP
+  address) and the language (from the browser's language header), and
+  stores each only as counts per day, apart from the others. It keeps the
+  site, the IP address and the user agent in memory for up to eight hours,
+  tied to a random identifier, to count one visit once, and stores neither
+  (decision 45 names the service; its privacy policy, read on 2026-12-04,
+  describes this). Each derived item can be switched off in the site's
+  settings; on 2026-12-04 all four are collected, and switching one off
+  changes this paragraph and the privacy note. Global Privacy Control and
+  Do Not Track are honoured. The host, GitHub Pages, keeps its own request
+  logs under GitHub's policy. The privacy note says both things.
 - **S-8 A public repository.** No private name, machine, account, path or
   working note in tracked files, commits or pull requests.
 
@@ -715,8 +743,11 @@ the counter.
   `noindex` and outside the sitemap, for hardening (M4). CI publishes
   whatever is on `main`, so the build's pull request is merged only when
   hardening starts: after the copy and the documents are approved, and
-  with the CV files in the placeholders' place (decision 33). Launch is one pull request: the designed page moves
-  to the root and the preview goes.
+  with the CV files in the placeholders' place (decision 33). The work of
+  hardening, and what follows it before launch, is not published at the
+  preview: it is published once, just before launch (decision 51). Launch
+  is one pull request: the designed page moves to the root and the
+  preview goes.
 - **Changing the content.** A change to the content files is a pull request
   like any other. CV files are replaced in place.
 - **After a deploy that changes text or tags:** paste the link into a
@@ -741,7 +772,7 @@ estimates, and each slice records what it actually took.
 | **M0 Skeleton** (done 2026-11-18) | the toolchain, CI, Pages and the domain; the sober page (FR-24) with its preview and search tags | the three addresses answer on the domain over HTTPS; CI is green and required on `main` | 3 (took 2.1) |
 | **M1 Design** (closed 2026-11-24) | six full-screen levels drawn as static pages; set aside by the author after seeing them (decision 13). Its branch is kept and not merged | — | 9 (took 6.9) |
 | **M3 Build** | the five sections, the header and the card, the two layouts, themes, languages, motion, the facade, the fallbacks (FR-01 to FR-17, FR-21, FR-22) with their tests. First slice: the page as static HTML and CSS in the three languages and both themes, for the author to see before anything else is built | every journey passes in the three engines; the author has seen the static page at 360, 1024 and 1280 px wide and accepted it | 23 |
-| **M4 Hardening** | published at the preview address: accessibility, the engines and the in-app browsers by hand, the weight and speed budgets, the final preview images, the counter (FR-23) | NFR-01 to NFR-05 hold, with their numbers recorded | 4 |
+| **M4 Hardening** | seen locally and on the preview as merged on 2026-12-03, and published just before launch (decision 51): accessibility, the engines and the in-app browsers by hand, the weight and speed budgets, the final preview images, the counter (FR-23) | NFR-01 to NFR-05 hold, with their numbers recorded | 4 |
 | **M5 Launch** | the final copy in the three languages, the CV files (FR-18), the two closing tests, the link check; then the designed page takes the root and the preview goes | both closing tests pass; no placeholder is left in the build; the author says go, and the root shows the designed page | 3 |
 
 There is no M2: version 1's motion prototype has nothing left to compare,
@@ -771,12 +802,6 @@ page and says yes or names what changes:
 - the preview image (decision 21), drawn at the first slice and made
   final at hardening.
 
-**Decided in words, still open.**
-
-- **OD-1 The counting service.** Recommended: GoatCounter's hosted service,
-  with its script served from this site; the alternative is to count
-  nothing.
-
 **Decided since version 1:** the form of the page, its model, its motion,
 its typeface, its colours, the card, the theme, the language line, the
 identity, the budgets, the plan and Pendulum's facade (decisions 13 to
@@ -787,7 +812,8 @@ favicon and the first screen on a phone, which FR-14 now binds in the
 three languages (27), and Pendulum's start as a recording that plays by
 itself (28); and, with the launch copy, How I work's removal
 (37), the copy (38), the 404 page's title (39) and, for OD-5, the English
-CV on the Spanish page (40).
+CV on the Spanish page (40); and, at hardening, for OD-1, the counting
+service, GoatCounter, called by the page's own script (45).
 
 ---
 
@@ -828,7 +854,7 @@ CV on the Spanish page (40).
 | FR-20 To be found | M0 | unit test |
 | FR-21 The page that is not there | M3 | browser test |
 | FR-22 On paper | M3 | browser test |
-| FR-23 Counting visits | M4 | browser test |
+| FR-23 Counting visits | M4 | unit test; browser test |
 | FR-24 The sober page first | M0 | browser test |
 | FR-25 The favicon | M3 | unit test |
 | NFR-01 Weight | M3, M4 | unit test over the build |

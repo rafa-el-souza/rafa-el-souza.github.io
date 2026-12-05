@@ -61,7 +61,11 @@ One family, Fira Sans (SIL Open Font License), served from this site as
 three upright files of the Latin subset: weights 400, 600 and 800, about
 74 kB together (NFR-01 allows 120 kB for the Opening's fonts). No italic
 is loaded; a text that needs one adds a fourth file by an entry in
-`decisions.md`. `font-display: swap`; the fallback is the system's sans.
+`decisions.md`. `font-display: swap`. Until the files arrive, the text is
+set in a fallback with Fira Sans's measures (decision 46): Arial, or
+Liberation Sans, which has Arial's measures, then Roboto, each scaled so
+that the page's text takes the width it takes in Fira Sans, with Fira
+Sans's ascent and descent; the system's sans after them.
 
 The root size is 112.5 % (18 px at the browser's default); sizes below are
 in that `rem`.

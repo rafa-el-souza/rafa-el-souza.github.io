@@ -703,9 +703,212 @@ case in each engine, showed it; Chromium and Firefox came back to the
 pixel every time, and no run outside CI did otherwise. With the page set to
 forget its scroll, both tests fail, in Chromium and in WebKit.
 
+## 45. Visits are counted by GoatCounter, through the page's own call
+
+*2026-12-04.* GoatCounter's hosted service counts visits (decision 7), at
+the site's code `rafasouza`. The page does not load GoatCounter's script:
+a module of its own (`src/behaviour/count.ts`) sends one request to the
+service's `/count` once the page has loaded and is shown, with the path,
+the referrer, the `ref` tag and the screen's width, and without cookies;
+it does not read the answer. The tag goes as the query from which
+GoatCounter reads a campaign's source, and leaves the address shown
+whether it is counted or not. The page counts at the site's own address
+alone. The policy's `connect-src` names the counter's origin (S-3). The
+author chose GoatCounter over counting nothing, which answers OD-1; the
+page's own call over GoatCounter's script served from this site, which
+OD-1 recommended; and counting at the site's own address alone over
+counting everywhere but on a local address, as GoatCounter's script does.
+
+**Why.** GoatCounter sets no cookie and stores neither the IP address nor
+the user agent: it keeps them in memory for eight hours, tied to a random
+identifier, to count one visit once (its documentation, "Sessions
+and visitors", read on 2026-12-04). Its script, `count.js`, read the same
+day, writes to local storage when an address ends in
+`#toggle-goatcounter`, which S-1 does not allow; honours neither Global
+Privacy Control nor Do Not Track; sends the page's title; and, refused,
+falls back to an image, which would bring the counter's origin into
+`img-src` too. Its documentation says that the parameters of `/count` are
+stable and that an integration of one's own is safe. The module adds
+1,387 bytes to the script, 534 compressed with gzip. At the site's own
+address alone, the review copy opened from disk, the build on a machine
+and CI's runs are not counted as visits; the browser tests load the build
+under the site's address, with every request answered on the machine, to
+check the call itself.
+
+## 46. Until Fira Sans arrives, a fallback with its measures
+
+*2026-12-04.* After Fira Sans, the page's type names fallback faces made
+of fonts the system has: Arial, or Liberation Sans, which has Arial's
+measures, then Roboto. Each is scaled by `size-adjust` so that the page's
+own text in the three languages takes the width it takes in Fira Sans, and
+given Fira Sans's ascent and descent and no line gap, so that the swap to
+Fira Sans moves the page as little as one width for all its text can.
+Fira Sans's 600 and 800 are measured against the bold. This is the
+fallback decision 44 left to hardening. The fonts are not preloaded: the
+author chose the fallback alone over the fallback with the three fonts
+preloaded, measured below.
+
+**Why.** On the published preview, Lighthouse 13.7.0 with mobile
+emulation measured a Cumulative Layout Shift of up to 0.044 on the English
+page, over NFR-02's 0.02, and its audit named the web font's arrival as
+the cause. Fira Sans has 1000 units to the em, an ascent of 935, a
+descent of 265 and no line gap. Its width over Arial's, read from the font
+files over the visible text of the three pages, is 100.78 % at 400, and
+94.67 % and 94.80 % at 600 and 800 against Arial Bold; over Roboto's,
+101.69 %, 100.41 % and 100.54 %. Measured on the wrapping text alone, as
+Firefox and WebKit shape it, the ratio at 400 is 100.6 %.
+
+The layout shift of a first visit in Chromium, throttled as Lighthouse's
+mobile run is (150 ms of round trip, 1.6 Mbit/s, the processor four times
+slower), at 412 × 823, the median of three loads, each language in the
+order pt, en, es: before, 0.0463, 0.0431, 0.0204; with the fallback,
+0.0029, 0.0007, 0.0192. The first paint stayed at about 0.7 s. With the
+three fonts preloaded as well, the shift was 0 in each language, and the
+first paint came about 0.23 s later, at about 0.93 s, the time the fonts
+take to arrive.
+
+What it does not do. One width for all the text cannot match each
+paragraph: a paragraph is up to 5 % wider or narrower in Fira Sans than in
+the fallback, so at 360 px one can still gain or lose a line. Firefox does
+not set text in a `local()` face while the web font is loading; it uses the
+system's font, so it gains nothing. WebKit on Linux does not find the bold
+by its full name; Safari on Apple's systems is seen by hand.
+
+## 47. The designed page may connect to its own origin
+
+*2026-12-04.* The designed page's policy allows connections to the site's
+own origin as well as the counter's: `connect-src 'self'
+https://rafasouza.goatcounter.com`. The page makes no call to its own
+origin. The sober page and the page of an unknown address keep their
+policies; at launch the designed page takes the root (§8). The author chose
+this over keeping the policy and checking Lighthouse's `robots.txt` audit
+by hand.
+
+**Why.** Lighthouse reads `robots.txt` from inside the page, under the
+page's policy. Lighthouse 13.7.0, on 2026-12-04, found the published sober
+page's `robots.txt` invalid ("Fetch of robots.txt failed: ... CSP
+violation") and gave it an SEO score of 92, every other SEO audit passing;
+the designed page's policy refused the same fetch. NFR-02 asks for 100. A
+crawler reads the file from the host, not from the page, and the file is
+valid. The site's own origin serves public static files alone, and only
+the site's own script runs (`script-src 'self'`, no inline script), so
+allowing it lets nothing out that is not already public.
+
+## 48. The counter also counts the sections seen and the actions used
+
+*2026-12-04.* Besides the visit (decision 45), the page counts, as
+GoatCounter's events: the section the address names on arrival; each
+section the first time its heading comes into view; and each action the
+first time it is used, named with its place and the page's language
+(`en/click/opening-cv-en`). The actions are the CV links, the e-mail and
+its copy control, the profiles, each project's links, Pendulum's play
+control, the language links, the open-source links and this site's code.
+An event carries its name alone, and each name is sent once in a page's
+life, so a visit sends at most one request per section and per action. The
+request of a click on a link out is kept alive, so that it is counted
+though the page is left. The author chose these three over the visit
+alone, and over sending also the screen's height and density, the page's
+title, or the theme and reduced motion. This extends decision 45, whose
+count of the visit stands.
+
+**Why.** The page is made for a job search (decision 7). A CV is a file of
+this site, and no counter sees it downloaded: a click on its link is the
+only sign that it was opened. The sections seen say whether readers go
+past the Opening; the arrival says which links to a section are used. The
+counter's script grows from 1,387 to 4,126 bytes, 1,504 compressed with
+gzip; all the JavaScript is 3,657 bytes compressed, of NFR-01's 30,000.
+GoatCounter's terms, read on 2026-12-04, offer the hosted service free
+for "reasonable public usage", a personal website among it. What is not
+counted: a request an ad blocker refuses (GoatCounter's documentation
+estimates that a third of pageviews are lost so), and a CV opened from a
+long press's menu, which fires no click.
+
+## 49. The budgets, as measured at hardening
+
+*2026-12-04.* What NFR-01, NFR-02 and NFR-04 measured at hardening, on
+this branch's build and on the preview published from `main`.
+
+**NFR-01**, this branch's build, compressed with gzip; the unit test over
+the build holds. The designed page's HTML: 5,122 bytes in Portuguese,
+4,908 in English, 5,119 in Spanish, of 20,000. All CSS: 4,220 of 30,000.
+All JavaScript, the counter's included: 3,657 of 30,000. The three fonts:
+73,848 of 120,000. The first view: 85,566, 85,352 and 85,563 of 200,000.
+Everything a language loads but Pendulum's recording: 359,249, 359,035
+and 359,246 of 600,000. The larger recording, as served: 851,636 of
+900,000.
+
+**NFR-02**, Lighthouse 13.7.0, mobile emulation with simulated
+throttling, run from a container on a machine of two cores, on the
+published preview (before decisions 45 to 48), three runs per language:
+Performance from 74 to 100, medians 95, 99 and 100 (pt, en, es);
+Accessibility and Best Practices 100 in all nine; SEO 54 in Portuguese and
+61 in English and Spanish. Largest Contentful Paint from 0.92 to 1.18 s,
+of 1.8. Cumulative Layout Shift up to 0.0442, on the English page, of
+0.02: decision 46. Total Blocking Time, medians 52, 105 and 61 ms, of 50,
+from 28 to 1,077 ms.
+
+SEO's three findings: the preview's `noindex`, which goes at launch (§8);
+the Portuguese page's canonical address, the domain's root, which
+Lighthouse reads as a page pointing to the home page, and which is the
+page's own address at launch; and `robots.txt` read through the page's
+policy, decision 47.
+
+Total Blocking Time follows the machine's load more than the page. This
+branch's build served on the same machine, five runs per language: medians
+54, 65 and 57 ms, from 18 to 317, for the same page; between two runs its
+main thread's time went from 1.1 s to 2.4 s, with the machine's load
+average between 2.3 and 4 on its two cores. The long tasks are the
+document's style, layout and paint, on 165 elements; the page's script
+takes from 72 to 139 ms of the load under the fourfold slowdown. It is
+measured again at launch, on a machine at rest.
+
+**NFR-04**, beyond CI's axe run, keyboard walk and contrast test. By a
+session, on this branch's build in Chromium, Firefox and WebKit: at 200 %
+and 400 % zoom of a window of 1280 × 720 (640 and 320 CSS pixels wide),
+in the three languages, and in both themes in Chromium, no horizontal
+scroll and no element outside the viewport; with reduced motion asked
+for, no animation or transition starts and the recording does not play,
+its play control shown; the English page's accessibility tree, read in
+Chromium, has one first-level heading, the four sections after the
+Opening as named regions, heading levels without a gap, and a name for
+every link, button and image. The screen reader's pass is by hand.
+
+## 50. The privacy note says what is counted
+
+*2026-12-04.* The privacy note, in the three languages, says that the
+site uses no cookies and stores nothing in the browser; that GoatCounter
+counts the visits, and what of them: the page, the section a link opened,
+the sections seen, the links and buttons used, the address the reader came
+from, the tag of a link the author shared and the screen's width; what
+GoatCounter works out from the request and keeps, and for how long; and
+that Global Privacy Control or Do Not Track turns the count off. Its two
+sentences on GitHub Pages and on Pendulum stand. This replaces the note's
+opening of decision 38, "Sem cookies." The author approved the words in
+the three languages, choosing the shorter of two drafts, which names the
+counted links and buttons as a group, over one that lists them.
+
+**Why.** FR-23 and S-7 ask the note to say what the counter makes true
+(FR-17). The page's own storage is none, but Pendulum's frame, once
+started, runs with its own site's (S-1), so the note speaks for this
+site. The settings keep their English names in the three languages: they
+are the names a reader looks for.
+
+## 51. Hardening's work is published once, just before launch
+
+*2026-12-05.* The work of hardening (M4), and what follows it before
+launch, stays on branches that are not pushed, and is published once,
+just before the designed page moves to the root (M5). Until then the
+preview keeps the build merged on 2026-12-03 (decision 33). A slice made
+before then branches from the one before it, since `main` does not move.
+The author chose this over publishing hardening at the preview first.
+
+**Why.** The author's decision. What it moves: the hand checks on the
+published preview see the page without the counter, the fallback font and
+the new privacy note; Safari's check of the font's arrival and the link
+previews with the final images wait for the publication; NFR-02's
+Lighthouse run on the published page with this work is made at launch;
+and the counter counts nothing before then.
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.
-
-Decided in words, not yet: the counting service (recommended: GoatCounter's
-hosted service, with its script served from this site).

@@ -135,6 +135,13 @@ export const LINKS = {
  */
 export const PIECE = ADDRESSES.pendulum;
 
+/**
+ * Where a visit is counted (FR-23, decision 45): GoatCounter's hosted
+ * service, at the site's own code, which is public. Its origin is the one
+ * the designed page may connect to (S-3).
+ */
+export const COUNTER = "https://rafasouza.goatcounter.com/count";
+
 /** A word of a line of copy that is a link, and where it leads. */
 export interface InlineLink {
   readonly text: string;

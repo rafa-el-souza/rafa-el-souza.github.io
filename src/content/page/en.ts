@@ -145,7 +145,7 @@ export const en: PageCopy = {
       "This site is TypeScript with no framework and no runtime dependency, written by AI coding agents (Claude Code) from a written specification, with tests and CI. The code is open.",
     source: "See the code",
     privacy:
-      "No cookies. The site is hosted on GitHub Pages, which logs the IP address of each request under GitHub's policy. Pendulum, once you start it, is loaded from its own site, pendulum.rafasouza.dev.br, which counts visits with Cloudflare Web Analytics.",
+      "This site uses no cookies and stores nothing in your browser. It counts visits with GoatCounter: the page, the section a link opened and the sections seen, the links and buttons used, the address you came from, the tag of a link I shared and your screen's width. From the request, GoatCounter works out the browser, the operating system, the country and the language, and stores each only as a count, apart from the others. It keeps in memory, for up to 8 hours, the IP address and the line in which the browser says what it is, only to count one visit once, and never stores them. With Global Privacy Control or Do Not Track switched on in your browser, nothing is counted. The site is hosted on GitHub Pages, which logs the IP address of each request under GitHub's policy. Pendulum, once you start it, is loaded from its own site, pendulum.rafasouza.dev.br, which counts visits with Cloudflare Web Analytics.",
     licence:
       "© 2026 Rafa Souza. Code under the MIT license; texts and CV, all rights reserved.",
   },
