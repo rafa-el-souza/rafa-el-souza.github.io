@@ -474,12 +474,11 @@ test.describe("FR-07 without JavaScript", () => {
       copy.contact.cv.other,
       copy.contact.colophon,
       copy.contact.source,
-      copy.contact.privacy,
       copy.contact.licence,
     ];
-    const shown = await page.evaluate(() =>
-      document.body.innerText.replaceAll(/\s+/g, " "),
-    );
+    const drawn = () =>
+      page.evaluate(() => document.body.innerText.replaceAll(/\s+/g, " "));
+    const shown = await drawn();
     for (const each of strings) {
       // in the response as sent, and drawn
       expect(html.replaceAll("\u00a0", " "), each).toContain(
@@ -487,6 +486,17 @@ test.describe("FR-07 without JavaScript", () => {
       );
       expect(shown, each).toContain(each);
     }
+    // the privacy note is the browser's own disclosure (FR-17): whole in the
+    // response, its opening drawn, and the rest drawn once the reader opens
+    // it, which needs no script
+    const note = copy.contact.privacy;
+    expect(html.replaceAll(/<[^>]+>/g, "")).toContain(
+      note.replaceAll("&", "&amp;").replaceAll('"', "&quot;"),
+    );
+    expect(shown).toContain(note.slice(0, note.indexOf(":") + 1));
+    expect(shown).not.toContain(note);
+    await page.locator("details.privacy summary").click();
+    expect(await drawn()).toContain(note);
     const ids = await page
       .locator("main section")
       .evaluateAll((sections) => sections.map((section) => section.id));

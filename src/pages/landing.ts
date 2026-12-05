@@ -112,6 +112,22 @@ function figures(rows: readonly Figure[], asOf: string): string {
 }
 
 /**
+ * The privacy note behind the browser's own disclosure (FR-17, decision
+ * 52): in view, the note up to its first colon, which says that the site
+ * uses no cookies and who counts the visits; behind it the rest, which the
+ * stylesheet runs on in the same paragraph once opened, and prints whole
+ * (FR-22). The words and their order are the note's own; no script takes
+ * part (FR-07).
+ */
+function disclosure(note: string): string {
+  const cut = note.indexOf(":") + 1;
+  if (cut === 0) {
+    throw new Error(`the privacy note "${note}" has no colon to be cut at`);
+  }
+  return `<details class="privacy"><summary>${escape(note.slice(0, cut))}</summary>${escape(note.slice(cut))}</details>`;
+}
+
+/**
  * The designed page in one language (docs/design.md FR-01): one scrolling
  * document of five sections, a header that scrolls away and, on a wide
  * viewport tall enough to hold it, a card that stays. The card's block is a
@@ -287,7 +303,7 @@ export function landingPage(language: Language, base = "/"): string {
         <footer class="small">
           <p>${parts(copy.contact.languages + SEPARATOR + copy.opening.place)}</p>
           <p>${escape(copy.contact.colophon)} <a href="${LINKS.source}">${escape(copy.contact.source)}</a></p>
-          <p>${escape(copy.contact.privacy)}</p>
+          ${disclosure(copy.contact.privacy)}
           <p>${escape(copy.contact.licence)}</p>
         </footer>
       </section>

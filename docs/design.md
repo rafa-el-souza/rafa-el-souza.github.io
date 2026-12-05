@@ -207,9 +207,11 @@ still and the link to the piece remain), the carried fragment of FR-12 and
 the visit counter. No content is rendered by script: a script adds only
 the empty status region through which the copy control's confirmation
 reaches assistive technology, and the recording's video and the live
-piece's frame while they are there.
+piece's frame while they are there. The privacy note's disclosure (FR-17)
+is the browser's own and needs no script.
 - Given scripts off, When `/es/` loads, Then every string of the five
-  sections is in the HTML response and visible by scrolling.
+  sections is in the HTML response and visible by scrolling, the rest of
+  the privacy note once the reader has opened it.
 
 ### 4.2 Motion
 
@@ -412,10 +414,18 @@ the content files.
 address is also visible text, with a control that copies it. There is no
 form. The colophon says in a line or two how the site is made and links to
 this repository; the privacy note says in one paragraph what FR-23 and §7
-make true; the licence line says what may be reused (decision 10).
+make true; the licence line says what may be reused (decision 10). The
+note is long, so only its opening stays in view: the text up to its first
+colon, which says that the site uses no cookies and who counts the visits.
+The rest is behind the browser's own disclosure, with the approved words
+in their order, and runs on in the same paragraph once opened
+(decision 52).
 - Given the Contact section, When the copy control is activated, Then the
   clipboard holds the address, and the control says so in the page's
   language, to assistive technology too.
+- Given scripts off, When the privacy note's opening is activated by a
+  click or from the keyboard, Then the rest of the note is shown after it,
+  and activating it again hides the rest.
 
 **FR-18 The CV files.** The CV is a PDF per language, served from this site:
 the Portuguese file on the Portuguese page, the English one on the English
@@ -464,9 +474,10 @@ in order, dark on white, without the language links, the header's CV link
 (the Opening prints the same file's address) and the controls of the
 Pendulum figure,
 with the card's block in the Opening and each link's whole final address
-after its text, except where the text is the address.
-- Given print media, Then every section's text is visible and no fact or
-  action is printed twice.
+after its text, except where the text is the address. The privacy note is
+printed whole, whether the reader opened it or not.
+- Given print media, Then every section's text is visible, the whole
+  privacy note included, and no fact or action is printed twice.
 
 ### 4.6 Measuring
 
@@ -522,7 +533,9 @@ sentence, the city and time zone, links to the two live projects, GitHub,
 LinkedIn and the e-mail address. It comes in the three languages at their
 final addresses, with links between them, follows the browser's theme with
 system colours, and carries FR-19's and FR-20's tags with a plain preview
-image. It has no script, no animation and no web font. The designed page
+image, which the final images replace at hardening (decision 54): its
+name, sentence and role are the designed page's. It has no script, no
+animation and no web font. The designed page
 replaces it whole at launch (M5, decision 8); until then the designed page
 is published only at the preview address (§9).
 - Given the first deploy, Then `/`, `/en/` and `/es/` each answer in their

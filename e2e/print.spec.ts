@@ -137,6 +137,18 @@ for (const viewport of WIDTHS) {
         expect(text, line).toContain(line);
       }
 
+      // the privacy note is whole on paper though closed on the screen,
+      // and nothing marks its control
+      const note = page.locator("details.privacy");
+      expect(
+        await note.evaluate((element) => element.hasAttribute("open")),
+      ).toBe(false);
+      expect(
+        await note
+          .locator("summary")
+          .evaluate((element) => getComputedStyle(element, "::before").display),
+      ).toBe("none");
+
       // no fact printed twice
       await expect(page.locator(".facts li:visible")).toHaveCount(3);
       expect(text.split(copy.opening.availability)).toHaveLength(2);

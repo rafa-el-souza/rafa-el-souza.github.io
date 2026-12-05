@@ -909,6 +909,99 @@ previews with the final images wait for the publication; NFR-02's
 Lighthouse run on the published page with this work is made at launch;
 and the counter counts nothing before then.
 
+## 52. The privacy note keeps its opening in view; the rest is behind a disclosure
+
+*2026-12-05.* The privacy note of decision 50 is seven sentences: eight
+lines of small type at 1280 px, twenty at 360 px, the largest block of
+the footer. It is now the browser's own disclosure (`details`), closed.
+In view stays the note up to its first colon, in each language the
+sentence that the site uses no cookies and the words that GoatCounter
+counts the visits; the rest opens at a click or from the keyboard and runs
+on in the same paragraph, so that the open note is the paragraph it was.
+The words and their order are those approved; the page cuts the note at
+the colon and adds none. On paper the note is whole, opened or not. The
+author chose this, seeing the three built side by side, over the same
+disclosure cut after the first sentence and over the note left whole.
+
+**Why.** Cut after the first sentence, the closed note says only what the
+site does not do, and that it counts visits is behind a click; cut at the
+colon, it says both, and the colon announces what the control opens. A
+page of its own was not built: the note has to be whole when the page is
+printed, so its text would stay in the page and the new page would be a
+second copy, with new words to approve in three languages (a link, a
+title, a way back) and three new addresses.
+
+**Evidence.** No script takes part (FR-07). Checked in Chromium 158,
+Firefox 159 and WebKit 27.2, in the three languages, with scripts on and
+off: closed, the rest is not drawn; a click opens it and Enter closes it;
+open, it flows in the summary's paragraph; in print media it is drawn
+whole while closed. The run-on and the print of a closed note rest on the
+`::details-content` pseudo-element (Chrome 131, Safari 18.4, Firefox 143,
+all of 2024 and 2025). A browser older than those opens the rest as a
+block under the opening, and prints a closed note's opening alone. The
+counter counts links and buttons (decision 48); the disclosure is neither
+and is not counted, so the note's own account of what is counted stands.
+
+## 53. Contact's footer takes 38 rem
+
+*2026-12-05.* Contact's footer takes at most 38 rem (684 px), in the
+middle of the text's column of 46.9 rem, and the lines of each of its
+paragraphs are balanced. The author chose it, seeing 46.9, 40, 38, 34.7
+and 30 rem side by side, each with the privacy note closed, open and
+whole.
+
+**Why.** 38 rem is the narrowest of the five at which, in the three
+languages, each paragraph of the footer takes its fewest lines with the
+note closed: the languages and the place one, the colophon two, the note
+one, the licence one. The closed note in Portuguese, the longest of the
+three, is 37.1 rem wide with its triangle. The width of the two buttons,
+34.7 rem, was the option at hand; there the colophon takes three lines in
+Portuguese and Spanish and the closed note two. With the note closed
+nothing reaches the edge at 38 rem or above, so 38, 40 and 46.9 rem look
+alike; they differ in the open note, which at 38 rem runs to nine or ten
+lines of about a hundred characters, against eight of about a hundred and
+fifteen in the whole column.
+
+**Evidence.** Measured in Chromium at 1024 and 1280 px, the footer's four
+paragraphs take 1, 2, 1 and 1 lines in the three languages, the widest
+670 px; the open note 9 lines in Portuguese and English and 10 in
+Spanish. At 360 px the measure changes nothing. Seen at 360, 1024 and
+1280 px in the three languages and both themes, closed and open. This and
+decision 52 add no pair of colours: the triangle is the accent on the
+ground, the note's opening the muted text there, and under the pointer
+the ink (`visual.md` §2).
+
+## 54. The preview image is the page's first screen, in the light theme
+
+*2026-12-05.* The final preview images (FR-19), one per language at
+1200 × 630, are laid out as the page's first screen on a wide viewport:
+on the light theme's ground, the name at the top, the Opening's sentence
+in the middle, and under the dashed rule of the sections the role and the
+stack line. The sentence is at 59 px in the three languages. The author
+chose it, seeing five candidates in the three languages at full size and
+reduced to 520 and 300 px wide: this one; the sentence first, signed by
+the name and the role; the same centred; this one in the dark theme; and
+this one on the accent with the filled button's white. It refines the
+drawing shown at the first slice, and closes what decision 21 left to be
+seen.
+
+**Why.** It is the page as a reader finds it, and it adds nothing to the
+tokens (decision 21). On the accent the image stands out more in a feed,
+but the accent marks what can be activated and the name of each section,
+and nothing else (`visual.md` §2). Centred, it loses the left edge that
+the wide page has.
+
+**Evidence.** One size for the three languages: the English sentence, the
+longest, fits at 59 px with 34 px between it and its neighbours, the
+Spanish at 61 and the Portuguese at 69. At 59 px each takes four lines,
+and in each the last line starts after the colon. The files are 62, 65
+and 61 kB (pt, en, es); no page loads them, so NFR-01 does not count
+them. They replace the sober page's plain images under the same
+addresses: while the sober page holds the root it names them too, and its
+name, sentence and role are the same strings. Not checked yet: the
+preview as a pasted link shows it (FR-19), which waits for the
+publication (decision 51).
+
 ## Open
 
-Decided by seeing: the preview image, at hardening.
+Nothing.
