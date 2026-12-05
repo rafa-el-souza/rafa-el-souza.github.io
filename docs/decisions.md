@@ -909,6 +909,39 @@ previews with the final images wait for the publication; NFR-02's
 Lighthouse run on the published page with this work is made at launch;
 and the counter counts nothing before then.
 
+## 52. The privacy note keeps its opening in view; the rest is behind a disclosure
+
+*2026-12-05.* The privacy note of decision 50 is seven sentences: eight
+lines of small type at 1280 px, twenty at 360 px, the largest block of
+the footer. It is now the browser's own disclosure (`details`), closed.
+In view stays the note up to its first colon, in each language the
+sentence that the site uses no cookies and the words that GoatCounter
+counts the visits; the rest opens at a click or from the keyboard and runs
+on in the same paragraph, so that the open note is the paragraph it was.
+The words and their order are those approved; the page cuts the note at
+the colon and adds none. On paper the note is whole, opened or not. The
+author chose this, seeing the three built side by side, over the same
+disclosure cut after the first sentence and over the note left whole.
+
+**Why.** Cut after the first sentence, the closed note says only what the
+site does not do, and that it counts visits is behind a click; cut at the
+colon, it says both, and the colon announces what the control opens. A
+page of its own was not built: the note has to be whole when the page is
+printed, so its text would stay in the page and the new page would be a
+second copy, with new words to approve in three languages (a link, a
+title, a way back) and three new addresses.
+
+**Evidence.** No script takes part (FR-07). Checked in Chromium 158,
+Firefox 159 and WebKit 27.2, in the three languages, with scripts on and
+off: closed, the rest is not drawn; a click opens it and Enter closes it;
+open, it flows in the summary's paragraph; in print media it is drawn
+whole while closed. The run-on and the print of a closed note rest on the
+`::details-content` pseudo-element (Chrome 131, Safari 18.4, Firefox 143,
+all of 2024 and 2025). A browser older than those opens the rest as a
+block under the opening, and prints a closed note's opening alone. The
+counter counts links and buttons (decision 48); the disclosure is neither
+and is not counted, so the note's own account of what is counted stands.
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.

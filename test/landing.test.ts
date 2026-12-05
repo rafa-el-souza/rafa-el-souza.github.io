@@ -179,12 +179,30 @@ describe.each(LANGUAGES)("the designed page in %s", (language) => {
       copy.contact.sentence,
       copy.contact.languages,
       copy.contact.colophon,
-      copy.contact.privacy,
       copy.contact.licence,
     ];
     for (const each of shown) {
       expect(occurrences(html, each), each).toBeGreaterThanOrEqual(1);
     }
+    // the privacy note is in two elements; read as text it is the note
+    expect(
+      occurrences(html.replaceAll(/<[^>]+>/g, ""), copy.contact.privacy),
+    ).toBe(1);
+  });
+
+  test("FR-17 the privacy note is the browser's own disclosure, closed: in view the note up to its first colon, and the rest after it, the two read together being the note as approved", () => {
+    const cut = copy.contact.privacy.indexOf(":") + 1;
+    expect(texts(html, "summary")).toEqual([
+      copy.contact.privacy.slice(0, cut),
+    ]);
+    // the rest follows the summary directly, to the end of the disclosure
+    const rest =
+      /<details class="privacy"><summary>[^<]*<\/summary>([^<]*)<\/details>/.exec(
+        html,
+      )?.[1] ?? "";
+    expect(text(`<p>${rest}</p>`, "p")).toBe(copy.contact.privacy.slice(cut));
+    // closed until the reader opens it, and the only disclosure of the page
+    expect(tags(html, "details")).toEqual([{ class: "privacy" }]);
   });
 
   test("FR-07 the controls that need a script are in the HTML hidden, and the one script is the site's own bundle", () => {

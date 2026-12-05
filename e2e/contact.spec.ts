@@ -90,3 +90,43 @@ test("FR-17 where the browser cannot write to the clipboard, the control stays h
     sectionOf(page, "en", "contact").getByRole("link", { name: EMAIL }),
   ).toBeVisible();
 });
+
+// The privacy note (FR-17, decision 52) is the browser's own disclosure: no
+// script takes part, so it is tried with scripts off (FR-07).
+test.describe("FR-17 the privacy note, with scripts off", () => {
+  test.use({ javaScriptEnabled: false });
+
+  for (const language of LANGUAGES) {
+    test(`FR-17 FR-07 ${language}: with scripts off, the privacy note shows its opening alone, a click opens the rest in the same paragraph, and the keyboard closes it`, async ({
+      page,
+    }) => {
+      const note = PAGE_COPY[language].contact.privacy;
+      const cut = note.indexOf(":") + 1;
+      await page.goto(designed(language));
+      const disclosure = sectionOf(page, language, "contact").locator(
+        "details.privacy",
+      );
+      const summary = disclosure.locator("summary");
+      await expect(summary).toHaveText(note.slice(0, cut));
+      // what is drawn of the note, and how tall
+      const drawn = () =>
+        disclosure.evaluate((element) => ({
+          text: (element as HTMLElement).innerText.replaceAll(/\s+/g, " "),
+          height: element.getBoundingClientRect().height,
+          flow: getComputedStyle(element, "::details-content").display,
+        }));
+      const closed = await drawn();
+      expect(closed.text.trim()).toBe(note.slice(0, cut));
+
+      await summary.click();
+      const open = await drawn();
+      expect(open.text.trim()).toBe(note);
+      expect(open.height).toBeGreaterThan(closed.height);
+      expect(open.flow).toBe("inline");
+
+      await summary.focus();
+      await page.keyboard.press("Enter");
+      expect(await drawn()).toEqual(closed);
+    });
+  }
+});

@@ -92,6 +92,16 @@ test("FR-16 each open-source line holds its links, in every language", () => {
   }
 });
 
+test("FR-17 the privacy note's first colon, where the page cuts it, comes after it has said that the site uses no cookies and who counts the visits, in each language", () => {
+  for (const language of LANGUAGES) {
+    const [inView = "", ...rest] =
+      PAGE_COPY[language].contact.privacy.split(":");
+    expect(rest.length, language).toBeGreaterThan(0);
+    expect(inView, language).toContain("cookies");
+    expect(inView, language).toContain("GoatCounter");
+  }
+});
+
 test("FR-23 the privacy note names the service that counts visits, and the two settings that turn it off, in each language", () => {
   for (const language of LANGUAGES) {
     const note = PAGE_COPY[language].contact.privacy;

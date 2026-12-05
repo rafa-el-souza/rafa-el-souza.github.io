@@ -828,8 +828,46 @@ figcaption {
   margin-top: 2.5rem;
 }
 
-.contact footer p {
+.contact footer p,
+.privacy {
   margin-top: 0.5rem;
+}
+
+/*
+ * The privacy note (decision 52): the browser's own disclosure. Its opening
+ * stays in view as the summary, marked by a triangle in the accent that
+ * points down while the note is open; opened, the rest runs on in the same
+ * paragraph.
+ */
+.privacy summary {
+  display: inline;
+  cursor: pointer;
+}
+
+.privacy summary::-webkit-details-marker {
+  display: none;
+}
+
+.privacy summary::before {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 0.62em;
+  margin-right: 0.45em;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.privacy[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.privacy summary:hover {
+  color: var(--ink);
+}
+
+.privacy[open]::details-content {
+  display: inline;
 }
 
 /* ---------- phone-sized: the actions come first, so that the first screen answers (FR-14) ---------- */
@@ -1360,5 +1398,15 @@ figcaption {
   /* the address's own text is its address */
   .address a::after {
     content: none;
+  }
+
+  /* the privacy note is whole on paper, open or not, and nothing marks a control */
+  .privacy summary::before {
+    display: none;
+  }
+
+  .privacy:not([open])::details-content {
+    display: inline;
+    content-visibility: visible;
   }
 }

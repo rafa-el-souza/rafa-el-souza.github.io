@@ -174,6 +174,12 @@ seen beside it.
 - **Contact.** Centred: the sentence, the address as text with its copy
   control, the two CV buttons, the two profile icons; then the footer in
   small: languages and place, the colophon, the privacy note, the licence.
+- **Privacy note.** The browser's own disclosure, set as the footer's
+  other paragraphs. Closed, its opening alone, with a small triangle in
+  the accent before it, pointing right; the opening takes `--ink` under
+  the pointer. Open, the triangle points down and the rest runs on in the
+  same paragraph. Nothing eases: the note opens and closes at once. On
+  paper it is whole, without the triangle (decision 52).
 
 ## 6. Motion
 
