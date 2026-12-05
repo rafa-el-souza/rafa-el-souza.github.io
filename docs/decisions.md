@@ -1075,6 +1075,22 @@ written out only in Contact; and words the first screen does not
 explain: Balcão, the glass box, SUS and LLM. They also looked for what
 the page does not say: seniority and the kind of contract.
 
+## 58. The figures and the month, read for the launch
+
+*2026-12-05.* Read again at their sources on the day of publication, as
+decision 38 asks. Balcão has 2,114 RSpec examples: the full suite's run
+in CI on its main branch, on 4 December 2026 at commit `3e7125c`, with no
+failure. Its scorecard still has 33 of 33 health questions tested against
+the real model, the boundary suite of its run of 21 November 2026, and
+its record still holds 22 architecture decisions. Pendulum's README
+still gives 92 equations checked, a tolerance of 1e-12 against the
+reference calculation, and three browser engines. Both projects' figures
+are dated 5 December 2026. The availability line keeps December 2026,
+the month of publication. This replaces the 2,112 examples and the date
+of 3 December in decision 41.
+
+**Why.** A figure shown with a date is read on that date.
+
 ## Open
 
 Nothing.
