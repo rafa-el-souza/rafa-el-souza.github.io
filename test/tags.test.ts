@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
-import { COPY } from "../src/content/copy.ts";
+import { PAGE_COPY } from "../src/content/page/copy.ts";
 import {
   DEFAULT_LANGUAGE,
   LANGUAGES,
@@ -28,7 +28,7 @@ import {
 
 describe.each(LANGUAGES)("the root of %s", (language) => {
   const html = rootPage(language);
-  const copy = COPY[language];
+  const copy = PAGE_COPY[language].site;
   const others = LANGUAGES.filter((other) => other !== language);
 
   test("FR-11 the page declares its own language", () => {
@@ -89,7 +89,8 @@ describe.each(LANGUAGES)("the root of %s", (language) => {
         "@context": "https://schema.org",
         "@type": "Person",
         name: copy.name,
-        jobTitle: copy.role,
+        // the role and the stack, with the separator the templates write between them
+        jobTitle: `${copy.role} · ${copy.stack}`,
         url: `${ORIGIN}/`,
         sameAs: [...SAME_AS],
         knowsLanguage: LANGUAGES.map((each) => LOCALES[each].lang),

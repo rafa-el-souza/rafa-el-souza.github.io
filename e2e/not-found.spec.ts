@@ -75,3 +75,21 @@ test("FR-21 each language's link leads to that language's root", async ({
     );
   }
 });
+
+test("FR-21 the preview's old addresses answer 404 with this page, and its link leads to the designed page at the root (decision 55)", async ({
+  page,
+}) => {
+  for (const path of ["./preview/", "./preview/en/", "./preview/es/"]) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(404);
+    await expect(page).toHaveTitle(PAGE_COPY.pt.notFound.title);
+  }
+  await page
+    .locator(`li[lang="${LOCALES.es.lang}"]`)
+    .getByRole("link", { name: PAGE_COPY.es.notFound.link, exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/es\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    PAGE_COPY.es.opening.sentence,
+  );
+});

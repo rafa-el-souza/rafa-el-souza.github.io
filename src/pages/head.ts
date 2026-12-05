@@ -15,33 +15,14 @@ import {
 import { escape } from "./html.ts";
 
 /**
- * The Content Security Policy (S-3), by meta tag, because the host sends no
- * headers of ours. Nothing is allowed by default; the site's own stylesheet
- * and images are, images because the browser asks for `/favicon.ico` by
- * itself. The sober page has no script and calls no other origin, so there
- * is nothing for `script-src` or `connect-src` to allow. A meta policy
- * cannot set `frame-ancestors`; the page holds nothing worth framing.
+ * The start of every page's head: the encoding, then the page's Content
+ * Security Policy (S-3) before anything it governs, then the viewport and
+ * the two colour schemes, so that the first frame is drawn in the
+ * browser's own. The policy is a meta tag because the host sends no
+ * headers of ours; a meta policy cannot set `frame-ancestors`, and the page
+ * holds nothing worth framing.
  */
-export const POLICY = [
-  "default-src 'none'",
-  "style-src 'self'",
-  "img-src 'self'",
-  "base-uri 'none'",
-  "form-action 'none'",
-].join("; ");
-
-/**
- * The stylesheet, as the build's source names it; the build bundles it and
- * writes its final address into each page.
- */
-export const STYLESHEET = "/src/styles/sober.css";
-
-/**
- * The start of every page's head: the encoding, then the policy before
- * anything it governs, then the viewport and the two colour schemes, so
- * that the first frame is drawn in the browser's own.
- */
-export function headStart(policy: string = POLICY): string {
+export function headStart(policy: string): string {
   return `<meta charset="utf-8" />
     <meta http-equiv="Content-Security-Policy" content="${escape(policy)}" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -49,10 +30,12 @@ export function headStart(policy: string = POLICY): string {
 }
 
 /**
- * The designed page's policy (S-3): the sober page's, the site's own fonts,
- * the site's own script (the modules of §6.5, one file, no inline script and
- * no `eval`), the site's own video (Pendulum's recording, whose poster is an
- * image), connections to the site's own origin and the counter's alone,
+ * The designed page's policy (S-3): nothing by default; the site's own
+ * stylesheet and images, images also because the browser asks for
+ * `/favicon.ico` by itself; the site's own fonts; the site's own script
+ * (the modules of §6.5, one file, no inline script and no `eval`); the
+ * site's own video (Pendulum's recording, whose poster is an image);
+ * connections to the site's own origin and the counter's alone,
  * and frames from Pendulum's origin alone, for the live piece the facade
  * puts in the still's place when the reader asks (FR-15). The counter's is
  * for the calls that count a visit and its events (FR-23); the site's own

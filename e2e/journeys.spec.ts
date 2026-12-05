@@ -23,7 +23,7 @@ import {
 import { collectErrors } from "./errors.ts";
 
 // The five journeys of docs/design.md §3, each one test, in the three
-// engines, against the designed page under the preview path. The demo and
+// engines, against the designed page at the roots. The demo and
 // the piece are the author's other sites and answer from a stub
 // (designed.ts).
 

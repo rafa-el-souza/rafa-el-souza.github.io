@@ -4,7 +4,7 @@ import { gzipSync } from "node:zlib";
 
 import { describe, expect, test } from "vitest";
 
-import { LANGUAGES, LOCALES } from "../src/content/site.ts";
+import { LANGUAGES } from "../src/content/site.ts";
 import { SITE, built, landingFile, tags } from "./built.ts";
 
 /**
@@ -112,11 +112,8 @@ test("NFR-01 all the CSS and all the JavaScript, each within its budget", () => 
   );
 });
 
-/** Each language's two pages: the sober one at the root, and the designed one. */
-const PAGES = LANGUAGES.flatMap((language) => [
-  `${LOCALES[language].path.slice(1)}index.html`,
-  landingFile(language),
-]);
+/** Each language's page, the designed one at its root. */
+const PAGES = LANGUAGES.map(landingFile);
 
 describe.each(PAGES)("%s", (page) => {
   const { first, later } = loads(page, built(page));

@@ -59,8 +59,9 @@ looking for freelance work.
 - **Facade** — a still picture with a play control that is replaced by a
   live thing only when the reader asks.
 - **Content files** — the per-language modules that hold every string.
-- **Preview** — the address where the designed page is published before
-  launch, `/preview/`, marked `noindex` (§9).
+- **Preview** — the address where the designed page was published before
+  launch, `/preview/`, marked `noindex` (§9). Since launch its addresses
+  answer as unknown ones do (FR-21, decision 55).
 
 ---
 
@@ -464,10 +465,14 @@ any unknown path, is one static page in the three languages at once: a line
 in each, with a link to that language's root. Its heading is the name. Its
 title is its own, saying that the page was not found, with the name, in
 Portuguese, the language the document declares (decision 39). It is
-styled like the site, in both themes, and needs no script.
+styled like the site, in both themes, and needs no script. The preview's
+old addresses are unknown paths too (decision 55).
 - Given an unknown path several directories deep, Then the answer is 404
   with this page, under its own title, in the browser's theme, with a line
   and a link to the root in each language, and no script runs.
+- Given `/preview/`, `/preview/en/` or `/preview/es/`, Then the answer is
+  404 with this page, and its links lead to the designed page at the
+  roots.
 
 **FR-22 On paper.** Printed, the page is a plain document: the five sections
 in order, dark on white, without the language links, the header's CV link
@@ -527,19 +532,11 @@ site's.
 
 ### 4.8 The first deploy
 
-**FR-24 The sober page first.** The first deploy publishes a plain page, so
-that the domain answers from the first day: the name, the role line, one
-sentence, the city and time zone, links to the two live projects, GitHub,
-LinkedIn and the e-mail address. It comes in the three languages at their
-final addresses, with links between them, follows the browser's theme with
-system colours, and carries FR-19's and FR-20's tags with a plain preview
-image, which the final images replace at hardening (decision 54): its
-name, sentence and role are the designed page's. It has no script, no
-animation and no web font. The designed page
-replaces it whole at launch (M5, decision 8); until then the designed page
-is published only at the preview address (§9).
-- Given the first deploy, Then `/`, `/en/` and `/es/` each answer in their
-  language, and a pasted link shows a title and a description.
+**FR-24** — retired at launch (the sober page first; decision 55). From
+the first deploy (M0) until launch (M5) the root served a plain page in
+the three languages, with no script, no animation and no web font, so that
+the domain answered from the first day; the designed page replaced it
+whole (decision 8).
 
 ---
 
@@ -630,7 +627,8 @@ five sections. One stylesheet serves the designed page in its three
 languages and the 404 page; one deferred script bundle serves the designed
 page alone, linked after the stylesheet (decision 42); there is no inline
 script. Links between pages and to assets are
-relative, so the same build works at the root and under the preview path;
+relative, so the same build works under any path, as it did under the
+preview's before launch;
 the canonical, alternate and preview-image addresses are absolute and
 always name the final addresses. `/404.html` is the exception: the host
 serves it at any unknown path, however deep, so its links and its
@@ -751,16 +749,19 @@ the counter.
   the `github.io` address redirecting too. Pendulum keeps a subdomain of
   its own (decision 6); a blog repository would answer under `/blog`
   (decision 1).
-- **Before launch.** The root serves the sober page. The designed page is
-  built and seen locally, then published under `/preview/`, marked
-  `noindex` and outside the sitemap, for hardening (M4). CI publishes
-  whatever is on `main`, so the build's pull request is merged only when
-  hardening starts: after the copy and the documents are approved, and
-  with the CV files in the placeholders' place (decision 33). The work of
-  hardening, and what follows it before launch, is not published at the
-  preview: it is published once, just before launch (decision 51). Launch
-  is one pull request: the designed page moves to the root and the
-  preview goes.
+- **Before launch.** The root served the sober page (FR-24, retired). The
+  designed page was built and seen locally, then published under
+  `/preview/`, marked `noindex` and outside the sitemap, for hardening
+  (M4). CI publishes whatever is on `main`, so the build's pull request
+  was merged only when hardening started: after the copy and the
+  documents were approved, and with the CV files in the placeholders'
+  place (decision 33). The work of hardening, and what followed it before
+  launch, was not published at the preview: it is published once, just
+  before launch (decision 51).
+- **Launch.** One pull request: the designed page moves to the root, the
+  sober page and the preview go, and the preview's old addresses answer
+  with the page of an unknown address (decision 55). It is merged on the
+  author's word, once the page published just before it has been checked.
 - **Changing the content.** A change to the content files is a pull request
   like any other. CV files are replaced in place.
 - **After a deploy that changes text or tags:** paste the link into a
@@ -786,7 +787,7 @@ estimates, and each slice records what it actually took.
 | **M1 Design** (closed 2026-11-24) | six full-screen levels drawn as static pages; set aside by the author after seeing them (decision 13). Its branch is kept and not merged | — | 9 (took 6.9) |
 | **M3 Build** | the five sections, the header and the card, the two layouts, themes, languages, motion, the facade, the fallbacks (FR-01 to FR-17, FR-21, FR-22) with their tests. First slice: the page as static HTML and CSS in the three languages and both themes, for the author to see before anything else is built | every journey passes in the three engines; the author has seen the static page at 360, 1024 and 1280 px wide and accepted it | 23 |
 | **M4 Hardening** | seen locally and on the preview as merged on 2026-12-03, and published just before launch (decision 51): accessibility, the engines and the in-app browsers by hand, the weight and speed budgets, the final preview images, the counter (FR-23) | NFR-01 to NFR-05 hold, with their numbers recorded | 4 |
-| **M5 Launch** | the final copy in the three languages, the CV files (FR-18), the two closing tests, the link check; then the designed page takes the root and the preview goes | both closing tests pass; no placeholder is left in the build; the author says go, and the root shows the designed page | 3 |
+| **M5 Launch** | the final copy in the three languages, the CV files (FR-18), the two closing tests, the link check; then the designed page takes the root and the preview goes | the first closing test passes and the second has been asked for (decision 56); no placeholder is left in the build; the author says go, and the root shows the designed page | 3 |
 
 There is no M2: version 1's motion prototype has nothing left to compare,
 since the motion is decided (decision 15).
@@ -803,7 +804,8 @@ who this is, what he does, where he is, whether he is available and for
 what, where the CV is and how to write to him, quoting the page for each
 answer and naming what was unclear or not on that screen. (2) One person
 from outside goes through the page alone on their own phone and says what
-they understood; nobody explains anything.
+they understood; nobody explains anything. The launch does not wait for
+the second's answer, which is recorded when it comes (decision 56).
 
 ---
 
@@ -825,8 +827,11 @@ favicon and the first screen on a phone, which FR-14 now binds in the
 three languages (27), and Pendulum's start as a recording that plays by
 itself (28); and, with the launch copy, How I work's removal
 (37), the copy (38), the 404 page's title (39) and, for OD-5, the English
-CV on the Spanish page (40); and, at hardening, for OD-1, the counting
-service, GoatCounter, called by the page's own script (45).
+CV on the Spanish page (40); at hardening, for OD-1, the counting
+service, GoatCounter, called by the page's own script (45); and, at
+launch, what the preview's old addresses answer (55), that the second
+closing test does not hold the launch up (56), and that the first passes
+with the words as they are (57).
 
 ---
 
@@ -868,7 +873,6 @@ service, GoatCounter, called by the page's own script (45).
 | FR-21 The page that is not there | M3 | browser test |
 | FR-22 On paper | M3 | browser test |
 | FR-23 Counting visits | M4 | unit test; browser test |
-| FR-24 The sober page first | M0 | browser test |
 | FR-25 The favicon | M3 | unit test |
 | NFR-01 Weight | M3, M4 | unit test over the build |
 | NFR-02 Speed | M4, M5 | Lighthouse by hand, recorded |
@@ -878,7 +882,7 @@ service, GoatCounter, called by the page's own script (45).
 | NFR-06 Keeping it true | every milestone | review |
 | S-1 to S-8 | M0, M3, M4 | browser test (S-1, S-3, S-4); CI (S-5); by hand (S-6) |
 
-Retired: FR-02, FR-03, FR-06.
+Retired: FR-02, FR-03, FR-06, FR-24.
 
 ---
 

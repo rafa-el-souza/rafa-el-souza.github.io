@@ -30,8 +30,7 @@ import { collectErrors } from "./errors.ts";
 
 // The designed page in a browser (docs/design.md §4): the header and the
 // card, the sections' addresses, the page without a script, what moves and
-// what does not, the languages and the themes, the first screen. Served
-// under the preview path until launch.
+// what does not, the languages and the themes, the first screen.
 
 const WIDE = { width: 1280, height: 720 };
 
@@ -1062,7 +1061,7 @@ test.describe("FR-12 choosing the language", () => {
     }) => {
       const response = await page.goto(designed("pt"));
       expect(response?.request().redirectedFrom()).toBeNull();
-      expect(new URL(page.url()).pathname).toBe("/preview/");
+      expect(new URL(page.url()).pathname).toBe("/");
       await expect(page.locator("html")).toHaveAttribute(
         "lang",
         LOCALES.pt.lang,

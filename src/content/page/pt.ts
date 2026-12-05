@@ -51,7 +51,7 @@ export const pt: PageCopy = {
     look: "Ele consulta estoque e preço, reserva produtos para retirada e recusa orientação clínica. Ao lado da conversa, mostra cada chamada ao modelo, cada ferramenta, os tokens e o custo.",
     note: "A farmácia é fictícia; o site é uma demonstração, na web e no Telegram.",
     figures: [
-      { value: "2.112", label: "exemplos de RSpec" },
+      { value: "2.114", label: "exemplos de RSpec" },
       {
         value: "33/33",
         label: "perguntas de saúde testadas contra o modelo real",
@@ -59,7 +59,7 @@ export const pt: PageCopy = {
       { value: "22", label: "decisões de arquitetura registradas" },
       { value: "6 dias", label: "até o MVP, metade do prazo planejado" },
     ],
-    asOf: "em 3 de dez. de 2026",
+    asOf: "em 5 de dez. de 2026",
     stack:
       "Rails 8.1 · PostgreSQL 18 · React + TypeScript · Claude (SDK oficial de Ruby) · Kamal 2 · uma VM",
     actions: {
@@ -82,7 +82,7 @@ export const pt: PageCopy = {
       },
       { value: "3", label: "motores de navegador a cada mudança" },
     ],
-    asOf: "em 3 de dez. de 2026",
+    asOf: "em 5 de dez. de 2026",
     stack:
       "TypeScript · WebGL2 puro, sem biblioteca gráfica · cálculo de referência em Python",
     actions: {

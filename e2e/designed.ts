@@ -11,19 +11,18 @@ import {
   LOCALES,
   ORIGIN,
   PIECE,
-  PREVIEW_PATH,
   type Language,
   type Section,
 } from "../src/content/site.ts";
 
 // What the tests of the designed page share (docs/design.md §3, §4): its
-// addresses under the preview path, and a guard that keeps every request on
+// addresses at the roots, and a guard that keeps every request on
 // this machine. The author's other sites (Pendulum's piece, Balcão's demo)
 // are never requested: they count visits, and a test is not a visit.
 
-/** The designed page of a language, under the preview path until launch, relative to the server under test. */
+/** The designed page of a language, at its root, relative to the server under test. */
 export function designed(language: Language, rest = ""): string {
-  return `.${PREVIEW_PATH}${LOCALES[language].path.slice(1)}${rest}`;
+  return `.${LOCALES[language].path}${rest}`;
 }
 
 /** A section's own address in a language (FR-04). */

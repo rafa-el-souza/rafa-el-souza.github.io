@@ -38,7 +38,7 @@ test("FR-21 drawn with the designed page's stylesheet, linked from the root, so 
   const designed = tags(built(landingFile("pt")), "link").find(
     (link) => link.rel === "stylesheet",
   );
-  expect(designed?.href?.replace(/^(?:\.\.\/)+/, "/")).toBe(href);
+  expect(designed?.href?.replace(/^(?:\.{1,2}\/)+/, "/")).toBe(href);
   const icons = tags(html, "link")
     .filter((link) => /icon/.test(link.rel ?? ""))
     .map((link) => link.href);

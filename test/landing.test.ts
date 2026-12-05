@@ -12,7 +12,6 @@ import {
   LINKS,
   LOCALES,
   ORIGIN,
-  PREVIEW_PATH,
   SECTIONS,
   rootUrl,
   type CvLanguage,
@@ -282,8 +281,8 @@ describe.each(LANGUAGES)("the designed page in %s", (language) => {
     for (const href of outside) expect(href).toMatch(/^(https:\/\/|mailto:)/);
   });
 
-  test("FR-20 before launch the designed page is kept out of search, and names the final addresses", () => {
-    expect(meta(html, "name", "robots")).toEqual(["noindex"]);
+  test("FR-20 at its root the designed page is open to search, and names its own canonical address", () => {
+    expect(meta(html, "name", "robots")).toEqual([]);
     const canonical = tags(html, "link").filter(
       (link) => link.rel === "canonical",
     );
@@ -307,7 +306,7 @@ test("FR-25 the designed page links the favicon's three files, this site's, and 
       .map((link) => [
         link.rel,
         link.type,
-        (link.href ?? "").replace(/^(?:\.\.\/)+/, ""),
+        (link.href ?? "").replace(/^(?:\.{1,2}\/)+/, ""),
       ]);
     expect(icons).toEqual([
       ["icon", undefined, "favicon.ico"],
@@ -328,6 +327,7 @@ test("FR-25 the designed page links the favicon's three files, this site's, and 
   expect(fills(dark)).toEqual({ tile: DARK.ink, letters: DARK.bg });
 });
 
-test("FR-20 the preview is not in the sitemap", () => {
-  expect(built("sitemap.xml")).not.toContain(PREVIEW_PATH);
+test("FR-20 the preview is gone: nothing is built under its path, and the sitemap does not name it (decision 55)", () => {
+  expect(existsSync(join(SITE, "preview"))).toBe(false);
+  expect(built("sitemap.xml")).not.toContain("/preview/");
 });

@@ -1,8 +1,8 @@
-// The source of the blank page that stands in for each CV file until the
-// author's files arrive (docs/design.md FR-18, §9): one A4 page that draws
+// The source of the blank page that stood in for each CV file until the
+// author's files arrived (docs/design.md FR-18, §9): one A4 page that draws
 // nothing and holds no text, written out object by object, with the table
-// of where each object starts. public/cv/ holds what this writes, under
-// each CV's name; the launch guard (cv.test.ts) recognises a placeholder by
+// of where each object starts. public/cv/ held what this writes, under
+// each CV's name; the guard in cv.test.ts recognises a placeholder by
 // comparing a file with this, byte for byte.
 
 /** The page's objects, in order: the catalogue, the page tree, the one page. */

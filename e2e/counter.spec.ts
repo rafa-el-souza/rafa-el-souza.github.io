@@ -4,10 +4,10 @@ import {
   COUNTER,
   LOCALES,
   ORIGIN,
-  PREVIEW_PATH,
   type Language,
 } from "../src/content/site.ts";
 import {
+  designed,
   expect,
   scrollTo,
   sectionOf,
@@ -51,7 +51,7 @@ async function readDownAndUp(page: Page): Promise<void> {
 
 /** The designed page of a language at the site's own address, with what follows its path. */
 function atTheSite(language: Language, rest = ""): string {
-  return `${ORIGIN}${PREVIEW_PATH}${LOCALES[language].path.slice(1)}${rest}`;
+  return `${ORIGIN}${LOCALES[language].path}${rest}`;
 }
 
 /**
@@ -101,7 +101,7 @@ test("FR-23 at the site's address, /en/?ref=cv#balcao counts one visit with the 
   await page.goto(atTheSite("en", "?ref=cv#balcao"));
   await expect.poll(() => visits(counted).length).toBe(1);
   const [visit] = visits(counted);
-  expect(visit?.searchParams.get("p")).toBe(`${PREVIEW_PATH}en/`);
+  expect(visit?.searchParams.get("p")).toBe(LOCALES.en.path);
   expect(visit?.searchParams.get("q")).toBe("?ref=cv");
   expect(page.url()).toBe(atTheSite("en", "#balcao"));
   await expect(sectionOf(page, "en", "balcao")).toBeInViewport();
@@ -240,7 +240,7 @@ test("FR-23 at any other address, as on this machine, nothing is counted and the
 }) => {
   const hosts = new Set<string>();
   page.on("request", (request) => hosts.add(new URL(request.url()).host));
-  await page.goto(`.${PREVIEW_PATH}en/?ref=cv#balcao`);
+  await page.goto(designed("en", "?ref=cv#balcao"));
   await settled(page);
   expect(new URL(page.url()).search).toBe("");
   expect(new URL(page.url()).hash).toBe("#balcao");

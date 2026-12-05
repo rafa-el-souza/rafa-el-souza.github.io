@@ -1002,6 +1002,95 @@ name, sentence and role are the same strings. Not checked yet: the
 preview as a pasted link shows it (FR-19), which waits for the
 publication (decision 51).
 
+## 55. The designed page takes the root; the preview's addresses answer as unknown ones
+
+*2026-12-05.* At launch the designed page is built at `/`, `/en/` and
+`/es/`, without `noindex`. Its canonical and alternate addresses, its
+preview images and the sitemap stay as they were, since they always
+named the roots (§6.2). Nothing is built under `/preview/`: its three
+addresses answer 404 with the page of an unknown address (FR-21), which
+has a line and a link to each language's root. The sober page is retired
+whole (FR-24): its template, its copy, its stylesheet and its tests leave
+the repository, and its history keeps them. The author chose the page of
+an unknown address over a page at each old address that sends the reader
+on to its root.
+
+**Why.** GitHub Pages sends no redirect of ours. A page that sends the
+reader on needs a refresh tag and, for a browser that refuses it, a line
+and a link: new words in three languages, and three files kept for
+addresses that were never in search (FR-20) and went round by hand
+during hardening. The page of an unknown address already has a line and
+a link to each root, in each language.
+
+**Evidence.** The unit tests over the build: each root carries the
+designed page, with no `robots` tag and its own canonical address;
+nothing is built under `preview/`, and the sitemap does not name it; no
+placeholder CV is left (§9). A browser test asks for the three old
+addresses, gets 404 with that page, and follows its link to the Spanish
+root. FR-16's link check, run by hand on 2026-12-05 from a container
+with network access, asked for every address the built page names in the
+three languages. Each answered 200, and the CV files with the sha256 of
+the files in this repository. LinkedIn's profile answered 999, the status
+it gives automated requests: it could not be checked, and was not counted
+as broken.
+
+## 56. The second closing test does not hold the launch up
+
+*2026-12-05.* The second closing test of §9 has been asked for: one
+person from outside goes through the page alone on their own phone and
+says what they understood. The launch does not wait for the answer,
+which is recorded when it comes. A change it leads to is made like any
+other. M5 is done when the first closing test passes, the second has
+been asked for, and the author says go. The author chose this over
+holding the launch until the answer came.
+
+**Why.** The author's decision.
+
+## 57. The first closing test passes, and the words stay as they are
+
+*2026-12-05.* The thirty-second reader of §9 was run on this branch's
+build, and it passes: on the first screen, in each language, the reader
+found who this is, what he does, whether he is available and for what,
+where the CV is and how to write to him, and on the wide screen where he
+is. No change of words follows. The author chose to keep the copy as
+approved (decision 38) over changing the words the readers found
+unclear.
+
+**Why.** The author's decision.
+
+**Evidence.** The first screen of each language, in the light theme,
+after the entrance, at 360 × 560 and at 1280 × 720, as a picture and as
+text (the words drawn inside the viewport, in their order, with each
+link's address), went to three readers, one per language, each a Claude
+session that had seen nothing of the project and was given nothing else.
+Each answered the six questions quoting the page. At 360 × 560 the line
+with the place and the date is cut by the viewport's bottom, as FR-14
+allows below 390 × 844, so there the place was only inferred from the
+availability line. What the readers named as unclear: the header's CV
+link, beside the three language links and drawn like them, read as a
+fourth language in English and Spanish; the month under the availability
+line, read as either the line's date or the date the author is available
+from; the e-mail address, which is a button on the first screen and
+written out only in Contact; and words the first screen does not
+explain: Balcão, the glass box, SUS and LLM. They also looked for what
+the page does not say: seniority and the kind of contract.
+
+## 58. The figures and the month, read for the launch
+
+*2026-12-05.* Read again at their sources on the day of publication, as
+decision 38 asks. Balcão has 2,114 RSpec examples: the full suite's run
+in CI on its main branch, on 4 December 2026 at commit `3e7125c`, with no
+failure. Its scorecard still has 33 of 33 health questions tested against
+the real model, the boundary suite of its run of 21 November 2026, and
+its record still holds 22 architecture decisions. Pendulum's README
+still gives 92 equations checked, a tolerance of 1e-12 against the
+reference calculation, and three browser engines. Both projects' figures
+are dated 5 December 2026. The availability line keeps December 2026,
+the month of publication. This replaces the 2,112 examples and the date
+of 3 December in decision 41.
+
+**Why.** A figure shown with a date is read on that date.
+
 ## Open
 
 Nothing.
