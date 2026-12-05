@@ -893,6 +893,22 @@ started, runs with its own site's (S-1), so the note speaks for this
 site. The settings keep their English names in the three languages: they
 are the names a reader looks for.
 
+## 51. Hardening's work is published once, just before launch
+
+*2026-12-05.* The work of hardening (M4), and what follows it before
+launch, stays on branches that are not pushed, and is published once,
+just before the designed page moves to the root (M5). Until then the
+preview keeps the build merged on 2026-12-03 (decision 33). A slice made
+before then branches from the one before it, since `main` does not move.
+The author chose this over publishing hardening at the preview first.
+
+**Why.** The author's decision. What it moves: the hand checks on the
+published preview see the page without the counter, the fallback font and
+the new privacy note; Safari's check of the font's arrival and the link
+previews with the final images wait for the publication; NFR-02's
+Lighthouse run on the published page with this work is made at launch;
+and the counter counts nothing before then.
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.

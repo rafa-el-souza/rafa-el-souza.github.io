@@ -743,8 +743,11 @@ the counter.
   `noindex` and outside the sitemap, for hardening (M4). CI publishes
   whatever is on `main`, so the build's pull request is merged only when
   hardening starts: after the copy and the documents are approved, and
-  with the CV files in the placeholders' place (decision 33). Launch is one pull request: the designed page moves
-  to the root and the preview goes.
+  with the CV files in the placeholders' place (decision 33). The work of
+  hardening, and what follows it before launch, is not published at the
+  preview: it is published once, just before launch (decision 51). Launch
+  is one pull request: the designed page moves to the root and the
+  preview goes.
 - **Changing the content.** A change to the content files is a pull request
   like any other. CV files are replaced in place.
 - **After a deploy that changes text or tags:** paste the link into a
@@ -769,7 +772,7 @@ estimates, and each slice records what it actually took.
 | **M0 Skeleton** (done 2026-11-18) | the toolchain, CI, Pages and the domain; the sober page (FR-24) with its preview and search tags | the three addresses answer on the domain over HTTPS; CI is green and required on `main` | 3 (took 2.1) |
 | **M1 Design** (closed 2026-11-24) | six full-screen levels drawn as static pages; set aside by the author after seeing them (decision 13). Its branch is kept and not merged | — | 9 (took 6.9) |
 | **M3 Build** | the five sections, the header and the card, the two layouts, themes, languages, motion, the facade, the fallbacks (FR-01 to FR-17, FR-21, FR-22) with their tests. First slice: the page as static HTML and CSS in the three languages and both themes, for the author to see before anything else is built | every journey passes in the three engines; the author has seen the static page at 360, 1024 and 1280 px wide and accepted it | 23 |
-| **M4 Hardening** | published at the preview address: accessibility, the engines and the in-app browsers by hand, the weight and speed budgets, the final preview images, the counter (FR-23) | NFR-01 to NFR-05 hold, with their numbers recorded | 4 |
+| **M4 Hardening** | seen locally and on the preview as merged on 2026-12-03, and published just before launch (decision 51): accessibility, the engines and the in-app browsers by hand, the weight and speed budgets, the final preview images, the counter (FR-23) | NFR-01 to NFR-05 hold, with their numbers recorded | 4 |
 | **M5 Launch** | the final copy in the three languages, the CV files (FR-18), the two closing tests, the link check; then the designed page takes the root and the preview goes | both closing tests pass; no placeholder is left in the build; the author says go, and the root shows the designed page | 3 |
 
 There is no M2: version 1's motion prototype has nothing left to compare,
