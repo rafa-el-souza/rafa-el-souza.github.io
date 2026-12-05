@@ -829,8 +829,9 @@ itself (28); and, with the launch copy, How I work's removal
 (37), the copy (38), the 404 page's title (39) and, for OD-5, the English
 CV on the Spanish page (40); at hardening, for OD-1, the counting
 service, GoatCounter, called by the page's own script (45); and, at
-launch, what the preview's old addresses answer (55) and that the second
-closing test does not hold the launch up (56).
+launch, what the preview's old addresses answer (55), that the second
+closing test does not hold the launch up (56), and that the first passes
+with the words as they are (57).
 
 ---
 

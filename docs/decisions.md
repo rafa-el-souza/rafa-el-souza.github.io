@@ -1046,6 +1046,35 @@ holding the launch until the answer came.
 
 **Why.** The author's decision.
 
+## 57. The first closing test passes, and the words stay as they are
+
+*2026-12-05.* The thirty-second reader of §9 was run on this branch's
+build, and it passes: on the first screen, in each language, the reader
+found who this is, what he does, whether he is available and for what,
+where the CV is and how to write to him, and on the wide screen where he
+is. No change of words follows. The author chose to keep the copy as
+approved (decision 38) over changing the words the readers found
+unclear.
+
+**Why.** The author's decision.
+
+**Evidence.** The first screen of each language, in the light theme,
+after the entrance, at 360 × 560 and at 1280 × 720, as a picture and as
+text (the words drawn inside the viewport, in their order, with each
+link's address), went to three readers, one per language, each a Claude
+session that had seen nothing of the project and was given nothing else.
+Each answered the six questions quoting the page. At 360 × 560 the line
+with the place and the date is cut by the viewport's bottom, as FR-14
+allows below 390 × 844, so there the place was only inferred from the
+availability line. What the readers named as unclear: the header's CV
+link, beside the three language links and drawn like them, read as a
+fourth language in English and Spanish; the month under the availability
+line, read as either the line's date or the date the author is available
+from; the e-mail address, which is a button on the first screen and
+written out only in Contact; and words the first screen does not
+explain: Balcão, the glass box, SUS and LLM. They also looked for what
+the page does not say: seniority and the kind of contract.
+
 ## Open
 
 Nothing.
