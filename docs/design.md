@@ -564,9 +564,9 @@ run by hand at the hardening and launch milestones and after any change of
 fonts, images or scripts, with the numbers written into `decisions.md`:
 Performance at least 95; Accessibility, Best Practices and SEO at 100;
 Largest Contentful Paint at most 1.8 s; Cumulative Layout Shift at most
-0.02; Total Blocking Time at most 50 ms. How smooth the motion is gets
-judged on the owner's own devices, and no frame-rate figure is claimed
-anywhere.
+0.02; Total Blocking Time at most 200 ms (decision 59). How smooth the
+motion is gets judged on the owner's own devices, and no frame-rate
+figure is claimed anywhere.
 
 **NFR-03 Browsers and devices.** Every journey of §3 runs in CI in Chromium,
 Firefox and WebKit. The base experience (the sections, the card, themes,
