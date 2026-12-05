@@ -787,7 +787,7 @@ estimates, and each slice records what it actually took.
 | **M1 Design** (closed 2026-11-24) | six full-screen levels drawn as static pages; set aside by the author after seeing them (decision 13). Its branch is kept and not merged | — | 9 (took 6.9) |
 | **M3 Build** | the five sections, the header and the card, the two layouts, themes, languages, motion, the facade, the fallbacks (FR-01 to FR-17, FR-21, FR-22) with their tests. First slice: the page as static HTML and CSS in the three languages and both themes, for the author to see before anything else is built | every journey passes in the three engines; the author has seen the static page at 360, 1024 and 1280 px wide and accepted it | 23 |
 | **M4 Hardening** | seen locally and on the preview as merged on 2026-12-03, and published just before launch (decision 51): accessibility, the engines and the in-app browsers by hand, the weight and speed budgets, the final preview images, the counter (FR-23) | NFR-01 to NFR-05 hold, with their numbers recorded | 4 |
-| **M5 Launch** | the final copy in the three languages, the CV files (FR-18), the two closing tests, the link check; then the designed page takes the root and the preview goes | both closing tests pass; no placeholder is left in the build; the author says go, and the root shows the designed page | 3 |
+| **M5 Launch** | the final copy in the three languages, the CV files (FR-18), the two closing tests, the link check; then the designed page takes the root and the preview goes | the first closing test passes and the second has been asked for (decision 56); no placeholder is left in the build; the author says go, and the root shows the designed page | 3 |
 
 There is no M2: version 1's motion prototype has nothing left to compare,
 since the motion is decided (decision 15).
@@ -804,7 +804,8 @@ who this is, what he does, where he is, whether he is available and for
 what, where the CV is and how to write to him, quoting the page for each
 answer and naming what was unclear or not on that screen. (2) One person
 from outside goes through the page alone on their own phone and says what
-they understood; nobody explains anything.
+they understood; nobody explains anything. The launch does not wait for
+the second's answer, which is recorded when it comes (decision 56).
 
 ---
 
@@ -828,7 +829,8 @@ itself (28); and, with the launch copy, How I work's removal
 (37), the copy (38), the 404 page's title (39) and, for OD-5, the English
 CV on the Spanish page (40); at hardening, for OD-1, the counting
 service, GoatCounter, called by the page's own script (45); and, at
-launch, what the preview's old addresses answer (55).
+launch, what the preview's old addresses answer (55) and that the second
+closing test does not hold the launch up (56).
 
 ---
 

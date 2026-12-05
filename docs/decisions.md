@@ -1034,6 +1034,18 @@ the files in this repository. LinkedIn's profile answered 999, the status
 it gives automated requests: it could not be checked, and was not counted
 as broken.
 
+## 56. The second closing test does not hold the launch up
+
+*2026-12-05.* The second closing test of §9 has been asked for: one
+person from outside goes through the page alone on their own phone and
+says what they understood. The launch does not wait for the answer,
+which is recorded when it comes. A change it leads to is made like any
+other. M5 is done when the first closing test passes, the second has
+been asked for, and the author says go. The author chose this over
+holding the launch until the answer came.
+
+**Why.** The author's decision.
+
 ## Open
 
 Nothing.
