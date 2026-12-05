@@ -1002,6 +1002,38 @@ name, sentence and role are the same strings. Not checked yet: the
 preview as a pasted link shows it (FR-19), which waits for the
 publication (decision 51).
 
+## 55. The designed page takes the root; the preview's addresses answer as unknown ones
+
+*2026-12-05.* At launch the designed page is built at `/`, `/en/` and
+`/es/`, without `noindex`. Its canonical and alternate addresses, its
+preview images and the sitemap stay as they were, since they always
+named the roots (§6.2). Nothing is built under `/preview/`: its three
+addresses answer 404 with the page of an unknown address (FR-21), which
+has a line and a link to each language's root. The sober page is retired
+whole (FR-24): its template, its copy, its stylesheet and its tests leave
+the repository, and its history keeps them. The author chose the page of
+an unknown address over a page at each old address that sends the reader
+on to its root.
+
+**Why.** GitHub Pages sends no redirect of ours. A page that sends the
+reader on needs a refresh tag and, for a browser that refuses it, a line
+and a link: new words in three languages, and three files kept for
+addresses that were never in search (FR-20) and went round by hand
+during hardening. The page of an unknown address already has a line and
+a link to each root, in each language.
+
+**Evidence.** The unit tests over the build: each root carries the
+designed page, with no `robots` tag and its own canonical address;
+nothing is built under `preview/`, and the sitemap does not name it; no
+placeholder CV is left (§9). A browser test asks for the three old
+addresses, gets 404 with that page, and follows its link to the Spanish
+root. FR-16's link check, run by hand on 2026-12-05 from a container
+with network access, asked for every address the built page names in the
+three languages. Each answered 200, and the CV files with the sha256 of
+the files in this repository. LinkedIn's profile answered 999, the status
+it gives automated requests: it could not be checked, and was not counted
+as broken.
+
 ## Open
 
 Nothing.

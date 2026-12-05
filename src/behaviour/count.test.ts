@@ -116,9 +116,9 @@ test("FR-23 an event's count names the event alone, flagged as one", () => {
 });
 
 test("FR-23 a link is counted by what it leads to: the CV in its language, the e-mail, a profile, a project's demo, code or document, this site's code, an open-source link", () => {
-  const at = `${ORIGIN}/preview/en/`;
+  const at = `${ORIGIN}/en/`;
   const action = (href: string) => linkAction(new URL(href, at).href);
-  expect(action("../../cv/rafa-souza-cv-en.pdf")).toBe("cv-en");
+  expect(action("../cv/rafa-souza-cv-en.pdf")).toBe("cv-en");
   expect(action(CV_FILES.pt)).toBe("cv-pt");
   expect(action(`mailto:${EMAIL}`)).toBe("email");
   expect(action(ADDRESSES.linkedin)).toBe("linkedin");

@@ -2,13 +2,12 @@ import { readdirSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
-import { NOT_FOUND_POLICY, PAGE_POLICY, POLICY } from "../src/pages/head.ts";
+import { NOT_FOUND_POLICY, PAGE_POLICY } from "../src/pages/head.ts";
 import {
   LANDING_FILES,
   NOT_FOUND_FILE,
   PAGE_FILES,
   SITE,
-  SOBER_FILES,
   built,
   tags,
 } from "./built.ts";
@@ -21,8 +20,7 @@ const DESIGNED: readonly string[] = LANDING_FILES;
  * fonts alone.
  */
 function policyOf(file: string): string {
-  if (DESIGNED.includes(file)) return PAGE_POLICY;
-  return file === NOT_FOUND_FILE ? NOT_FOUND_POLICY : POLICY;
+  return DESIGNED.includes(file) ? PAGE_POLICY : NOT_FOUND_POLICY;
 }
 
 /** The stylesheets a page links, as files of the build. */
@@ -60,7 +58,7 @@ describe.each(PAGE_FILES)("%s", (file) => {
     if (DESIGNED.includes(file)) {
       expect(code).toHaveLength(1);
       expect(code[0]?.type).toBe("module");
-      expect(code[0]?.src).toMatch(/^(?:\.\.\/)+assets\/[\w-]+\.js$/);
+      expect(code[0]?.src).toMatch(/^(?:\.{1,2}\/)+assets\/[\w-]+\.js$/);
       // a module script with a source runs deferred, and holds nothing inline
       expect(html).toMatch(
         /<script type="module"[^>]*src="[^"]+"[^>]*><\/script>/,
@@ -69,12 +67,6 @@ describe.each(PAGE_FILES)("%s", (file) => {
       expect(code).toEqual([]);
     }
   });
-});
-
-test("S-3 the policy forbids by default and allows the site's own styles and images only", () => {
-  expect(POLICY).toBe(
-    "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'",
-  );
 });
 
 test("S-3 the designed page's policy adds the site's own fonts, script and video, connections to the site's own origin and the counter's alone, and frames from Pendulum's origin alone", () => {
@@ -117,26 +109,18 @@ test("NFR-05 the designed pages share one script, which the other pages do not l
       .filter((src) => src !== undefined)
       .map((src) => src.replace(/^(?:\.{0,2}\/)+/, ""));
   expect(new Set(LANDING_FILES.flatMap(scripts)).size).toBe(1);
-  expect([...SOBER_FILES, NOT_FOUND_FILE].flatMap(scripts)).toEqual([]);
+  expect(scripts(NOT_FOUND_FILE)).toEqual([]);
   const files = readdirSync(SITE, { recursive: true })
     .map(String)
     .filter((path) => path.endsWith(".js"));
   expect(files).toHaveLength(1);
 });
 
-test("FR-24 no web font: the sober pages share one stylesheet, which is not the designed page's", () => {
-  const sober = new Set(SOBER_FILES.flatMap(stylesheets));
-  const designed = new Set(LANDING_FILES.flatMap(stylesheets));
-  expect(sober.size).toBe(1);
-  expect(designed.size).toBe(1);
-  expect([...sober]).not.toEqual([...designed]);
-});
-
-test("FR-24 the sober pages' stylesheet uses the browser's own fonts and colours", () => {
-  const css = stylesheets("index.html")
-    .map((path) => built(path))
-    .join("");
-  expect(css).toMatch(/color-scheme:\s*light dark/);
-  expect(css).not.toMatch(/@font-face|url\(/);
-  expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|rgb|hsl|oklch|lab\(/i);
+test("NFR-01 one stylesheet serves every page: the designed page in its three languages and the page of an unknown path (§6.2)", () => {
+  const linked = new Set(PAGE_FILES.flatMap(stylesheets));
+  expect(linked.size).toBe(1);
+  const files = readdirSync(SITE, { recursive: true })
+    .map(String)
+    .filter((path) => path.endsWith(".css"));
+  expect(files).toEqual([...linked]);
 });

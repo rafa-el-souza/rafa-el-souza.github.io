@@ -1,6 +1,5 @@
 import type { BrowserContext, Page } from "@playwright/test";
 
-import { LANGUAGES } from "../src/content/site.ts";
 import {
   PIECE_ORIGIN,
   designed,
@@ -10,17 +9,11 @@ import {
   test,
   toTheStill,
 } from "./designed.ts";
-import { WALK } from "./pages.ts";
+import { UNKNOWN_PATH, WALK } from "./pages.ts";
 
 // What a visit costs the visitor (docs/design.md, NFR-05, S-1 and S-3):
 // every request a walk through every page makes, what the walk leaves
 // stored, and the policy that holds the designed page to it.
-
-/** Every page a visitor can reach before launch: the sober roots, the page of an unknown path, and the designed page in its three languages. */
-const EVERY_PAGE = [
-  ...WALK,
-  ...LANGUAGES.map((language) => designed(language)),
-];
 
 /** Reads a page to its end, so that every picture it loads as it approaches is loaded. */
 async function readToTheEnd(page: Page): Promise<void> {
@@ -60,7 +53,7 @@ test("NFR-05 a walk through every page, each read to its end, asks nothing of an
 }) => {
   const hosts = new Set<string>();
   page.on("request", (request) => hosts.add(new URL(request.url()).host));
-  for (const path of EVERY_PAGE) {
+  for (const path of WALK) {
     await page.goto(path);
     await readToTheEnd(page);
   }
@@ -89,9 +82,9 @@ test("S-1 a walk through every page, using every control, leaves no cookie and n
   context,
   browserName,
 }) => {
-  for (const path of EVERY_PAGE) {
+  for (const path of WALK) {
     await page.goto(path);
-    if (path.includes("preview")) {
+    if (path !== UNKNOWN_PATH) {
       await settled(page);
       await useEveryControl(page, context, browserName);
     }

@@ -140,15 +140,12 @@ function disclosure(note: string): string {
  * script (FR-07): its one script, deferred, only shows the controls the
  * HTML holds hidden and sets states the stylesheet knows (§6.5). Every
  * relative link also carries its whole final address, which the page
- * prints after the link's text (FR-22). `base` is the path it is published
- * under: the preview's until launch, when it takes the root; a page under
- * any base but the root is kept out of search.
+ * prints after the link's text (FR-22). It is published at the language's
+ * root, open to search (FR-20).
  */
-export function landingPage(language: Language, base = "/"): string {
+export function landingPage(language: Language): string {
   const copy: PageCopy = PAGE_COPY[language];
-  const { lang } = LOCALES[language];
-  const pathOf = (each: Language) => `${base}${LOCALES[each].path.slice(1)}`;
-  const here = pathOf(language);
+  const { lang, path: here } = LOCALES[language];
   const fragment = (section: Section) => FRAGMENTS[section][language];
   const cv = (which: "own" | "other") =>
     relativeHref(here, CV_FILES[CV_OFFER[language][which]]);
@@ -158,13 +155,11 @@ export function landingPage(language: Language, base = "/"): string {
   const cvLink = (which: "own" | "other") =>
     `href="${escape(cv(which))}" hreflang="${LOCALES[CV_OFFER[language][which]].lang}" type="${CV_TYPE}" data-address="${escape(cvAddress(which))}"`;
   const mailto = `mailto:${EMAIL}`;
-  const robots =
-    base === "/" ? "" : `\n    <meta name="robots" content="noindex" />`;
 
   const languages = LANGUAGES.map((each) => {
     const code = LOCALES[each].lang;
     const marked = each === language ? ' aria-current="page"' : "";
-    return `<a href="${escape(relativeHref(here, pathOf(each)))}" data-address="${escape(rootUrl(each))}" hreflang="${code}" lang="${code}" title="${escape(LANGUAGE_NAMES[each])}"${marked}>${SHORT_NAMES[each]}</a>`;
+    return `<a href="${escape(relativeHref(here, LOCALES[each].path))}" data-address="${escape(rootUrl(each))}" hreflang="${code}" lang="${code}" title="${escape(LANGUAGE_NAMES[each])}"${marked}>${SHORT_NAMES[each]}</a>`;
   }).join("\n          ");
 
   const identity = `${escape(copy.site.name)} <span>${escape(copy.site.role)}</span>`;
@@ -188,7 +183,7 @@ export function landingPage(language: Language, base = "/"): string {
   return `<!doctype html>
 <html lang="${lang}">
   <head>
-    ${headStart(PAGE_POLICY)}${robots}
+    ${headStart(PAGE_POLICY)}
     <title>${escape(copy.site.title)}</title>
     ${findingTags(language, copy.site)}
     ${FAVICON_TAGS}

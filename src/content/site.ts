@@ -36,10 +36,7 @@ export const LOCALES: Readonly<Record<Language, Locale>> = {
 /** The page for a reader whose language is none of the three: `x-default` (FR-20). */
 export const DEFAULT_LANGUAGE: Language = "en";
 
-/** How the language links are separated on one line, in the copy as on the page. */
-export const LANGUAGE_SEPARATOR = " · ";
-
-/** Where the sober page's links lead. */
+/** The two live projects and the two profiles. */
 export const ADDRESSES = {
   balcao: "https://balcao.rafasouza.dev.br",
   pendulum: "https://pendulum.rafasouza.dev.br/",
@@ -67,13 +64,6 @@ export function shareImageUrl(language: Language): string {
 
 /** The preview image's size, in pixels. */
 export const SHARE_IMAGE = { width: 1200, height: 630 } as const;
-
-/**
- * Where the designed page is published before launch (docs/design.md §8,
- * §9): marked `noindex` and outside the sitemap, while the root serves the
- * sober page.
- */
-export const PREVIEW_PATH = "/preview/";
 
 /** The language links as the header shows them; the languages' names are their titles. */
 export const SHORT_NAMES: Readonly<Record<Language, string>> = {
@@ -163,8 +153,8 @@ export type CvLanguage = "pt" | "en";
 
 /**
  * The CV files, served from this site; their addresses never change (FR-18).
- * Until the author's files arrive, each is a blank one-page placeholder,
- * which a unit test refuses at launch (docs/design.md §9).
+ * They are the author's; a unit test refuses the blank one-page placeholder
+ * that stood in for each before they arrived (docs/design.md §9).
  */
 export const CV_FILES: Readonly<Record<CvLanguage, string>> = {
   pt: "/cv/rafa-souza-cv-pt.pdf",

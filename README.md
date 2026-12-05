@@ -42,12 +42,12 @@ Read, in this order:
 
 Design written (2026-11-18) and rewritten as version 2 (2026-11-25), after
 the first form, six full-screen levels, was drawn and set aside
-(`docs/decisions.md`, 13 to 28). Built and published: the toolchain, CI
-and the sober page, a plain page in the three languages that the domain
-serves until launch (`docs/design.md`, FR-24). Built: the designed page,
-under the preview path, with its behaviours, the 404 page, print and
-their tests. Next, in `docs/design.md` §9: its hardening at the preview
-address; launch.
+(`docs/decisions.md`, 13 to 28). Built, hardened and launched
+(`docs/design.md` §9, M3 to M5): the designed page at the root, in the
+three languages, with its behaviours, the 404 page, print and their
+tests. Until launch a plain page held the root, and the designed page was
+seen at a preview address (decision 55). What may follow is in
+`docs/design.md` §11.
 
 ## Running the checks
 

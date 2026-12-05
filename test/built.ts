@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { inject } from "vitest";
 
-import { LOCALES, PREVIEW_PATH, type Language } from "../src/content/site.ts";
+import { LOCALES, type Language } from "../src/content/site.ts";
 
 /** The directory of the build under test (global-setup.ts). */
 export const SITE = inject("site");
@@ -18,9 +18,9 @@ export function rootPage(language: Language): string {
   return built(`${LOCALES[language].path}index.html`);
 }
 
-/** The file of a language's designed page, under the preview path until launch. */
+/** The file of a language's designed page, at that language's root. */
 export function landingFile(language: Language): string {
-  return `${PREVIEW_PATH.slice(1)}${LOCALES[language].path.slice(1)}index.html`;
+  return `${LOCALES[language].path.slice(1)}index.html`;
 }
 
 /**
@@ -32,29 +32,18 @@ export function landingPage(language: Language): string {
   return built(landingFile(language)).replaceAll("\u00a0", " ");
 }
 
-/** The sober page in its three languages. */
-export const SOBER_FILES = [
+/** The designed page in its three languages, at their roots. */
+export const LANDING_FILES = [
   "index.html",
   "en/index.html",
   "es/index.html",
-] as const;
-
-/** The designed page in its three languages. */
-export const LANDING_FILES = [
-  "preview/index.html",
-  "preview/en/index.html",
-  "preview/es/index.html",
 ] as const;
 
 /** The page of an unknown path (FR-21). */
 export const NOT_FOUND_FILE = "404.html";
 
 /** Every page of the build. */
-export const PAGE_FILES = [
-  ...SOBER_FILES,
-  ...LANDING_FILES,
-  NOT_FOUND_FILE,
-] as const;
+export const PAGE_FILES = [...LANDING_FILES, NOT_FOUND_FILE] as const;
 
 function unescape(value: string): string {
   return value
