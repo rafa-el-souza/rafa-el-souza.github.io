@@ -533,7 +533,9 @@ sentence, the city and time zone, links to the two live projects, GitHub,
 LinkedIn and the e-mail address. It comes in the three languages at their
 final addresses, with links between them, follows the browser's theme with
 system colours, and carries FR-19's and FR-20's tags with a plain preview
-image. It has no script, no animation and no web font. The designed page
+image, which the final images replace at hardening (decision 54): its
+name, sentence and role are the designed page's. It has no script, no
+animation and no web font. The designed page
 replaces it whole at launch (M5, decision 8); until then the designed page
 is published only at the preview address (§9).
 - Given the first deploy, Then `/`, `/en/` and `/es/` each answer in their

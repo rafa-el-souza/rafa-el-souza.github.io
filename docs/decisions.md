@@ -971,6 +971,37 @@ decision 52 add no pair of colours: the triangle is the accent on the
 ground, the note's opening the muted text there, and under the pointer
 the ink (`visual.md` §2).
 
+## 54. The preview image is the page's first screen, in the light theme
+
+*2026-12-05.* The final preview images (FR-19), one per language at
+1200 × 630, are laid out as the page's first screen on a wide viewport:
+on the light theme's ground, the name at the top, the Opening's sentence
+in the middle, and under the dashed rule of the sections the role and the
+stack line. The sentence is at 59 px in the three languages. The author
+chose it, seeing five candidates in the three languages at full size and
+reduced to 520 and 300 px wide: this one; the sentence first, signed by
+the name and the role; the same centred; this one in the dark theme; and
+this one on the accent with the filled button's white. It refines the
+drawing shown at the first slice, and closes what decision 21 left to be
+seen.
+
+**Why.** It is the page as a reader finds it, and it adds nothing to the
+tokens (decision 21). On the accent the image stands out more in a feed,
+but the accent marks what can be activated and the name of each section,
+and nothing else (`visual.md` §2). Centred, it loses the left edge that
+the wide page has.
+
+**Evidence.** One size for the three languages: the English sentence, the
+longest, fits at 59 px with 34 px between it and its neighbours, the
+Spanish at 61 and the Portuguese at 69. At 59 px each takes four lines,
+and in each the last line starts after the colon. The files are 62, 65
+and 61 kB (pt, en, es); no page loads them, so NFR-01 does not count
+them. They replace the sober page's plain images under the same
+addresses: while the sober page holds the root it names them too, and its
+name, sentence and role are the same strings. Not checked yet: the
+preview as a pasted link shows it (FR-19), which waits for the
+publication (decision 51).
+
 ## Open
 
-Decided by seeing: the preview image, at hardening.
+Nothing.

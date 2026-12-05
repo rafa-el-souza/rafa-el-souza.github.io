@@ -213,5 +213,13 @@ files were drawn once from the font and are kept in `public/`, like the
 preview images.
 
 The preview image of each language (FR-19) is the sentence, the name and
-the role in the page's type and colours, 1200 × 630. It was drawn for the
-author at the first slice and is made final at hardening (M4).
+the role in the page's type and the colours of its light theme,
+1200 × 630, laid out as the page's first screen (decision 54): `--bg`,
+with 76 px at each side; the name at the top, 800 at 40 px; the sentence
+in the middle, 800 at 59 px with the heading's line height and tracking,
+aligned to the left and balanced; at the bottom, under a dashed rule of
+3 px in `--rule`, the role in 600 and the stack line in `--muted`, at
+30 px. The sentence has one size in the three languages, the largest at
+which the longest keeps 34 px from the name and from the rule. No accent.
+`npm run images` draws the three from the content files, the page's font
+files and the stylesheet's tokens.
