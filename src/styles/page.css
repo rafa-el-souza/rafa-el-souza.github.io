@@ -824,13 +824,25 @@ figcaption {
   font-weight: 600;
 }
 
+/*
+ * The footer's measure (decision 53): narrower than the text's column, in
+ * its middle, and its few centred lines balanced, as Contact's sentence is.
+ * The open privacy note, too long to balance, leaves no word alone on its
+ * last line where the browser can help it.
+ */
 .contact footer {
-  margin-top: 2.5rem;
+  max-width: 38rem;
+  margin: 2.5rem auto 0;
 }
 
 .contact footer p,
 .privacy {
   margin-top: 0.5rem;
+  text-wrap: balance;
+}
+
+.privacy[open] {
+  text-wrap: pretty;
 }
 
 /*

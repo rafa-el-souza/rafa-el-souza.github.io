@@ -88,6 +88,7 @@ in that `rem`.
 | Measure | Value |
 |---|---|
 | Text column | at most 46.9 rem (844 px) |
+| Contact's footer | at most 38 rem (684 px), in the middle of the text column; the lines of each paragraph balanced |
 | A capture or a still, on a narrow viewport | at most 64 rem (1152 px), wider than the text |
 | Header and the wide layout's grid | at most 72 rem (1296 px) |
 | Side margin | 1.25 rem each side |
@@ -174,6 +175,9 @@ seen beside it.
 - **Contact.** Centred: the sentence, the address as text with its copy
   control, the two CV buttons, the two profile icons; then the footer in
   small: languages and place, the colophon, the privacy note, the licence.
+  The footer is narrower than the text (§4): at 38 rem each of its
+  paragraphs takes its fewest lines in the three languages, the closed
+  privacy note one (decision 53).
 - **Privacy note.** The browser's own disclosure, set as the footer's
   other paragraphs. Closed, its opening alone, with a small triangle in
   the accent before it, pointing right; the opening takes `--ink` under

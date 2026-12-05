@@ -942,6 +942,35 @@ block under the opening, and prints a closed note's opening alone. The
 counter counts links and buttons (decision 48); the disclosure is neither
 and is not counted, so the note's own account of what is counted stands.
 
+## 53. Contact's footer takes 38 rem
+
+*2026-12-05.* Contact's footer takes at most 38 rem (684 px), in the
+middle of the text's column of 46.9 rem, and the lines of each of its
+paragraphs are balanced. The author chose it, seeing 46.9, 40, 38, 34.7
+and 30 rem side by side, each with the privacy note closed, open and
+whole.
+
+**Why.** 38 rem is the narrowest of the five at which, in the three
+languages, each paragraph of the footer takes its fewest lines with the
+note closed: the languages and the place one, the colophon two, the note
+one, the licence one. The closed note in Portuguese, the longest of the
+three, is 37.1 rem wide with its triangle. The width of the two buttons,
+34.7 rem, was the option at hand; there the colophon takes three lines in
+Portuguese and Spanish and the closed note two. With the note closed
+nothing reaches the edge at 38 rem or above, so 38, 40 and 46.9 rem look
+alike; they differ in the open note, which at 38 rem runs to nine or ten
+lines of about a hundred characters, against eight of about a hundred and
+fifteen in the whole column.
+
+**Evidence.** Measured in Chromium at 1024 and 1280 px, the footer's four
+paragraphs take 1, 2, 1 and 1 lines in the three languages, the widest
+670 px; the open note 9 lines in Portuguese and English and 10 in
+Spanish. At 360 px the measure changes nothing. Seen at 360, 1024 and
+1280 px in the three languages and both themes, closed and open. This and
+decision 52 add no pair of colours: the triangle is the accent on the
+ground, the note's opening the muted text there, and under the pointer
+the ink (`visual.md` §2).
+
 ## Open
 
 Decided by seeing: the preview image, at hardening.
