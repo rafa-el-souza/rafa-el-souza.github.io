@@ -10,6 +10,41 @@ export function escape(value: string): string {
     .replaceAll('"', "&quot;");
 }
 
+/** A word with a hyphen inside it: letters, then a hyphen and letters, once or more. */
+const HYPHENATED = /\p{L}+(?:-\p{L}+)+/gu;
+
+/**
+ * A page whose words with a hyphen inside are each kept on one line
+ * (docs/decisions.md 61): a line may break before or after such a word,
+ * never at its hyphen, which would read as a hyphenation the copy does not
+ * have. Only the text of the body changes; the tags with their attributes,
+ * and what scripts and styles hold, are left as they are, and the words
+ * stay the copy's.
+ */
+export function keepWords(page: string): string {
+  const start = page.indexOf("<body");
+  const end = page.lastIndexOf("</body>");
+  if (start === -1 || end < start) return page;
+  let raw = false;
+  const body = page
+    .slice(start, end)
+    .split(/(<[^>]*>)/)
+    .map((piece) => {
+      const element = /^<(\/?)(?:script|style)\b/i.exec(piece);
+      if (element !== null) {
+        raw = element[1] !== "/";
+        return piece;
+      }
+      if (raw || piece.startsWith("<")) return piece;
+      return piece.replace(
+        HYPHENATED,
+        (word) => `<span class="whole">${word}</span>`,
+      );
+    })
+    .join("");
+  return page.slice(0, start) + body + page.slice(end);
+}
+
 /**
  * The link from one root-relative directory path to another path, written
  * relative to the first (docs/design.md §6.2), so that the same build works

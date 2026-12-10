@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { escape, linked, relativeHref } from "./html.ts";
+import { escape, keepWords, linked, relativeHref } from "./html.ts";
 
 test("S-3 copy cannot end the element or the attribute it is written into", () => {
   expect(escape(`<script>"a" & 'b'</script>`)).toBe(
@@ -31,4 +31,22 @@ test("FR-16 the links inside a line of copy are made in order, and the rest stay
     'x &amp; <a href="https://example.org/?a=1&amp;b=2">a&lt;b</a>, <a href="https://example.org/c">c</a>.',
   );
   expect(() => linked("no such words", links)).toThrow(/does not hold/);
+});
+
+test("NFR-04 a word with a hyphen inside is kept on one line, in the body's text and nowhere else", () => {
+  const page = [
+    `<html><head><title>full-stack</title><meta content="back-end" /></head>`,
+    `<body><h1 class="a-b">mission-critical &amp; back-end · co-op-ed, x - y</h1>`,
+    `<script type="application/ld+json">{"jobTitle":"full-stack"}</script>`,
+    `<style>.a-b{}</style><p title="public-health">e-mail</p></body></html>`,
+  ].join("");
+  expect(keepWords(page)).toBe(
+    [
+      `<html><head><title>full-stack</title><meta content="back-end" /></head>`,
+      `<body><h1 class="a-b"><span class="whole">mission-critical</span> &amp; <span class="whole">back-end</span> · <span class="whole">co-op-ed</span>, x - y</h1>`,
+      `<script type="application/ld+json">{"jobTitle":"full-stack"}</script>`,
+      `<style>.a-b{}</style><p title="public-health"><span class="whole">e-mail</span></p></body></html>`,
+    ].join(""),
+  );
+  expect(keepWords("<p>full-stack</p>")).toBe("<p>full-stack</p>");
 });
