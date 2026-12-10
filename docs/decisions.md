@@ -1155,6 +1155,34 @@ replaces those strings of the launch copy (decision 38); the README and
 **Why.** The page and the CV it hands over say the same thing. The
 author's decision.
 
+## 61. A word with a hyphen inside is never broken at it
+
+*2026-12-10.* The build keeps each word that has a hyphen inside
+(back-end, full-stack, mission-critical, public-health) on one line, on
+every page and in the three languages: a line may break before or after
+such a word, never at its hyphen. The body's text of every page passes
+through one function that wraps those words in a span the stylesheet keeps
+whole; the tags with their attributes, the structured data and the styles
+are left as they are, and no word changes. The rules that styled every
+span inside the name, in the header and above the card, now style only
+its direct child, the role, so that the new spans take no margin of their
+own.
+
+**Why.** A line that ends at a word's hyphen reads as a hyphenation the
+copy does not have. The author chose one rule for the whole page over
+fixing only the lines that decision 60 changes, after seeing the page with
+and without it.
+
+**Evidence.** Measured in Chromium at eleven widths from 320 to 1440 px,
+in the three languages and on the page of an unknown address. The
+published page had seven lines that ended at a hyphen: the Portuguese
+availability line at back-end, from 320 to 390 px; the English heading at
+mission-critical at 480 px, and public-health at 360 and 414 px. The copy
+of decision 60 alone would have had nine, adding full-stack in the Spanish
+availability line and in the Spanish role at 320 px. With this change
+there are none, and no page is wider than its viewport. A unit test checks
+the function, and another the built pages (NFR-04).
+
 ## Open
 
 Nothing.

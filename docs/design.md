@@ -589,7 +589,9 @@ pass in one language, 200 % zoom, reduced motion. Targets are at least
 24 × 24 CSS pixels, but for links inside a sentence; focus is always visible; the copy control and the play
 control carry names and states for assistive technology. Text sizes are in
 `rem`, so the reader's own font size is respected, and a page zoomed until
-its viewport is narrow gets the narrow layout.
+its viewport is narrow gets the narrow layout. A word with a hyphen inside
+is never broken at its hyphen, on a narrow viewport or a zoomed page
+alike (decision 61).
 
 **NFR-05 Nothing borrowed at run time.** `package.json` has no
 `dependencies`. The page makes no request to another origin, with two
