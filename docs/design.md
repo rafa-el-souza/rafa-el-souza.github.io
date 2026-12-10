@@ -6,7 +6,7 @@ Version 1 (2026-11-18) described six full-screen levels shown one at a
 time; the author set that form aside after seeing it drawn (decisions 13
 to 24). What changed is listed in §13.
 
-The landing page of a backend developer's career, at the root of his own
+The landing page of a full-stack developer's career, at the root of his own
 domain: one scrolling document of five sections, in three languages and two
 themes, static on GitHub Pages. It has to answer someone who is hiring in
 thirty seconds and hold up for three minutes under an engineer's eye.
@@ -23,8 +23,9 @@ layout, components, motion values).
 
 ### 1.1 Why this exists
 
-The author is a backend developer (Ruby on Rails, three years in
-production) and a former pharmacist, looking for a backend role. His public
+The author is a full-stack developer with a strong backend core (Ruby on
+Rails, three years in production) and a former pharmacist, looking for a
+full-stack, backend or AI engineering role (decision 60). His public
 work is spread over several places: two recent projects with live sites
 (Balcão, an AI attendant for a fictional pharmacy, on Rails; Pendulum, an
 interactive physics piece), three earlier tools, a merged upstream pull

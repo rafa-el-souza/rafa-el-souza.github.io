@@ -1135,6 +1135,26 @@ DevTools protocol. With the counter blocked, the run ended in 9 seconds,
 with a Total Blocking Time of 100 ms. `robots.txt` is read as valid
 (decision 47).
 
+## 60. The page's label follows the CV's: full-stack developer
+
+*2026-12-10.* The CV's third version says full-stack developer in its
+title and opens its summary with a strong backend core; the page now
+carries the same label, in the three languages, and serves that version's
+two files. The role line names three layers in three terms (Ruby on
+Rails, React, AI applications) and leaves PostgreSQL, which stays in the
+first fact, the description, Balcão's section and the Path. The role
+keeps one label because it is drawn in the header and in the preview
+image, where two do not fit; the title, which a browser tab and a search
+result show, carries both. The description says full-stack developer,
+Balcão's fact names React beside Rails 8.1, and the availability line
+names full-stack, backend and AI engineering roles. The preview images
+are drawn again from the copy, the role line on one line in each. This
+replaces those strings of the launch copy (decision 38); the README and
+§1 of the design say full-stack developer.
+
+**Why.** The page and the CV it hands over say the same thing. The
+author's decision.
+
 ## Open
 
 Nothing.
