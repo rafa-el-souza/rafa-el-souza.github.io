@@ -1135,6 +1135,54 @@ DevTools protocol. With the counter blocked, the run ended in 9 seconds,
 with a Total Blocking Time of 100 ms. `robots.txt` is read as valid
 (decision 47).
 
+## 60. The page's label follows the CV's: full-stack developer
+
+*2026-12-10.* The CV's third version says full-stack developer in its
+title and opens its summary with a strong backend core; the page now
+carries the same label, in the three languages, and serves that version's
+two files. The role line names three layers in three terms (Ruby on
+Rails, React, AI applications) and leaves PostgreSQL, which stays in the
+first fact, the description, Balcão's section and the Path. The role
+keeps one label because it is drawn in the header and in the preview
+image, where two do not fit; the title, which a browser tab and a search
+result show, carries both. The description says full-stack developer,
+Balcão's fact names React beside Rails 8.1, and the availability line
+names full-stack, backend and AI engineering roles. The preview images
+are drawn again from the copy, the role line on one line in each. This
+replaces those strings of the launch copy (decision 38); the README and
+§1 of the design say full-stack developer.
+
+**Why.** The page and the CV it hands over say the same thing. The
+author's decision.
+
+## 61. A word with a hyphen inside is never broken at it
+
+*2026-12-10.* The build keeps each word that has a hyphen inside
+(back-end, full-stack, mission-critical, public-health) on one line, on
+every page and in the three languages: a line may break before or after
+such a word, never at its hyphen. The body's text of every page passes
+through one function that wraps those words in a span the stylesheet keeps
+whole; the tags with their attributes, the structured data and the styles
+are left as they are, and no word changes. The rules that styled every
+span inside the name, in the header and above the card, now style only
+its direct child, the role, so that the new spans take no margin of their
+own.
+
+**Why.** A line that ends at a word's hyphen reads as a hyphenation the
+copy does not have. The author chose one rule for the whole page over
+fixing only the lines that decision 60 changes, after seeing the page with
+and without it.
+
+**Evidence.** Measured in Chromium at eleven widths from 320 to 1440 px,
+in the three languages and on the page of an unknown address. The
+published page had seven lines that ended at a hyphen: the Portuguese
+availability line at back-end, from 320 to 390 px; the English heading at
+mission-critical at 480 px, and public-health at 360 and 414 px. The copy
+of decision 60 alone would have had nine, adding full-stack in the Spanish
+availability line and in the Spanish role at 320 px. With this change
+there are none, and no page is wider than its viewport. A unit test checks
+the function, and another the built pages (NFR-04).
+
 ## Open
 
 Nothing.

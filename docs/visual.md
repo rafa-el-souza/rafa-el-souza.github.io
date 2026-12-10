@@ -68,7 +68,8 @@ that the page's text takes the width it takes in Fira Sans, with Fira
 Sans's ascent and descent; the system's sans after them.
 
 The root size is 112.5 % (18 px at the browser's default); sizes below are
-in that `rem`.
+in that `rem`. A word with a hyphen inside stays on one line: the build
+wraps it in a span that the stylesheet keeps whole (decision 61).
 
 | Use | Size | Line height | Weight | Notes |
 |---|---|---|---|---|

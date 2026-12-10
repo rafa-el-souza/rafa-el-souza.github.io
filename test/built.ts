@@ -25,11 +25,13 @@ export function landingFile(language: Language): string {
 
 /**
  * The built designed page of a language, with the spaces that tie a
- * separator to the word before it read as plain spaces, as the copy has
- * them.
+ * separator to the word before it read as plain spaces, and the words kept
+ * on one line read as plain words (decision 61), as the copy has them.
  */
 export function landingPage(language: Language): string {
-  return built(landingFile(language)).replaceAll("\u00a0", " ");
+  return built(landingFile(language))
+    .replaceAll("\u00a0", " ")
+    .replaceAll(/<span class="whole">([^<]*)<\/span>/g, "$1");
 }
 
 /** The designed page in its three languages, at their roots. */

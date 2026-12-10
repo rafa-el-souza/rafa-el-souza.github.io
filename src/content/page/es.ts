@@ -4,11 +4,11 @@ import type { PageCopy } from "./type.ts";
 export const es: PageCopy = {
   site: {
     name: "Rafa Souza",
-    role: "Desarrollador backend",
-    stack: "Ruby on Rails · PostgreSQL · aplicaciones con LLM",
-    title: "Rafa Souza · desarrollador backend",
+    role: "Desarrollador full-stack",
+    stack: "Ruby on Rails · React · aplicaciones de IA",
+    title: "Rafa Souza · desarrollador full-stack y backend",
     description:
-      "Desarrollador backend en Belo Horizonte, Brasil: tres años de Rails y PostgreSQL en software de salud pública, y Balcão, un asistente de IA en Rails, en línea.",
+      "Desarrollador full-stack en Belo Horizonte, Brasil: tres años de Rails y PostgreSQL en software de salud pública, y Balcão, un asistente de IA en Rails, en línea.",
   },
   header: {
     skip: "Ir al contenido",
@@ -24,7 +24,7 @@ export const es: PageCopy = {
         lead: "3 años",
       },
       {
-        text: "Balcão: un asistente de IA en Rails 8.1, en línea, con código abierto",
+        text: "Balcão: un asistente de IA en Rails 8.1 y React, en línea, con código abierto",
         lead: "Balcão",
       },
       {
@@ -34,7 +34,7 @@ export const es: PageCopy = {
     ],
     place: "Belo Horizonte, Brasil · UTC−3",
     availability:
-      "Disponible para puestos de backend: remoto, y abierto a híbrido en Belo Horizonte.",
+      "Disponible para puestos full-stack, backend o de ingeniería de IA: remoto, y abierto a híbrido en Belo Horizonte.",
     asOf: "diciembre de 2026",
     actions: {
       cv: "CV (PDF, en inglés)",

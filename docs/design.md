@@ -6,7 +6,7 @@ Version 1 (2026-11-18) described six full-screen levels shown one at a
 time; the author set that form aside after seeing it drawn (decisions 13
 to 24). What changed is listed in §13.
 
-The landing page of a backend developer's career, at the root of his own
+The landing page of a full-stack developer's career, at the root of his own
 domain: one scrolling document of five sections, in three languages and two
 themes, static on GitHub Pages. It has to answer someone who is hiring in
 thirty seconds and hold up for three minutes under an engineer's eye.
@@ -23,8 +23,9 @@ layout, components, motion values).
 
 ### 1.1 Why this exists
 
-The author is a backend developer (Ruby on Rails, three years in
-production) and a former pharmacist, looking for a backend role. His public
+The author is a full-stack developer with a strong backend core (Ruby on
+Rails, three years in production) and a former pharmacist, looking for a
+full-stack, backend or AI engineering role (decision 60). His public
 work is spread over several places: two recent projects with live sites
 (Balcão, an AI attendant for a fictional pharmacy, on Rails; Pendulum, an
 interactive physics piece), three earlier tools, a merged upstream pull
@@ -588,7 +589,9 @@ pass in one language, 200 % zoom, reduced motion. Targets are at least
 24 × 24 CSS pixels, but for links inside a sentence; focus is always visible; the copy control and the play
 control carry names and states for assistive technology. Text sizes are in
 `rem`, so the reader's own font size is respected, and a page zoomed until
-its viewport is narrow gets the narrow layout.
+its viewport is narrow gets the narrow layout. A word with a hyphen inside
+is never broken at its hyphen, on a narrow viewport or a zoomed page
+alike (decision 61).
 
 **NFR-05 Nothing borrowed at run time.** `package.json` has no
 `dependencies`. The page makes no request to another origin, with two
@@ -787,7 +790,7 @@ estimates, and each slice records what it actually took.
 | **M1 Design** (closed 2026-11-24) | six full-screen levels drawn as static pages; set aside by the author after seeing them (decision 13). Its branch is kept and not merged | — | 9 (took 6.9) |
 | **M3 Build** | the five sections, the header and the card, the two layouts, themes, languages, motion, the facade, the fallbacks (FR-01 to FR-17, FR-21, FR-22) with their tests. First slice: the page as static HTML and CSS in the three languages and both themes, for the author to see before anything else is built | every journey passes in the three engines; the author has seen the static page at 360, 1024 and 1280 px wide and accepted it | 23 |
 | **M4 Hardening** | seen locally and on the preview as merged on 2026-12-03, and published just before launch (decision 51): accessibility, the engines and the in-app browsers by hand, the weight and speed budgets, the final preview images, the counter (FR-23) | NFR-01 to NFR-05 hold, with their numbers recorded | 4 |
-| **M5 Launch** | the final copy in the three languages, the CV files (FR-18), the two closing tests, the link check; then the designed page takes the root and the preview goes | the first closing test passes and the second has been asked for (decision 56); no placeholder is left in the build; the author says go, and the root shows the designed page | 3 |
+| **M5 Launch** | the final copy in the three languages, the CV files (FR-18), the two closing tests, the link check; then the designed page takes the root and the preview goes | the first closing test passes and the second has been asked for (decision 56); no placeholder is left in the build; the author says go, and the root shows the designed page | 3 (took 3.2) |
 
 There is no M2: version 1's motion prototype has nothing left to compare,
 since the motion is decided (decision 15).

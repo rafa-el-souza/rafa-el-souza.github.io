@@ -17,6 +17,8 @@ import {
   type CvLanguage,
 } from "../src/content/site.ts";
 import {
+  LANDING_FILES,
+  PAGE_FILES,
   SITE,
   built,
   landingPage,
@@ -330,4 +332,19 @@ test("FR-25 the designed page links the favicon's three files, this site's, and 
 test("FR-20 the preview is gone: nothing is built under its path, and the sitemap does not name it (decision 55)", () => {
   expect(existsSync(join(SITE, "preview"))).toBe(false);
   expect(built("sitemap.xml")).not.toContain("/preview/");
+});
+
+test("NFR-04 in the text of every page, each word with a hyphen inside is kept on one line (decision 61)", () => {
+  for (const file of PAGE_FILES) {
+    const html = built(file);
+    const text = html
+      .slice(html.indexOf("<body"), html.lastIndexOf("</body>"))
+      .replaceAll(/<(script|style)\b[\s\S]*?<\/\1>/g, "")
+      .replaceAll(/<span class="whole">[^<]*<\/span>/g, "")
+      .replaceAll(/<[^>]*>/g, " ");
+    expect(text.match(/\p{L}-\p{L}/gu) ?? [], file).toEqual([]);
+  }
+  for (const file of LANDING_FILES) {
+    expect(built(file), file).toContain('<span class="whole">');
+  }
 });

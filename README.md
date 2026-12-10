@@ -1,6 +1,6 @@
 # rafasouza.dev.br
 
-The landing page of Rafa Souza, backend developer: one scrolling page of
+The landing page of Rafa Souza, full-stack developer: one scrolling page of
 five sections, in Portuguese, English and Spanish, in a light and a dark
 theme, static on GitHub Pages. This repository holds its source, its
 design and its decisions.

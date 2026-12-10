@@ -244,6 +244,11 @@ h3 {
   line-height: 1.5;
 }
 
+/* a word with a hyphen inside stays on one line (decision 61) */
+.whole {
+  white-space: nowrap;
+}
+
 /* ---------- layout: the text's column, the wider pictures ---------- */
 
 .wrap,
@@ -302,8 +307,8 @@ h3 {
   font-size: 1.15rem;
 }
 
-.wordmark span,
-.summary-name span {
+.wordmark > span,
+.summary-name > span {
   margin-left: 0.4rem;
   color: var(--muted);
   font-size: 0.83rem;
@@ -889,7 +894,7 @@ figcaption {
     padding-block: 1rem;
   }
 
-  .wordmark span {
+  .wordmark > span {
     display: none;
   }
 
@@ -1117,7 +1122,7 @@ figcaption {
     font-size: 0.95rem;
   }
 
-  .summary-name span {
+  .summary-name > span {
     font-size: 0.78rem;
   }
 
