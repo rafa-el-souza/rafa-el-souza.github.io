@@ -435,7 +435,11 @@ test.describe("FR-07 without JavaScript", () => {
   }) => {
     const copy = PAGE_COPY.es;
     const response = await page.goto(designed("es"));
-    const html = (await response?.text()) ?? "";
+    // a word kept on one line is read as the plain word (decision 61)
+    const html = ((await response?.text()) ?? "").replaceAll(
+      /<span class="whole">([^<]*)<\/span>/g,
+      "$1",
+    );
     const strings = [
       copy.site.name,
       copy.opening.sentence,
